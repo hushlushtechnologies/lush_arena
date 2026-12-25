@@ -1,0 +1,119 @@
+# Completed work
+
+LUSH ARENA by Hush Lush Technologies. State on 25 December 2026, version 0.1.0 plus the Supabase connection.
+
+This file says what exists today. What is left is in [pending-work.md](pending-work.md). Both can be read without the code.
+
+## In short
+- A free-play gaming site in English and Arabic, with six playable games, solo and against other people.
+- An admin portal with 42 modules and 13 staff roles.
+- Accounts and data are stored in a real Supabase project in Ireland.
+- It runs on one PC. It is not online yet, and outside players can't join yet.
+
+**No real money.** There are no deposits, wagers, cash prizes or payouts, and no switch to turn them on. Points are virtual: they can't be bought, sent, sold or redeemed.
+
+## Player site
+
+| Area | What works |
+| --- | --- |
+| Accounts | Register with an email code, sign in, reset the password, see and end sessions, two-step sign-in, close the account |
+| Entry rules | Age check (18, a setting), country check, recorded acceptance of the terms |
+| Games | Browse, search, filter, sort, favourites, recent games |
+| Solo play | Six games, three difficulty levels, results checked by the server |
+| Playing together | Quick match, public and private rooms, invites, spectators, chat, reactions, rematch, reconnecting |
+| Progress | Statistics, ratings, leaderboards, 15 achievements, timed events |
+| Points | Earned by playing, spent on cosmetics, with a full history |
+| Membership | Free, Plus (AED 19 a month) and Elite (AED 49 a month). Sandbox only: nobody is charged. |
+| Social | Friends, requests, groups, block, report |
+| Help | FAQs, support tickets, conversation with staff |
+| Play limits | Daily limit, breaks, self-exclusion |
+| Look and language | English, Arabic (right to left), light, dark and system themes |
+
+## Games
+
+| Playable now | Coming soon (a page only, no Play button) |
+| --- | --- |
+| XO Clash, Memory Clash, Reflex Battle, Tower Clash, Basket Clash, Block Battle | LUSH HUNT, LUSH ESCAPE, LUSH CLASH, Air Hockey, Target Clash, Penalty Clash, Survival Run, Math Rush, Word War, Connect Clash, Pool Clash, Carrom Clash, Chess Clash |
+
+The server decides every score. The rules of each game are in [game-design](game-design/).
+
+## Admin portal
+
+| Group | Modules |
+| --- | --- |
+| Overview | Executive dashboard, User analytics, Game analytics |
+| Finance | Revenue analytics, Expenses, Profit and loss |
+| Players | Users, Account verification, Player reports, Responsible gaming |
+| Games | Games, Categories, Providers, Gaming rooms, Matches, Match results, Anti-cheat |
+| Points and membership | Virtual wallets, Points records, Membership plans, Subscriptions, Digital products |
+| Content | Banners, Content pages, Events and promotions, Advertisements, Notifications, Email templates, Languages, Partners |
+| Support | Customer support, Complaints |
+| Compliance | Regional availability, Legal documents, Compliance reporting, Audit logs |
+| System | Security monitoring, Employees, Roles and permissions, System health, Maintenance, General settings |
+
+Tables can be searched, filtered and exported. Sensitive actions need a written reason. Staff changes go to an audit log that nobody can edit, and match results can't be rewritten.
+
+## Supabase
+
+| Step | State |
+| --- | --- |
+| Database, certificate and all tables | Working |
+| Accounts, email codes, password reset | Working |
+| Public sign-up through Supabase's own address | Off, so nobody can skip the age and country checks |
+| First player registered on the site | Done |
+| First Super Admin | Done |
+| Solo games, checked and saved by the server | Working (Tower Clash played) |
+| Region | Ireland (`eu-west-1`), the owner's decision. It can't be changed later. |
+
+The demo copy on the PC still exists. Set `LUSH_DB=local` in `.env` to use it.
+
+## Security in place
+- The browser never receives a Supabase key. The one secret key stays on the server, in `.env`.
+- Every table has row-level security. Browsers can't change any table directly, except a player's own favourites.
+- Accounts lock after repeated wrong passwords, and requests are rate limited.
+- Players and staff have separate sessions, and staff permissions are checked on every request.
+- On the PC, the site, portal and API answer only to that PC.
+
+The full list is in [security.md](security.md).
+
+## Tests, 25 December 2026
+
+| Test | Result |
+| --- | --- |
+| Type checks in every package | Clean |
+| Unit and integration tests | 81 passed, 1 skipped (it needs a separate PostgreSQL server) |
+| Browser tests in Microsoft Edge, including accessibility in both themes | 16 of 16 passed |
+| `npm run supabase:check` on the real project | All steps passed |
+
+**Not tested:** a match between two players on Supabase, the portal signed in as the real Super Admin, real phones, Safari, Firefox, screen readers, and many players at once.
+
+## How it is built
+
+| Part | Technology |
+| --- | --- |
+| Player site and admin portal | Next.js 16, React 19, Tailwind CSS 4 |
+| API and live rooms | NestJS 12, Socket.IO 4 |
+| Database and accounts | Supabase (PostgreSQL). The demo copy uses an embedded PostgreSQL. |
+| Games | One package each: rules shared by browser and server, screen separate |
+| Size | 26 player pages, 108 API operations, 64 tables, 6 database migrations |
+
+## Decisions already made
+
+| Decision | Recorded in |
+| --- | --- |
+| Free play only, no money features | [business-requirements.md](business-requirements.md) |
+| Technology and code layout | [ADR 1](adr/0001-stack.md) |
+| Supabase owns passwords and codes, the app owns sessions | [ADR 2](adr/0002-local-auth.md) |
+| Live rooms run inside the API | [ADR 3](adr/0003-multiplayer.md) |
+| The server decides every score | [ADR 4](adr/0004-replay-verification.md) |
+| Supabase stays in Ireland | [deployment.md](deployment.md) |
+| Real email is on hold | [pending-work.md](pending-work.md) |
+
+## Run it
+Double-click `start.cmd`, or run `npm run dev`.
+
+| Open | Address |
+| --- | --- |
+| Player site | http://localhost:3000 |
+| Admin portal | http://localhost:3001 |
+| Local mailbox, where sign-up codes arrive | http://localhost:3000/mailbox |

@@ -1,0 +1,45 @@
+{
+  "name": "lush-arena",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LUSH ARENA - One Platform. Multiple Gaming Experiences.",
+  "author": "Hush Lush Technologies",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "games/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web,admin -c yellow,cyan,magenta \"npm run dev -w @lush/api\" \"npm run dev -w @lush/web\" \"npm run dev -w @lush/admin\"",
+    "dev:api": "npm run dev -w @lush/api",
+    "dev:web": "npm run dev -w @lush/web",
+    "dev:admin": "npm run dev -w @lush/admin",
+    "build": "npm run build -w @lush/web && npm run build -w @lush/admin",
+    "start": "concurrently -k -n api,web,admin -c yellow,cyan,magenta \"npm run start -w @lush/api\" \"npm run start -w @lush/web -- -H localhost\" \"npm run start -w @lush/admin -- -H localhost\"",
+    "db:reset": "npm run db:reset -w @lush/api",
+    "supabase:check": "npm run -s supabase:check -w @lush/api",
+    "admin:grant": "npm run -s admin:grant -w @lush/api --",
+    "docs:api": "npm run openapi -w @lush/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "concurrently": "^10.1.0",
+    "jsdom": "^27.0.0",
+    "typescript": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

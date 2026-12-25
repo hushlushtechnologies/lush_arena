@@ -1,0 +1,7 @@
+{
+  "name": "@lush/game-sdk", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts", "./client": "./src/client.tsx", "./phaser": "./src/phaser.tsx" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" },
+  "dependencies": { "phaser": "^4.3.0" },
+  "peerDependencies": { "react": "^19.0.0" }
+}

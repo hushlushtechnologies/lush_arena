@@ -1,0 +1,3 @@
+import { Blocks, Brain, Building2, Compass, Crosshair, Crown, Dices, Flag, Flame, Footprints, Gamepad2, Joystick, Layers, Medal, Puzzle, Repeat, Shield, Swords, Trophy, Users, Volleyball, Zap, type LucideIcon } from "lucide-react";
+const icons: Record<string, LucideIcon> = { blocks: Blocks, brain: Brain, "building-2": Building2, compass: Compass, crosshair: Crosshair, crown: Crown, dices: Dices, flag: Flag, flame: Flame, footprints: Footprints, joystick: Joystick, layers: Layers, medal: Medal, puzzle: Puzzle, repeat: Repeat, shield: Shield, swords: Swords, users: Users, volleyball: Volleyball, zap: Zap, trophy: Trophy };
+export const iconOf = (name: string) => icons[name] ?? Gamepad2;

@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@lush/ui/styles.css";
+@source "../../../../packages/ui/src";
+@source "../../../../packages/game-sdk/src";
+@source "../../../../games";

@@ -1,0 +1,22 @@
+{
+  "name": "@lush/api", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false --exclude \"./.data/**\" src/main.ts",
+    "start": "tsx src/main.ts",
+    "db:reset": "tsx src/db/reset.ts",
+    "openapi": "tsx src/docs.ts",
+    "supabase:check": "tsx src/setup/check.ts",
+    "admin:grant": "tsx src/setup/grant-admin.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@lush/basket-clash": "*", "@lush/block-battle": "*", "@lush/game-sdk": "*", "@lush/memory-clash": "*",
+    "@lush/reflex-battle": "*", "@lush/tower-clash": "*", "@lush/types": "*", "@lush/validation": "*", "@lush/xo-clash": "*",
+    "@nestjs/common": "^12.7.6", "@nestjs/core": "^12.7.6", "@nestjs/platform-express": "^12.7.6",
+    "@nestjs/platform-socket.io": "^12.7.6", "@nestjs/swagger": "^12.2.0", "@nestjs/websockets": "^12.7.6",
+    "helmet": "^8.0.0", "pg": "^8.23.1", "reflect-metadata": "^0.2.2", "rxjs": "^7.8.2", "socket.io": "^4.8.4",
+    "tsx": "^4.23.16", "zod": "^4.6.7"
+  },
+  "devDependencies": { "@types/express": "^5.0.0", "@types/pg": "^8.15.0" }
+}

@@ -1,0 +1,15 @@
+try {
+  const { config } = await import("./config"); // loaded here so a mistake in .env prints one clear message
+  if (config.databaseUrl) { const { Db } = await import("./db/database"); await (await new Db().open()).close(); } // a wrong address or password is reported here, before the framework starts
+  const { createApp } = await import("./server");
+  const { app } = await createApp();
+  // Outside production the API also serves the local mailbox, which shows sign-in codes. Only this computer may reach it.
+  if (config.production) await app.listen(config.port); else await app.listen(config.port, "localhost");
+  console.log(`\n  LUSH ARENA API ready on http://localhost:${config.port}  (API docs: /docs)\n  Accounts and data: ${config.supabase ? `Supabase project ${new URL(config.supabase.url).hostname}` : "this computer, with demo data"}\n`);
+} catch (e: any) {
+  if (e?.name === "SetupError" || /local database/i.test(String(e?.message))) console.error(`\n  ${e.message}\n`);
+  else if (e?.code === "EADDRINUSE") console.error(`\n  Port ${e.port} is already in use. Close the other program, or set API_PORT.\n`);
+  else console.error(e);
+  process.exit(1);
+}
+export {};

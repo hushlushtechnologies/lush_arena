@@ -1,0 +1,76 @@
+/* LUSH ARENA design tokens. Every colour in the product comes from here. */
+:root {
+  --lush-black: #080808;
+  --lush-gold: #d4af37;
+  --lush-champagne: #f5d98b;
+  --lush-deep-gold: #996515;
+  --lush-white: #faf9f6;
+  --lush-charcoal: #181818;
+  --gold-gradient: linear-gradient(135deg, #996515 0%, #d4af37 35%, #f5d98b 65%, #b8860b 100%);
+
+  /* Light theme */
+  --bg: #faf9f6;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --elevated: #f2efe8;
+  --line: #e5e1d8;
+  --line-strong: #cfc8b8;
+  --text: #181818;
+  --muted: #686868;
+  --field: #8c8474;
+  --accent: #8a5a11; /* Deep Gold, one step darker, so text passes 4.5:1 on tinted surfaces */
+  --accent-soft: #99651514;
+  --accent-line: #99651555;
+  --on-gold: #080808;
+  --ok: #15803d;
+  --bad: #c62828;
+  --warn: #8a4e00;
+  --info: #1d5fd1;
+  --ok-soft: #22c55e1f;
+  --bad-soft: #ef44441a;
+  --warn-soft: #f59e0b26;
+  --info-soft: #3b82f61a;
+  --shadow-card: 0 1px 2px #1818180d, 0 8px 24px -16px #18181826;
+  --shadow-pop: 0 12px 40px -12px #18181840;
+  --scrim: #18181880;
+  /* Chart series: validated for colour-vision deficiency on the card surface */
+  --chart-1: #996515;
+  --chart-2: #3b62c9;
+  --chart-3: #c0508f;
+  --chart-4: #17805a;
+  --chart-grid: #e5e1d8;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #080808;
+  --sidebar: #101010;
+  --card: #181818;
+  --elevated: #222222;
+  --line: #303030;
+  --line-strong: #474747;
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  --field: #707070;
+  --accent: #d4af37;
+  --accent-soft: #d4af371a;
+  --accent-line: #d4af3759;
+  --on-gold: #080808;
+  --ok: #4ade80;
+  --bad: #f87171;
+  --warn: #fbbf24;
+  --info: #7cb0ff;
+  --ok-soft: #22c55e24;
+  --bad-soft: #ef444426;
+  --warn-soft: #f59e0b24;
+  --info-soft: #3b82f626;
+  --shadow-card: 0 1px 0 #ffffff08 inset, 0 12px 32px -20px #000;
+  --shadow-pop: 0 20px 60px -16px #000;
+  --scrim: #000000b3;
+  --chart-1: #b8860b;
+  --chart-2: #5b8fe8;
+  --chart-3: #c04f7c;
+  --chart-4: #35b39a;
+  --chart-grid: #2a2a2a;
+  color-scheme: dark;
+}
