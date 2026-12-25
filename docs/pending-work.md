@@ -1,5 +1,7 @@
 # Pending work
 
+> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). It waits for your choice of design direction.
+
 LUSH ARENA, state on 25 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
 Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, because groups C and D depend on outside accounts, legal answers and your decisions.
@@ -17,7 +19,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 
 | ID | Work | Why |
 | --- | --- | --- |
-| B1 | Save the project in Git, then in a private GitHub repository | There is no version history, and no known backup of the code |
+| B1 | Put the project in a private GitHub repository | Git is set up on this PC (done 25 December 2026), but there is no copy anywhere else |
 | B2 | Require two-step sign-in for all staff | It is optional today |
 | B3 | Test a full match between two accounts on Supabase | Only tested on the demo copy so far |
 | B4 | Let players download their own data | They can close an account but not export it |
@@ -60,6 +62,17 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | D9 | iPhone and Android apps | App store accounts |
 
 **Out of scope:** real-money play. It would need separate licensing and a new project decision.
+
+## State of the 0.2.0 phases
+
+| Phase | State |
+| --- | --- |
+| 2A Audit and planning | Completed |
+| 2B Design direction | In progress, waiting for your choice |
+| 2C Home page, 2D Artwork, 2E Player pages, 2F Admin portal, 2H Small games | Planned |
+| 2G Two-player test | Blocked until you create two test accounts |
+| 2I Unity games | Blocked until the rules and the installs are approved |
+| 2J Production preparation | Blocked until hosting and a domain exist |
 
 ## Decisions waiting for you
 

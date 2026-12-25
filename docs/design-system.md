@@ -1,5 +1,7 @@
 # Design system
 
+> **Version 0.1.0, in use today.** Version 0.2.0 is proposed in [redesign-plan.md](redesign-plan.md) and starts after the design direction is approved.
+
 **Idea.** Black lacquer and engraved gold. The arena seating plan on the home page is the signature; everything else stays quiet. Playfields are dark in both themes, like a real table.
 
 | Token | Light | Dark |

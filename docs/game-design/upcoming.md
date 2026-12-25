@@ -1,5 +1,7 @@
 # Upcoming games
 
+Full rules to approve for LUSH HUNT and LUSH ESCAPE are in [unity-integration.md](../unity-integration.md). The build order of the small games is in [redesign-plan.md](../redesign-plan.md).
+
 None of these has an engine. Their pages say Coming soon and offer no way to start.
 
 ## LUSH HUNT (four players)

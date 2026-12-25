@@ -1,0 +1,4 @@
+// node to-webp.mjs <srcDir> <outDir>: PNG renders to WebP for the previews
+import { createRequire } from "node:module"; import fs from "node:fs"; const sharp = createRequire(new URL("../../../package.json", import.meta.url))("sharp"); const [src, out] = process.argv.slice(2); let n = 0, bytes = 0;
+for (const f of fs.readdirSync(src).filter((f) => /^(hero-[ABC](-m)?|(pop|cine|lux)-\w+|trophy-(lux|pop)|elite-(lux|pop)|trophy|elite|i-\w+)\.png$/.test(f))) { const b = f.replace(".png", ""); const s = sharp(`${src}/${f}`); const q = b.startsWith("hero") ? 82 : b.startsWith("i-") ? 86 : 80; const r = await (b.startsWith("i-") ? s.resize(176, 176) : s).webp({ quality: q, effort: 6, alphaQuality: 90 }).toFile(`${out}/${b}.webp`); n++; bytes += r.size; }
+console.log(n, "images", (bytes / 1024).toFixed(0), "KB");

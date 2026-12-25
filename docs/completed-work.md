@@ -76,6 +76,11 @@ The demo copy on the PC still exists. Set `LUSH_DB=local` in `.env` to use it.
 
 The full list is in [security.md](security.md).
 
+## Planning for 0.2.0
+- The project has version history (Git, on this PC only). The state before the redesign is tagged.
+- Interface audit and comparison: [ui-ux-audit.md](ui-ux-audit.md). Plan: [redesign-plan.md](redesign-plan.md).
+- Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. They are designs, not part of the site.
+
 ## Tests, 25 December 2026
 
 | Test | Result |

@@ -13,3 +13,6 @@ coverage/
 .next-e2e/
 test-results/
 playwright-report/
+
+# rendered masters, made again from design/v0.2.0/art-source
+design/**/out/
