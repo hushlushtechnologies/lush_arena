@@ -1,6 +1,6 @@
 # Design previews for 0.2.0
 
-Open one of these in a browser. No server is needed.
+Double-click one of these files to open it in your browser. Or run `node design/v0.2.0/serve.mjs` and open http://localhost:3300.
 
 | Direction | File |
 | --- | --- |

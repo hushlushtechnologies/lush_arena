@@ -3,6 +3,7 @@
   "configurations": [
     { "name": "api", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:api"], "port": 4000 },
     { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:web"], "port": 3000 },
-    { "name": "admin", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:admin"], "port": 3001 }
+    { "name": "admin", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev:admin"], "port": 3001 },
+    { "name": "design", "runtimeExecutable": "node", "runtimeArgs": ["design/v0.2.0/serve.mjs"], "port": 3300 }
   ]
 }
