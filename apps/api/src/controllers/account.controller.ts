@@ -4,7 +4,7 @@ import type { Locale, Privacy } from "@lush/types";
 import { breakSchema, groupSchema, limitsSchema, notificationPrefsSchema, privacySchema, profileSchema, replySchema, reportSchema, subscribeSchema, ticketSchema } from "@lush/validation";
 import { ApiError, ApiZod, badRequest, forbidden, limit, Loc, notFound, Public, User, zod, type SessionUser } from "../common/http";
 import { Db } from "../db/database";
-import { Notifier, Points, Presence } from "../services/core";
+import { Notifier, Points, Presence, Settings } from "../services/core";
 import { Membership } from "../services/membership";
 import { Limits, PlayService } from "../services/play";
 
@@ -13,7 +13,7 @@ const CARD = `p.id, p.username, p.display_name as "displayName", p.avatar, p.cou
 
 @ApiTags("Account") @Controller("account")
 export class AccountController {
-  constructor(@Inject(Db) private readonly db: Db, @Inject(Points) private readonly points: Points, @Inject(Limits) private readonly limits: Limits, @Inject(Membership) private readonly membership: Membership) {}
+  constructor(@Inject(Db) private readonly db: Db, @Inject(Points) private readonly points: Points, @Inject(Limits) private readonly limits: Limits, @Inject(Membership) private readonly membership: Membership, @Inject(Settings) private readonly settings: Settings) {}
 
   @Put("profile") @ApiZod(profileSchema) async profile(@User() u: SessionUser, @Body(zod(profileSchema)) d: any) {
     if (await this.db.one("select 1 as x from profiles where lower(username) = lower($1) and id <> $2", [d.username, u.id])) throw new ApiError(409, "usernameTaken", "This username is taken.", { fields: { username: "usernameTaken" } });
@@ -32,13 +32,16 @@ export class AccountController {
     if (q.category) { p.push(q.category); w.push(`category = $${p.length}`); }
     if (q.q) { p.push(`%${q.q.slice(0, 60)}%`); w.push(`(description ilike $${p.length} or reference ilike $${p.length})`); }
     const page = Math.max(1, Number(q.page) || 1);
-    const [acc, rows, total, sums] = await Promise.all([
+    const s = this.settings;
+    const [acc, rows, total, sums, game, win, cap, welcome] = await Promise.all([
       this.db.one("select balance from points_accounts where user_id = $1", [u.id]),
       this.db.many(`select reference, amount, balance_after as "balanceAfter", category, description, match_id as "matchId", created_at as "createdAt" from points_ledger where ${w.join(" and ")} order by id desc limit ${PAGE} offset ${(page - 1) * PAGE}`, p),
       this.db.one(`select count(*)::int as n from points_ledger where ${w.join(" and ")}`, p),
       this.db.one("select coalesce(sum(amount) filter (where amount > 0),0)::int as earned, coalesce(-sum(amount) filter (where amount < 0),0)::int as spent, coalesce(sum(amount) filter (where created_at > now() - interval '7 days' and amount > 0),0)::int as week from points_ledger where user_id = $1", [u.id]),
+      // The amounts the site is using now, so the page that explains them can't go out of date.
+      s.get("points_per_game", 10), s.get("points_per_win", 25), s.get("points_daily_cap", 500), s.get("points_welcome", 100),
     ]);
-    return { balance: Number(acc?.balance ?? 0), ...sums, items: rows, total: total!.n, page, size: PAGE };
+    return { balance: Number(acc?.balance ?? 0), ...sums, rules: { game, win, cap, welcome }, items: rows, total: total!.n, page, size: PAGE };
   }
   @Get("matches") async matches(@User() u: SessionUser, @Loc() loc: Locale, @Query() q: Record<string, string>) {
     const page = Math.max(1, Number(q.page) || 1);

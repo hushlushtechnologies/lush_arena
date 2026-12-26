@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { ADMIN, signIn, WEB } from "./helpers";
-const web = ["/", "/games", "/games/xo-clash", "/play/memory-clash", "/multiplayer", "/leaderboards", "/membership", "/wallet", "/friends", "/settings", "/settings/safety", "/help", "/notifications", "/achievements", "/legal/terms"];
+const web = ["/", "/games", "/games/xo-clash", "/play/memory-clash", "/multiplayer", "/leaderboards", "/membership", "/wallet", "/friends", "/settings", "/settings/safety", "/help", "/notifications", "/achievements", "/legal/terms", "/tournaments", "/player/zayd_vex", "/recent", "/favourites", "/settings/appearance", "/play/xo-clash", "/not-a-page"];
 const open = ["/login", "/register", "/forgot", "/ar", "/ar/games"];
 const admin = ["/", "/users", "/games", "/pnl", "/roles", "/settings", "/health", "/support", "/compliance"];
 for (const theme of ["light", "dark"] as const) for (const [name, base, paths, who] of [["player pages", WEB, web, "Elite"], ["signed-out pages", WEB, open, null], ["admin pages", ADMIN, admin, "Super Admin"]] as const) {

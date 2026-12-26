@@ -81,20 +81,26 @@ The full list is in [security.md](security.md).
 - Interface audit and comparison: [ui-ux-audit.md](ui-ux-audit.md). Plan: [redesign-plan.md](redesign-plan.md).
 - Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. Direction C was chosen on 25 December 2026.
 
-## New in 0.2.0 so far (phases 2C and 2D)
-Built and tested on this PC. **Waiting for the owner's approval.**
+## New in 0.2.0 so far (phases 2C, 2D and 2E)
+Built and tested on this PC. **Phase 2E, the player pages and the match screen, waits for the owner's review.**
 
 | Part | What is there |
 | --- | --- |
 | Home page | Banner, two side cards, category bar, six playable games on the first screen, coming games, campaign cards |
 | Covers | All 19 games have a 3D cover |
-| LUSH Bot | 11 poses without background, 7 faces, and a character sheet with front, side and back. Pictures only, not on any page yet |
+| LUSH Bot | 11 poses without background, 7 faces, and a character sheet with front, side and back. On empty pages, errors, results, the first steps and the sign-in pages. Pictures only, it doesn't move |
 | Banners | LUSH HUNT is on the home page. LUSH ESCAPE, LUSH CLASH, Membership and New games are ready to be chosen in the admin portal. 18 social pictures |
+| Player pages | Games, game details, multiplayer, tournaments, leaderboards, achievements, membership, wallet, favourites, recent games, friends, notifications, profile, settings, help, sign-in, errors |
+| Match screen | One frame for all six games: score, time, round, connection, rules, sound, full screen, countdown, result and rematch. Leaving a running match asks first. Scoring and checking did not change |
+| First steps | Four small tasks for new players on the home page, for 14 days or until they close them |
+| Wallet | Balance, how points are earned, history, and that points can't be bought, sent or exchanged |
+| Membership | Free, Plus and Elite with their own card pictures. Still a sandbox, nobody is charged |
+| Sound | Separate switches for all sound, effects and music, saved on the device. Music starts switched off |
 | Navigation | Sidebar with six main entries, narrow by itself on tablets. New header, phone bar and footer |
 | Design system | New colours, corners and buttons, shared with the admin portal. See [design-system.md](design-system.md) |
-| Pictures | 62 files, 1298 KB together, in [asset-list.md](asset-list.md) |
+| Pictures | 65 files, 1352 KB together, in [asset-list.md](asset-list.md) |
 
-**Not changed yet:** the layout of all other player pages, their game cards, the match screen and the admin portal.
+**Not changed yet:** the layout of the admin portal (phase 2F).
 
 ## Tests, 26 December 2026
 
@@ -102,7 +108,7 @@ Built and tested on this PC. **Waiting for the owner's approval.**
 | --- | --- |
 | Type checks in every package | Clean |
 | Unit and integration tests | 84 passed, 1 skipped (it needs a separate PostgreSQL server) |
-| Browser tests in Microsoft Edge, including accessibility in both themes | 19 of 19 passed |
+| Browser tests in Microsoft Edge, including accessibility in both themes | 21 of 21 passed |
 | `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
 
 **Not tested:** a match between two players on Supabase, the portal signed in as the real Super Admin, real phones, Safari, Firefox, screen readers, and many players at once.

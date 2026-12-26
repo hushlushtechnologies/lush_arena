@@ -5,8 +5,8 @@ import { ArrowDown, ArrowLeft, ArrowRight, ChevronsDown, RotateCw } from "lucide
 import { blockBattle, COLS, DOWN, DROP, dropY, LEFT, RIGHT, ROTATE, ROWS, SHARDS, type BlockState } from "./logic";
 
 const C = 28, X = 14, Y = 14, W = X * 2 + COLS * C + 96, H = Y * 2 + ROWS * C;
-/** Ten gemstones and metals, one per shard. */
-const TONES = [0xd4af37, 0xf5d98b, 0xb87333, 0xb23a48, 0x2f8f6b, 0x3f6fc4, 0xe9e2d0, 0x8a5fb0, 0xc97b4a, 0x6fb7a6];
+/** Ten clear colours, one per shard. The shapes tell them apart, so nothing depends on seeing the colour. */
+const TONES = [0xe0b53c, 0xf7ecd2, 0xe8823a, 0xe5484d, 0x2fae7b, 0x4d8df6, 0xffd98a, 0xa06bf0, 0xe56a9f, 0x62d2dc];
 const KEYS: Record<string, number> = { ArrowLeft: LEFT, ArrowRight: RIGHT, ArrowUp: ROTATE, x: ROTATE, X: ROTATE, ArrowDown: DOWN, " ": DROP };
 
 function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
@@ -15,18 +15,18 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
   const build = (scene: Phaser.Scene): Frame => {
     const bg = scene.add.graphics();
     const g = scene.add.graphics();
-    const text = (y: number, size: number, color = "#F5D98B") => scene.add.text(X * 2 + COLS * C + 8, y, "", { fontFamily: '"Inter Variable", sans-serif', fontSize: `${size}px`, color, resolution: 2 });
-    text(16, 12, "#b9ad92").setText(t("block.next"));
-    text(130, 12, "#b9ad92").setText(t("block.level"));
+    const text = (y: number, size: number, color = "#ffffff") => scene.add.text(X * 2 + COLS * C + 8, y, "", { fontFamily: '"Inter Variable", sans-serif', fontSize: `${size}px`, color, resolution: 2 });
+    text(16, 13).setText(t("block.next"));
+    text(130, 13).setText(t("block.level"));
     const level = text(146, 26);
-    bg.fillStyle(INK.lacquer).fillRect(X, Y, COLS * C, ROWS * C);
-    for (let c = 0; c <= COLS; c++) bg.lineStyle(1, INK.gold, c % COLS ? 0.07 : 0.55).lineBetween(X + c * C, Y, X + c * C, Y + ROWS * C);
-    for (let r = 0; r <= ROWS; r++) bg.lineStyle(1, INK.gold, r % ROWS ? 0.07 : 0.55).lineBetween(X, Y + r * C, X + COLS * C, Y + r * C);
+    bg.fillStyle(0x03222d, 0.88).fillRect(X, Y, COLS * C, ROWS * C);
+    for (let c = 0; c <= COLS; c++) bg.lineStyle(c % COLS ? 1 : 2, INK.ivory, c % COLS ? 0.07 : 0.7).lineBetween(X + c * C, Y, X + c * C, Y + ROWS * C);
+    for (let r = 0; r <= ROWS; r++) bg.lineStyle(r % ROWS ? 1 : 2, INK.ivory, r % ROWS ? 0.07 : 0.7).lineBetween(X, Y + r * C, X + COLS * C, Y + r * C);
     const gem = (x: number, y: number, kind: number, size = C) => {
       const k = size - 2;
-      g.fillStyle(TONES[kind]!).fillRect(x + 1, y + 1, k, k);
-      g.fillStyle(INK.white, 0.38).fillTriangle(x + 1, y + 1, x + 1 + k, y + 1, x + 1, y + 1 + k);
-      g.fillStyle(TONES[kind]!).fillRect(x + size * 0.2, y + size * 0.2, size * 0.6, size * 0.6);
+      g.fillStyle(TONES[kind]!).fillRoundedRect(x + 1, y + 1, k, k, 4);
+      g.fillStyle(INK.black, 0.28).fillRoundedRect(x + 1, y + 1 + k * 0.76, k, k * 0.24, { tl: 0, tr: 0, bl: 4, br: 4 });
+      g.fillStyle(INK.white, 0.4).fillRoundedRect(x + 4, y + 3, k - 6, 4, 2);
     };
     // Touch: drag sideways to move, tap to rotate, flick down to drop.
     let from: { x: number; y: number; cx: number; moved: boolean; at: number } | null = null;
@@ -56,7 +56,7 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
       level.setText(String(s.level));
       if (s.cleared && s.cleared.at !== seen) {
         seen = s.cleared.at; rows = s.cleared.rows; flash = 1;
-        popText(scene, X + (COLS * C) / 2, Y + rows[0]! * C, t("block.rows", { n: rows.length }), "#F5D98B", reducedMotion);
+        popText(scene, X + (COLS * C) / 2, Y + rows[0]! * C, t("block.rows", { n: rows.length }), "#ffe08a", reducedMotion);
         sound.play("good");
       }
       flash = Math.max(0, flash - dt / 260);
@@ -64,11 +64,11 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
     };
   };
   return (
-    <div className="mx-auto w-[min(100%,46dvh)] min-w-64">
+    <div className="mx-auto w-[min(100%,calc((var(--play,70dvh)-64px)*0.707))] min-w-64">
       <PhaserHost width={W} height={H} build={build} label={t("block.board")} />
       <div dir="ltr" className="grid grid-cols-5 gap-1.5 px-3 pb-3">
         {([[LEFT, ArrowLeft, "left"], [ROTATE, RotateCw, "rotate"], [DROP, ChevronsDown, "drop"], [DOWN, ArrowDown, "down"], [RIGHT, ArrowRight, "right"]] as const).map(([a, I, k]) => (
-          <button key={k} type="button" aria-label={t(`block.${k}`)} disabled={!live} onClick={() => act(a)} className="grid h-12 touch-manipulation place-items-center rounded-md border border-[#d4af3755] bg-[#17130c] text-champagne active:bg-[#2a220f] disabled:opacity-40"><I className="size-5" /></button>
+          <button key={k} type="button" aria-label={t(`block.${k}`)} disabled={!live} onClick={() => act(a)} className="grid h-12 touch-manipulation place-items-center rounded-md bg-black/40 text-white hover:bg-black/60 active:bg-black/75 disabled:opacity-60"><I className="size-5" /></button>
         ))}
       </div>
     </div>

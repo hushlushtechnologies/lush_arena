@@ -1,6 +1,6 @@
 # Redesign plan, 0.1.0 to 0.2.0
 
-Status on 26 December 2026: **Direction C is chosen. Phase 2C, the home page and design system, is built and waits for your approval.** The other pages have the new header, sidebar and colours, but still their old layout.
+Status on 26 December 2026: **Direction C is on every player page and in all six games. Phase 2E is built and waits for your review.** You said to go on with it on 26 December 2026. The admin portal has the new colours, but still its old layout.
 
 The same project, database, accounts, Ireland region and sign-in system stay. No table, user or record is removed.
 
@@ -65,9 +65,9 @@ Effort is my working time and a rough estimate. Your review time and outside acc
 | --- | --- | --- | --- | --- |
 | 2A Audit and planning | This document set | Done | – | – |
 | 2B Design direction | Three previews | Done | – | C chosen |
-| 2C Home page and design system | Tokens, components, new home page in both languages and themes | Built, waiting for your approval | Direction chosen | You approve the home page |
-| 2D Artwork | 6 missing covers, LUSH Bot set, banners | Built, waiting for your approval | You say so | Files exist and are listed |
-| 2E Player pages and match screen | All other pages, six games | 4 to 6 hours | Home page approved | Browser tests pass |
+| 2C Home page and design system | Tokens, components, new home page in both languages and themes | Done | Direction chosen | You approve the home page |
+| 2D Artwork | 6 missing covers, LUSH Bot set, banners | Done | You say so | Files exist and are listed |
+| 2E Player pages and match screen | All other pages, six games | Built, waiting for your review | You say so | Browser tests pass |
 | 2F Admin portal | 42 modules | 2 to 4 hours | After 2E | Checked with your Super Admin sign-in |
 | 2G Two-player test on Supabase | Matches, reconnecting, rematch | 1 to 2 hours | You create two test accounts | Report written |
 | 2H New small games | One at a time, design document first | 1 to 4 hours each | After 2G | Each game is tested before it stops saying "Coming soon" |

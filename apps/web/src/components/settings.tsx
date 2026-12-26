@@ -1,12 +1,13 @@
 "use client";
-import { Avatar, Badge, Button, Card, cn, Field, Input, Segmented, Select, Skeleton, Switch, Progress, useMounted } from "@lush/ui";
+import { sound, useSound } from "@lush/game-sdk/client";
+import { Avatar, Badge, Button, cn, Field, Input, Segmented, Select, Skeleton, Switch, Progress, useMounted } from "@lush/ui";
 import { changePasswordSchema, codeSchema, confirmPasswordSchema, profileSchema } from "@lush/validation";
 import { useQueryClient } from "@tanstack/react-query";
-import { Check, Laptop, Lock } from "lucide-react";
+import { Bell, Check, Eye, Hourglass, Laptop, Lock, Palette, ShieldCheck, Trash2, User, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import dynamic from "next/dynamic";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Me, Privacy } from "@lush/types";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { api, useAct, useGet, useMe } from "@/lib/api";
@@ -15,15 +16,20 @@ import { useFmt } from "@/lib/format";
 import { SECTIONS, type Section } from "@/lib/sections";
 import { PasswordInput, Problem } from "./auth-forms";
 import { Confirm } from "./confirm";
+import { PANEL } from "./panel";
 import { NeedsAccount } from "./shell";
 const QR = dynamic(() => import("qrcode.react").then((m) => m.QRCodeSVG), { ssr: false });
 
-const Panel = ({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) => <Card className="p-5 sm:p-6"><h2 className="text-xl">{title}</h2>{hint && <p className="mt-1 max-w-[65ch] text-sm text-muted">{hint}</p>}<div className="mt-5">{children}</div></Card>;
-const Row = ({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) => <label className="flex items-center justify-between gap-6 border-b py-3.5 last:border-0"><span><span className="block font-medium">{label}</span>{hint && <span className="block text-sm text-muted">{hint}</span>}</span>{children}</label>;
+const Panel = ({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) => <section className={cn(PANEL, "p-4 md:p-5")}><h2 className="text-lg">{title}</h2>{hint && <p className="mt-0.5 max-w-[65ch] text-sm text-muted">{hint}</p>}<div className="mt-4">{children}</div></section>;
+const Row = ({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) => <label className="flex items-center justify-between gap-6 border-b py-3.5 first:pt-0 last:border-0 last:pb-0"><span><span className="block font-medium">{label}</span>{hint && <span className="block text-sm text-muted">{hint}</span>}</span>{children}</label>;
+const ICON: Record<Section, LucideIcon> = { profile: User, security: ShieldCheck, privacy: Eye, notifications: Bell, appearance: Palette, play: Hourglass, account: Trash2 };
 export function Settings({ section }: { section: Section }) {
   const t = useTranslations("settings");
+  const active = useRef<HTMLAnchorElement>(null);
+  // On phones the sections are one sliding row: bring the open one into view.
+  useEffect(() => { const a = active.current, row = a?.parentElement; if (a && row) row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }, [section]);
   const View = { profile: Profile, security: Security, privacy: PrivacyView, notifications: Notify, appearance: Appearance, play: Play, account: Account }[section];
-  return <div className="grid items-start gap-6 lg:grid-cols-[210px_minmax(0,1fr)]"><nav aria-label={t("sections")} className="scroll-none -mx-3 flex gap-1 overflow-x-auto px-3 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:px-0">{SECTIONS.map((s) => <Link key={s} href={s === "profile" ? "/settings" : `/settings/${s}`} aria-current={s === section ? "page" : undefined} className={cn("flex h-10 shrink-0 items-center rounded-md px-3 text-sm font-medium", s === section ? "bg-accent-soft text-accent" : "text-muted hover:bg-elevated hover:text-ink")}>{t(`nav.${s}`)}</Link>)}</nav><div className="min-w-0 max-w-3xl space-y-6">{section === "appearance" ? <Appearance /> : <NeedsAccount><View /></NeedsAccount>}</div></div>;
+  return <div className="grid items-start gap-6 lg:grid-cols-[210px_minmax(0,1fr)]"><nav aria-label={t("sections")} className="scroll-none relative -mx-3 flex gap-1 overflow-x-auto px-3 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:px-0">{SECTIONS.map((s) => { const I = ICON[s]; return <Link key={s} href={s === "profile" ? "/settings" : `/settings/${s}`} ref={s === section ? active : undefined} aria-current={s === section ? "page" : undefined} className={cn("flex h-10 shrink-0 items-center gap-2.5 rounded-md px-3 text-sm font-medium", s === section ? "bg-elevated font-semibold text-ink [&>svg]:text-accent" : "text-muted hover:bg-elevated hover:text-ink")}><I className="size-[18px]" aria-hidden />{t(`nav.${s}`)}</Link>; })}</nav><div className="min-w-0 max-w-3xl space-y-3 md:space-y-4">{section === "appearance" ? <Appearance /> : <NeedsAccount><View /></NeedsAccount>}</div></div>;
 }
 interface Cosmetic { id: string; name: string; kind: "avatar" | "accent" | "badge"; value: string; plan: string; price: number; owned: boolean; equipped: boolean; locked: boolean }
 function useCosmetics() { const t = useTranslations("settings"); const me = useMe(); const list = useGet<Cosmetic[]>(me ? "/account/cosmetics" : null); const equip = useAct((id: string) => api(`/account/cosmetics/${id}/equip`, { body: {} }), { done: t("equipped"), refresh: ["/account/cosmetics", "/account/wallet"] }); return { list, equip }; }
@@ -96,7 +102,14 @@ function Appearance() {
   const { list, equip } = useCosmetics();
   return <><Panel title={t("theme")}><Segmented label={t("theme")} value={on ? (theme ?? "system") : "system"} onChange={setTheme} items={[{ value: "light", label: n("light") }, { value: "dark", label: n("dark") }, { value: "system", label: n("system") }]} /></Panel>
     <Panel title={t("language")}><Segmented label={t("language")} value={locale} onChange={async (l) => { if (me) await api(`/account/locale/${l}`, { method: "PUT", body: {} }).catch(() => null); router.replace(path, { locale: l }); }} items={[{ value: "en", label: <span lang="en">English</span> }, { value: "ar", label: <span lang="ar">العربية</span> }]} /></Panel>
-    <Panel title={t("accent")} hint={t("accentHint")}>{!me ? <p className="text-sm text-muted">{t("accentSignIn")}</p> : !list.data ? <Skeleton className="h-20" /> : <ul className="grid gap-3 sm:grid-cols-2">{list.data.filter((c) => c.kind === "accent").map((c) => { const active = (me.accent ?? "gold") === c.value; return <li key={c.id}><button type="button" aria-pressed={active} disabled={c.locked || equip.isPending} onClick={() => !active && equip.mutate(c.id)} className={cn("flex w-full items-center gap-3 rounded-lg border-2 p-3 text-start disabled:opacity-60", active ? "border-accent" : "border-line hover:border-line-strong")}><span className="size-10 rounded-md" style={{ background: SWATCH[c.value] }} /><span className="flex-1 font-medium">{c.name}</span>{c.locked ? <Badge><Lock />{c.plan === "elite" ? "Elite" : "Plus"}</Badge> : active && <Check className="size-5 text-accent" />}</button></li>; })}</ul>}</Panel></>;
+    <Panel title={t("accent")} hint={t("accentHint")}>{!me ? <p className="text-sm text-muted">{t("accentSignIn")}</p> : !list.data ? <Skeleton className="h-20" /> : <ul className="grid gap-3 sm:grid-cols-2">{list.data.filter((c) => c.kind === "accent").map((c) => { const active = (me.accent ?? "gold") === c.value; return <li key={c.id}><button type="button" aria-pressed={active} disabled={c.locked || equip.isPending} onClick={() => !active && equip.mutate(c.id)} className={cn("flex w-full items-center gap-3 rounded-lg border-2 bg-elevated p-3 text-start disabled:opacity-60", active ? "border-accent" : "border-transparent hover:border-line-strong")}><span className="size-10 rounded-md" style={{ background: SWATCH[c.value] }} /><span className="flex-1 font-medium">{c.name}</span>{c.locked ? <Badge><Lock />{c.plan === "elite" ? "Elite" : "Plus"}</Badge> : active && <Check className="size-5 text-accent" />}</button></li>; })}</ul>}</Panel>
+    <Sounds /></>;
+}
+/** The same three switches as in a match. They belong to this device, so they work without an account. */
+function Sounds() {
+  const t = useTranslations("settings");
+  const s = useSound();
+  return <Panel title={t("sound")} hint={t("soundHint")}>{(["on", "effects", "music"] as const).map((k) => <Row key={k} label={t(`sounds.${k}`)} hint={t(`sounds.${k}Hint`)}><Switch checked={s[k]} disabled={k !== "on" && !s.on} onCheckedChange={(v) => { sound.set(k, v); if (v && k !== "music") sound.play("good"); }} /></Row>)}</Panel>;
 }
 interface Limits { dailyMinutes: number | null; breakUntil: string | null; excludedUntil: string | null; playedMinutesToday: number }
 function Play() {
@@ -110,7 +123,7 @@ function Play() {
   const d = r.data;
   const until = [d.excludedUntil, d.breakUntil].filter((x): x is string => Boolean(x) && new Date(x!) > new Date()).sort().at(-1);
   return <>
-    {until && <p role="status" className="rounded-lg border border-accent-line bg-accent-soft p-4">{t("pausedUntil", { date: f.dateTime(until) })}</p>}
+    {until && <p role="status" className="rounded-xl bg-accent-soft p-4">{t("pausedUntil", { date: f.dateTime(until) })}</p>}
     <Panel title={t("daily")} hint={t("dailyHint")}><p className="mb-2 text-sm">{d.dailyMinutes ? t("playedOf", { n: d.playedMinutesToday, max: d.dailyMinutes }) : t("playedToday", { n: d.playedMinutesToday })}</p>{d.dailyMinutes && <Progress label={t("daily")} value={(d.playedMinutesToday / d.dailyMinutes) * 100} className="mb-5 max-w-sm" />}<Select aria-label={t("daily")} className="w-56" value={d.dailyMinutes ?? ""} disabled={save.isPending} onChange={(e) => save.mutate(e.target.value ? Number(e.target.value) : null)}><option value="">{t("noLimit")}</option>{[15, 30, 60, 90, 120, 180, 240].map((n) => <option key={n} value={n}>{t("minutes", { n })}</option>)}{d.dailyMinutes && ![15, 30, 60, 90, 120, 180, 240].includes(d.dailyMinutes) && <option value={d.dailyMinutes}>{t("minutes", { n: d.dailyMinutes })}</option>}</Select></Panel>
     <Panel title={t("break")} hint={t("breakHint")}><div className="flex flex-wrap gap-2">{(["day", "week", "month"] as const).map((k) => <Confirm key={k} title={t("breakTitle", { span: t(`span.${k}`) })} body={t("breakBody")} action={t("startBreak")} onConfirm={() => pause.mutateAsync(k)} trigger={<Button variant="secondary">{t(`span.${k}`)}</Button>} />)}</div></Panel>
     <Panel title={t("exclude")} hint={t("excludeHint")}><div className="flex flex-wrap gap-2">{(["six_months", "year"] as const).map((k) => <Confirm key={k} danger title={t("excludeTitle", { span: t(`span.${k}`) })} body={t("excludeBody")} action={t("excludeCta")} onConfirm={() => pause.mutateAsync(k)} trigger={<Button variant="danger">{t(`span.${k}`)}</Button>} />)}</div><p className="mt-4 text-sm text-muted">{t("helpNote")} <Link href="/page/responsible-gaming" className="text-accent underline underline-offset-4">{t("learnMore")}</Link></p></Panel>

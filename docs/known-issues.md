@@ -15,10 +15,9 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Two-step sign-in is available to staff but not required.
 
 ## Redesign in progress
-- Only the home page, header, sidebar, phone bar and footer have the new design. Other pages still show the older cards with line drawings.
-- LUSH Bot exists as pictures only. It isn't on empty pages yet (phase 2E), and it doesn't move.
+- The admin portal has the new colours but still its old layout (phase 2F).
+- LUSH Bot exists as pictures only. It doesn't move.
 - The side promo of LUSH HUNT and the chest in its cover are from phase 2C. The new banner shows the chest in a warmer gold.
-- The "page not found" screen has no main heading, which screen readers use to find their way. Planned for phase 2E.
 
 ## Technical
 - Rooms are in one process's memory. Restarting the API cancels open matches.
@@ -31,4 +30,5 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 ## Content
 - Legal documents are drafts and say so. The support email is a placeholder.
 - Arabic was written with care but not reviewed by a native editor.
+- The accessibility note on each game page is in English on the Arabic pages too. It comes from the game's data, which has no Arabic version of it yet.
 - The open and closed countries are examples.

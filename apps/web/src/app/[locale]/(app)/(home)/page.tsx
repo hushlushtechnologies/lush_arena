@@ -1,12 +1,14 @@
 import { Badge, Button, cn } from "@lush/ui";
 import { ArrowRight } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { cookies } from "next/headers";
 import Image, { type StaticImageData } from "next/image";
-import type { Category, Game } from "@lush/types";
+import type { Category, Game, Me } from "@lush/types";
 import eventsArt from "@/art/card-events-v1.webp";
 import membershipArt from "@/art/card-membership-v1.webp";
 import { CampaignArt } from "@/components/campaign-art";
 import { CoverArt } from "@/components/cover";
+import { FirstSteps } from "@/components/first-steps";
 import { Lobby } from "@/components/lobby";
 import { Sponsor } from "@/components/sponsor";
 import { Ago } from "@/components/text";
@@ -15,6 +17,7 @@ import { COVERS, worldOf } from "@/lib/art";
 import { CAMPAIGNS, WELCOME } from "@/lib/campaigns";
 import { toCover } from "@/lib/cover-game";
 import { get, getMe } from "@/lib/server";
+import { STEPS_COOKIE, type Step } from "@/lib/steps";
 
 interface Banner { id: string; title: string; subtitle: string; ctaLabel: string; ctaLink: string; artwork: string; placement: string }
 interface HomeData { games: Game[]; banners: Banner[]; announcements: { id: string; title: string; body: string; publishedAt: string }[]; plans: { id: string; name: string; monthly: string }[]; recent: string[] }
@@ -29,6 +32,13 @@ function SideCard({ href, src, title, body, ground, focus }: { href: string; src
     </Link>
   );
 }
+/** Only for a player's first two weeks, and only while something is left to do. */
+async function firstSteps(me: Me | null, played: boolean, playHref: string): Promise<Step[] | null> {
+  if (!me || Date.now() - new Date(me.createdAt).getTime() > 14 * 86_400_000 || (await cookies()).has(STEPS_COOKIE)) return null;
+  const friends = await get<{ friends: unknown[] }>("/social/friends").then((r) => r.friends.length > 0, () => true);
+  const steps: Step[] = [{ id: "play", href: playHref, done: played }, { id: "email", href: "/verify", done: me.emailVerified }, { id: "avatar", href: "/settings", done: me.avatar !== "crest-01" }, { id: "friend", href: "/friends", done: friends }];
+  return steps.every((s) => s.done) ? null : steps;
+}
 export default async function HomePage() {
   const [t, c, locale, d, categories, me] = await Promise.all([getTranslations("home"), getTranslations("common"), getLocale(), get<HomeData>("/home"), get<Category[]>("/categories"), getMe()]);
   const open = d.games.filter((g) => g.playable);
@@ -39,6 +49,7 @@ export default async function HomePage() {
   // "Play now" goes straight into a game: the last one played, or the most popular one.
   const first = d.recent.map((id) => open.find((g) => g.id === id)).find(Boolean) ?? [...open].sort((a, b) => b.popularity - a.popularity)[0];
   const paid = d.plans.filter((p) => Number(p.monthly) > 0).sort((a, b) => Number(a.monthly) - Number(b.monthly));
+  const steps = await firstSteps(me, d.recent.length > 0, first ? `/play/${first.slug}` : "/games");
   const panel = "rounded-xl bg-card p-5 shadow-[inset_0_0_0_1px_var(--tile-line)]";
   return (
     <div data-lobby className="grid grid-cols-[minmax(0,1fr)] gap-5 md:gap-6.5">
@@ -56,6 +67,7 @@ export default async function HomePage() {
           <SideCard href="/membership" src={membershipArt} title={t("membership")} body={paid[0] ? t("membershipBody", { plans: new Intl.ListFormat(locale, { type: "conjunction" }).format(paid.map((p) => p.name)), price: c("aed", { amount: Number(paid[0].monthly) }) }) : t("membershipFree")} ground="#0a4034" focus="object-[88%_50%]" />
         </div>
       </div>
+      {steps && <FirstSteps steps={steps} />}
       <Lobby games={d.games.map(toCover)} categories={categories} />
       {strips.length > 0 && <div className="grid gap-2 md:gap-3 lg:grid-cols-2">{strips.map((b) => { const art = CAMPAIGNS[b.artwork]; return (
         <Link key={b.id} href={b.ctaLink || "/games"} className={cn("group relative flex min-h-36 items-center overflow-hidden rounded-xl md:min-h-40", art?.bright ? "text-[#1a1002]" : "text-white")} style={{ background: art?.ground ?? worldOf(b.artwork) }}>

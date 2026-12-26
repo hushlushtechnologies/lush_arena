@@ -29,6 +29,11 @@ test("two players finish XO Clash in a private room, then ask for a rematch", as
   await expect(o.getByText("Wants a rematch")).toBeVisible();
   await o.getByRole("button", { name: "Rematch" }).click();
   await expect(o.getByText("Your turn", { exact: true }).or(o.getByText(/^\w+ to move$/))).toBeVisible({ timeout: 15_000 });
+  // Leaving a running match asks first, and staying keeps it going.
+  await x.getByRole("button", { name: "Leave", exact: true }).click();
+  await x.getByRole("button", { name: "Keep playing" }).click();
+  await expect(x.getByRole("dialog")).toHaveCount(0);
+  await x.getByRole("button", { name: "Leave", exact: true }).click();
   await x.getByRole("button", { name: "Forfeit and leave" }).click();
   await expect(o.getByText("You won")).toBeVisible();
   expect(errors).toEqual([]);

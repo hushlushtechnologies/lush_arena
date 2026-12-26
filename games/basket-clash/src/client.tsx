@@ -27,11 +27,11 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BasketState>) {
     const bg = scene.add.graphics();
     const g = scene.add.graphics();
     const { w, h, floor } = COURT;
-    // The court, engraved: floor boards, key and stands.
-    bg.fillStyle(INK.panel).fillRect(0, floor, w, h - floor);
-    bg.lineStyle(1, INK.gold, 0.5).lineBetween(0, floor, w, floor);
-    for (let x = 0; x <= w; x += 50) bg.lineStyle(1, INK.gold, 0.12).lineBetween(x, floor, x - 30, h);
-    for (let r = 0; r < 5; r++) bg.lineStyle(1, INK.gold, 0.1 - r * 0.012).strokeEllipse(w / 2, floor - 40, 980 - r * 120, 470 - r * 62);
+    // The court of the cover: a deep floor with pale lines, and rows of seats behind it.
+    for (let r = 0; r < 5; r++) bg.fillStyle(INK.black, 0.05).fillEllipse(w / 2, floor + 10, 1000 - r * 110, 620 - r * 86);
+    bg.fillStyle(INK.black, 0.34).fillRect(0, floor, w, h - floor);
+    bg.fillStyle(INK.ivory, 0.85).fillRect(0, floor, w, 3);
+    for (let x = 0; x <= w; x += 50) bg.lineStyle(1.5, INK.ivory, 0.14).lineBetween(x, floor + 3, x - 30, h);
     scene.input.on("pointerdown", (p: Phaser.Input.Pointer) => { aim.current.keys = false; aim.current.drag = { x: p.worldX, y: p.worldY, dx: 0, dy: 0 }; });
     scene.input.on("pointermove", (p: Phaser.Input.Pointer) => { const d = aim.current.drag; if (d) { d.dx = p.worldX - d.x; d.dy = p.worldY - d.y; } });
     const release = () => { const d = aim.current.drag; if (!d) return; const v = velocity(); aim.current.drag = null; if (Math.hypot(d.dx, d.dy) > 18) shoot(v.vx, v.vy); };
@@ -45,24 +45,24 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BasketState>) {
       const hx = hoopX(s), hy = s.hoop.y;
       g.clear();
       // Stand and backboard
-      g.lineStyle(4, INK.line).lineBetween(hx + 80, floor, hx + 80, hy - 40).lineBetween(hx + 80, hy - 40, hx + 52, hy - 30);
-      g.fillStyle(INK.panel).fillRect(hx + HOOP_W / 2 + 14, hy - 95, 10, 117);
-      g.lineStyle(2, INK.champagne, 0.9).strokeRect(hx + HOOP_W / 2 + 14, hy - 95, 10, 117);
-      g.lineStyle(2, INK.gold, 0.9).lineBetween(hx + HOOP_W / 2, hy, hx + HOOP_W / 2 + 14, hy);
+      g.lineStyle(7, 0x3d0a06).lineBetween(hx + 80, floor, hx + 80, hy - 40).lineBetween(hx + 80, hy - 40, hx + 52, hy - 30);
+      g.fillStyle(INK.ivory).fillRect(hx + HOOP_W / 2 + 14, hy - 95, 10, 117);
+      g.fillStyle(0xe08a1e).fillRect(hx + HOOP_W / 2 + 12, hy - 44, 4, 40);
+      g.lineStyle(4, INK.champagne).lineBetween(hx + HOOP_W / 2, hy, hx + HOOP_W / 2 + 14, hy);
       // Aim: dotted path for the first part of the flight only, so distance still takes skill.
       const a = aim.current;
       if (live && !b.live && s.reload === 0 && (a.drag ? Math.hypot(a.drag.dx, a.drag.dy) > 18 : a.keys)) {
         const v = velocity();
-        for (let i = 1; i <= 12; i++) { const q = i * 0.045; g.fillStyle(INK.champagne, 1 - i / 14).fillCircle(b.x + v.vx * q, b.y + v.vy * q + 490 * q * q, 3.6 - i * 0.18); }
+        for (let i = 1; i <= 12; i++) { const q = i * 0.045; g.fillStyle(INK.white, 1 - i / 14).fillCircle(b.x + v.vx * q, b.y + v.vy * q + 490 * q * q, 3.6 - i * 0.18); }
       }
       if (b.live && !reducedMotion) { trail.push({ x: b.x, y: b.y }); if (trail.length > 14) trail.shift(); } else trail.length = 0;
-      trail.forEach((p, i) => g.fillStyle(INK.gold, i / 70).fillCircle(p.x, p.y, BALL_R * (0.4 + i / 26)));
+      trail.forEach((p, i) => g.fillStyle(0xffc27a, i / 60).fillCircle(p.x, p.y, BALL_R * (0.4 + i / 26)));
       if (b.x > -200) {
         spin += b.live ? dt / 180 : 0;
         g.fillStyle(INK.black, 0.35).fillEllipse(b.x, floor + 8, 34 * clamp(b.y / floor, 0.3, 1), 7);
-        g.fillStyle(INK.gold).fillCircle(b.x, b.y, BALL_R);
-        g.fillStyle(INK.champagne, 0.55).fillCircle(b.x - 5, b.y - 6, 6);
-        g.lineStyle(1.6, INK.lacquer, 0.85).strokeCircle(b.x, b.y, BALL_R - 0.5);
+        g.fillStyle(0xf28a26).fillCircle(b.x, b.y, BALL_R);
+        g.fillStyle(0xffc27a, 0.7).fillCircle(b.x - 5, b.y - 6, 6);
+        g.lineStyle(2, 0x3d1604, 0.95).strokeCircle(b.x, b.y, BALL_R - 0.5);
         const c = Math.cos(spin) * BALL_R, n = Math.sin(spin) * BALL_R;
         g.lineBetween(b.x - c, b.y - n, b.x + c, b.y + n).lineBetween(b.x + n, b.y - c, b.x - n, b.y + c);
       }
@@ -71,19 +71,19 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BasketState>) {
       const sag = reducedMotion ? 0 : net * 10;
       for (let i = 0; i <= 5; i++) {
         const x1 = hx - HOOP_W / 2 + (HOOP_W / 5) * i, x2 = hx - HOOP_W / 3.4 + ((HOOP_W / 1.7) / 5) * i;
-        g.lineStyle(1.2, INK.white, 0.55).lineBetween(x1, hy, x2, hy + 40 + sag);
+        g.lineStyle(1.8, INK.white, 0.85).lineBetween(x1, hy, x2, hy + 40 + sag);
         if (i < 5) g.lineBetween(x1, hy, x2 + HOOP_W / 8.5, hy + 40 + sag).lineBetween(x1 + HOOP_W / 5, hy, x2, hy + 40 + sag);
       }
-      g.lineStyle(5, 0xe07a3a).lineBetween(hx - HOOP_W / 2, hy, hx + HOOP_W / 2, hy);
+      g.lineStyle(6, INK.champagne).lineBetween(hx - HOOP_W / 2, hy, hx + HOOP_W / 2, hy);
       if (s.last && s.last.at !== seen) {
         seen = s.last.at;
         if (s.last.kind !== "miss") net = 1;
-        popText(scene, hx, hy - 116, s.last.kind === "miss" ? t("basket.miss") : `${s.last.kind === "swish" ? `${t("basket.swish")} ` : ""}+${s.last.points}`, s.last.kind === "miss" ? "#ff8a80" : "#F5D98B", reducedMotion);
+        popText(scene, hx, hy - 116, s.last.kind === "miss" ? t("basket.miss") : `${s.last.kind === "swish" ? `${t("basket.swish")} ` : ""}+${s.last.points}`, s.last.kind === "miss" ? "#ffffff" : "#ffe08a", reducedMotion);
         sound.play(s.last.kind === "miss" ? "bad" : "good");
       }
     };
   };
-  return <PhaserHost width={COURT.w} height={COURT.h} build={build} label={t("basket.board")} className="mx-auto w-[min(100%,104dvh)] cursor-grab active:cursor-grabbing" />;
+  return <PhaserHost width={COURT.w} height={COURT.h} build={build} label={t("basket.board")} className="mx-auto w-[min(100%,calc(var(--play,62dvh)*1.667))] cursor-grab active:cursor-grabbing" />;
 }
 const client: GameClient<BasketState> = { logic: basketClash, View, canvas: true, hud: (s) => [{ key: "baskets", value: `${s.makes}/${s.attempts}` }, { key: "streak", value: s.streak }], secondsLeft: (s) => Math.ceil(s.ticksLeft / 120) };
 export default client;

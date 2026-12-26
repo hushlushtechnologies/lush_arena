@@ -3,7 +3,7 @@ import Phaser from "phaser";
 import { useEffect, useRef } from "react";
 
 export { Phaser };
-export const INK = { black: 0x080808, lacquer: 0x0f0d09, panel: 0x1a1610, line: 0x3a3020, deep: 0x996515, gold: 0xd4af37, champagne: 0xf5d98b, white: 0xfaf9f6, bad: 0xe0564f, ok: 0x59b58c } as const;
+export const INK = { black: 0x080808, lacquer: 0x0f0d09, panel: 0x1a1610, line: 0x3a3020, deep: 0x996515, gold: 0xd4af37, champagne: 0xf5d98b, white: 0xfaf9f6, ivory: 0xfbf5e6, bad: 0xe0564f, ok: 0x59b58c } as const;
 export type Frame = (deltaMs: number, now: number) => void;
 
 /**
@@ -30,8 +30,8 @@ export function PhaserHost({ width, height, build, label, className }: { width: 
   return <div ref={el} role="img" aria-label={label} className={className} style={{ aspectRatio: `${width} / ${height}`, touchAction: "none", minWidth: 0, overflow: "hidden", contain: "size layout" }} />;
 }
 
-/** Short floating text such as +3. */
+/** Short floating text such as +3. The dark outline keeps it readable on every game colour. */
 export function popText(scene: Phaser.Scene, x: number, y: number, text: string, color: string, still: boolean) {
-  const o = scene.add.text(x, y, text, { fontFamily: '"Space Grotesk Variable", sans-serif', fontSize: "26px", fontStyle: "bold", color, resolution: 2 }).setOrigin(0.5).setDepth(20);
+  const o = scene.add.text(x, y, text, { fontFamily: '"Space Grotesk Variable", sans-serif', fontSize: "26px", fontStyle: "bold", color, stroke: "#1a0f08", strokeThickness: 5, resolution: 2 }).setOrigin(0.5).setDepth(20);
   scene.tweens.add({ targets: o, y: still ? y : y - 46, alpha: 0, duration: 800, ease: "Cubic.easeOut", onComplete: () => o.destroy() });
 }

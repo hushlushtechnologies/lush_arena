@@ -30,6 +30,6 @@ export interface RoomState {
   code: string; gameId: string; visibility: "public" | "private" | "matchmaking"; capacity: number; difficulty: 1 | 2 | 3; hostId: string; phase: RoomPhase; players: RoomPlayer[]; spectators: number;
   startsAt: number | null; endsAt: number | null; matchId: string | null; seed: number | null;
   xo: { board: number[]; turn: string; marks: Record<string, 1 | 2>; turnEndsAt: number; line: number[] | null } | null;
-  results: RoomResult[] | null; note: string | null; serverNow: number;
+  results: RoomResult[] | null; note: string | null; /** How many matches this room has started, this one included. Only for show. */ round: number; serverNow: number;
 }
 export interface RoomChat { id: string; userId: string; name: string; body: string; at: string }

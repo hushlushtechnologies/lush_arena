@@ -48,7 +48,7 @@ Only LUSH Bot exists, as a model made in code. It can be drawn from any side, in
 | 05 | Racer | Future racing games | Black suit with gold lines, helmet under the arm | Helmet, gloves | Planned |
 | 06 | Puzzle Master | Brain and puzzle games | Calm, ivory coat, wine-red details | Tile set | Planned |
 
-**LUSH Bot's sheet:** open [previews/pictures.html](../design/v0.2.0/previews/pictures.html). It shows the views, faces, materials, colours and poses. The poses go on empty pages, errors and the first steps in phase 2E.
+**LUSH Bot's sheet:** open [previews/pictures.html](../design/v0.2.0/previews/pictures.html). It shows the views, faces, materials, colours and poses. The poses are on empty pages, errors, results, the first steps and the sign-in pages.
 
 Each character sheet needs: front, side and back view, colours, materials, five faces, accessories, and idle, action and victory poses. People should show a mix of ages, body types and backgrounds, with modest clothing that suits all our regions.
 

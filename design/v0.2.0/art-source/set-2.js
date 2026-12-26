@@ -62,6 +62,7 @@ const BOTS = {
 };
 const softbox = (i = 1) => studio([{ u: 0.79, v: 0.6, w: 0.36, h: 0.44, s: 0.16, c: [1, 0.94, 0.84], i: 1.5 * i }, { u: 0.88, v: 0.7, w: 0.1, h: 0.24, s: 0.03, c: [1, 1, 1], i: 6 }, { u: 0.12, v: 0.64, w: 0.12, h: 0.5, s: 0.03, c: [1, 1, 1], i: 7 }, { u: 0.6, v: 0.6, w: 0.07, h: 0.6, s: 0.02, c: [1, 0.88, 0.7], i: 9 }, { u: 0.38, v: 0.92, w: 0.5, h: 0.14, s: 0.05, c: [1, 1, 1], i: 5 }], [0.12, 0.11, 0.1]);
 export function cutout(j) {
+  if (j.pass) return pass(j);
   if (j.ball) { const s = new THREE.Scene(); s.add(ball(1, { lacquer: M.lacquer, gold: M.gold, visor: M.visor, glow: () => M.glow("#ffbf4a", 2.2), ivory: M.ivory, rubber: M.rubber }[j.ball]())); s.background = null; s.environment = softbox(); s.add(area("#fff4e0", 20, 2.6, 2.6, [-3.6, 3.4, 5], [0, 0, 0])); return shoot({ scene: s, camera: cam([0, 0, 11], [0, 0, 0], 11.5, 1), exposure: 1, ...j }); }
   const s = new THREE.Scene(), o = { ...(BOTS[j.bot]?.() ?? {}), ...(j.eyes ? { eyes: j.eyes, mouth: undefined, tilt: [0, 0, 0] } : {}) }; s.add(at(bot(o), 0, 0, 0, 0, j.turn ?? { run: 0.75, point: -0.1, think: -0.15 }[j.bot] ?? 0.1, 0)); s.background = null; s.environment = softbox();
   s.add(area("#fff4e0", 20, 2.6, 2.6, [-3.6, 5.4, 5], [0, 1.4, 0]), area("#ffd48a", 34, 1.4, 4.4, [4.4, 3, -2.4], [0, 1.4, 0]), area("#ffffff", 22, 1.2, 4, [-4.4, 3, -2.8], [0, 1.4, 0]));
@@ -85,4 +86,16 @@ const SETS = {
 export function campaign(j) {
   const s = new THREE.Scene(), S = SETS[j.campaign](), wall = dress(s, "pop", S.wall, "", S.rim, S.o); s.add(...S.add, ...(S.light ?? [])); s.background = wall.clone().multiplyScalar(0.2);
   const sh = SHAPES[j.shape], box = j.box ?? (j.h >= j.w && S.tall ? S.tall : S.box); return shoot({ scene: s, camera: frame(box, { ...sh, ...(j.in ? { in: j.in } : {}), flip: j.flip }, j.w, j.h), exposure: j.exp ?? 0.9, tone: THREE.NeutralToneMapping, ...j });
+}
+
+// ---------- one membership card on its own, see-through behind it. The name of the plan is live text on the page, so the card carries only the mark and its trim.
+function pass(j) {
+  const g = M.gold(), k = M.lacquer(), i = M.ivory(), [m, t] = { free: [i, g], plus: [k, g], elite: [g, k] }[j.pass], s = new THREE.Scene();
+  const rays = j.pass === "free" ? [] : [0, 1, 2, 3].map((n) => at(rbox(0.018, 0.34 + n * 0.16, 0.022, 0.006, t), 0.38 + n * 0.17, 0.34 - n * 0.06, 0.045, 0, 0, -0.5));
+  const gems = j.pass === "elite" ? ["#d81e4a", "#1fb37a", "#2a6df0"].map((c, n) => at(ball(0.062, E(c, 0.05)), -0.88 + n * 0.19, -0.25, 0.06)) : j.pass === "plus" ? [at(rbox(0.34, 0.22, 0.04, 0.03, g), -0.77, -0.23, 0.04)] : [];
+  s.add(at(grp(rbox(2.3, 1.45, 0.08, 0.04, m), at(torus(0.3, 0.028, t, PI * 1.5), -0.7, 0.29, 0.055, 0, 0, -PI / 4), at(torus(0.18, 0.017, t, PI * 1.5), -0.7, 0.29, 0.055, 0, 0, -PI / 4), at(ball(0.062, t), -0.7, 0.29, 0.055), at(rbox(1.86, 0.045, 0.03, 0.01, t), 0, -0.5, 0.045), ...rays, ...gems), 0, 0, 0, j.rx ?? -0.12, j.ry ?? -0.4, 0.1));
+  // A quiet room with narrow lamps: the flat face keeps its own colour, and only the edges and the mark shine.
+  s.background = null; s.environment = studio([{ u: 0.12, v: 0.64, w: 0.12, h: 0.5, s: 0.05, c: [1, 1, 1], i: 5 }, { u: 0.5, v: 0.86, w: 0.4, h: 0.12, s: 0.06, c: [1, 0.95, 0.86], i: 3 }, { u: 0.62, v: 0.6, w: 0.08, h: 0.6, s: 0.06, c: [1, 0.88, 0.7], i: 2 }], j.base ?? [0.3, 0.27, 0.22]);
+  s.add(area("#fff4e0", j.key ?? 9, 2.6, 2.6, [-3.4, 3.6, 5], [0, 0, 0]), area("#ffd48a", 16, 1.2, 4, [4.2, 1.5, -2.2], [0, 0, 0]));
+  return shoot({ scene: s, camera: cam([0, 0, 9], [0, 0, 0], 13.2, j.w / j.h), exposure: j.exp ?? 1, tone: THREE.NeutralToneMapping, ...j });
 }

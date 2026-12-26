@@ -1,6 +1,6 @@
 # Asset list
 
-Every picture the player site has, version 0.2.0. The files are in `apps/web/src/art`: 62 files, 1298 KB together. A page loads only the few it shows.
+Every picture the player site has, version 0.2.0. The files are in `apps/web/src/art`: 65 files, 1352 KB together. A page loads only the few it shows.
 
 **The same for all files on this page**
 - **Source:** 3D scenes written in code for this project, in [design/v0.2.0/art-source](../design/v0.2.0/art-source), and ray traced on this PC. No outside models, photos, textures or logos were used.
@@ -14,8 +14,11 @@ Every picture the player site has, version 0.2.0. The files are in `apps/web/src
 | File | Pixels | Size | Used for |
 | --- | --- | --- | --- |
 | `hero-welcome-v1.webp` | 1680 × 560 | 47.5 KB | Welcome banner on the home page, on phones and from 1440 px |
-| `card-events-v1.webp` | 900 × 400 | 9.7 KB | Free-entry events card on the home page |
+| `card-events-v1.webp` | 900 × 400 | 9.7 KB | Free-entry events card on the home page, and the top of the tournaments page |
 | `card-membership-v1.webp` | 900 × 400 | 10.7 KB | Membership card on the home page |
+| `card-plan-free-v1.webp` | 640 × 440 | 18.0 KB | Free plan on the membership page |
+| `card-plan-plus-v1.webp` | 640 × 440 | 20.3 KB | Plus plan on the membership page |
+| `card-plan-elite-v1.webp` | 640 × 440 | 16.0 KB | Elite plan on the membership page |
 
 ## Campaign pictures
 Used when an administrator picks the artwork for a banner. From a window width of 1440 px, the wide one is the main banner and the card is the half-width strip. Below that, the compact one ("phone" in its name) is used for both. LUSH HUNT is on the home page now. The others are ready and appear once a banner uses them. New games has letters in it, so it has a second drawing for Arabic instead of being mirrored.
@@ -43,7 +46,7 @@ Used when an administrator picks the artwork for a banner. From a window width o
 | `campaign-new-games-phone-ar-v1.webp` | 780 × 444 | 18.9 KB | New games, Arabic |
 
 ## Game covers
-Used on the home page, in the search window, and in campaign banners for the same game.
+Used on every page that shows a game, as the picture behind the start of a game, on the sign-in pages, and in campaign banners for the same game.
 
 | File | Pixels | Size | Game |
 | --- | --- | --- | --- |
@@ -86,7 +89,7 @@ Transparent background.
 | `icon-practice-v1.webp` | 176 × 176 | 5.0 KB | Practice |
 
 ## LUSH Bot
-Transparent background. Not on any page yet: phase 2E puts them on empty pages, errors and the first steps.
+Transparent background. On empty pages, errors, waiting screens, results, the first steps and the sign-in pages.
 
 | File | Pixels | Size | Pose |
 | --- | --- | --- | --- |

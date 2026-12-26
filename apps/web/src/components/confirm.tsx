@@ -1,5 +1,6 @@
 "use client";
-import { Button, Dialog, DialogContent, DialogTrigger } from "@lush/ui";
+import { Button, Dialog, DialogTrigger } from "@lush/ui";
+import { DialogContent } from "@/components/dialog";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 /** Names the consequence and repeats the action on the button. */

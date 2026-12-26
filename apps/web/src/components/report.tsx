@@ -1,5 +1,6 @@
 "use client";
-import { Button, Dialog, DialogContent, DialogTrigger, Field, Select, Textarea } from "@lush/ui";
+import { Button, Dialog, DialogTrigger, Field, Select, Textarea } from "@lush/ui";
+import { DialogContent } from "@/components/dialog";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { api, useAct } from "@/lib/api";

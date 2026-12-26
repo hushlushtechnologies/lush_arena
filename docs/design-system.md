@@ -1,6 +1,6 @@
 # Design system
 
-> **Version 0.2.0, Direction C.** In use on the home page, header, sidebar, phone bar and footer. The colours, corners and buttons apply everywhere, including the admin portal. The other player pages keep their old layout and covers until phase 2E, and the portal until 2F.
+> **Version 0.2.0, Direction C.** In use on every player page and in all six games. The admin portal has the colours, corners and buttons, and keeps its old layout until phase 2F.
 
 **Idea.** A calm black (or ivory) room with bright toys in it. Each game owns one colour and one 3D scene. Gold belongs to the brand and to the main button, so it means something again.
 
@@ -44,7 +44,26 @@ Space Grotesk for headings, covers and scores, Inter for text, IBM Plex Sans Ara
 | From 1100 px | Full sidebar, which can be collapsed | 6 per row |
 
 ## Components
-Shared ones are in `packages/ui`, built on Radix: buttons, fields, dialogs, drawers, menus, tabs, tables, badges, empty and error states. New in the player site for 0.2.0: game cover, scrolling row, category bar, banner, side card and campaign card.
+Shared ones are in `packages/ui`, built on Radix: buttons, fields, dialogs, drawers, menus, tabs, tables, badges, empty and error states. New in the player site for 0.2.0: game cover, scrolling row, category bar, banner, side card, campaign card, panel, LUSH Bot message, first steps and match screen.
+
+**Panel** (`panel.tsx`) is the one surface for content on a page: card colour, 12 px corners, no border in the dark theme and a thin outline in the light one.
+
+**LUSH Bot message** (`bot.tsx`) is used when a page is empty, something failed or a page doesn't exist. It has a picture, one line that says what is going on, a hint and a button. The picture is decoration, so screen readers skip it and read the text.
+
+**First steps** (`first-steps.tsx`) are on the home page during a player's first 14 days: play a round, confirm the email, choose an avatar, add a friend. They go away when all four are done or when the player closes them.
+
+**Match screen** (`play/match.tsx`) is the same frame for all six games.
+
+| Part | What it shows |
+| --- | --- |
+| Top line | Leave, game, room or level, connection, rules, sound, full screen |
+| Score line | The players with score or mark, and in the middle the time or the round |
+| Field | The game on its own colour. It is never taller than the window |
+| Over the field | Countdown, waiting, and the result with LUSH Bot |
+
+The frame is dark in both themes, so the game's colour looks the same. You always stand first in the score line. Leaving a running match asks first, also when a link is clicked. The game draws inside the frame and never decides a result: scoring and checking stay on the server.
+
+**Sound.** Three switches: all sound, effects, music. They are in the match screen and in Settings, and are saved on the device. Music is off until someone turns it on, and nothing plays before a game starts.
 
 **Campaign pictures** (`campaign-art.tsx`) are drawn for each place: a wide one, a card, and a compact one for every window below 1440 px. The side with the text is empty, and the start of the picture fades into the banner's colour. On phones the welcome banner shows the middle of the wide picture, so the robot stays large. In Arabic the picture is mirrored, unless it has letters in it and its own Arabic drawing.
 

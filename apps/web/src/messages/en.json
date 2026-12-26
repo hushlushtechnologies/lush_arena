@@ -92,7 +92,8 @@
       "news": "News",
       "security": "Security",
       "support": "Support"
-    }
+    },
+    "emptyUnread": "You have read everything"
   },
   "notices": {
     "maintenance": "{title}: {from} to {to}",
@@ -287,14 +288,15 @@
     "starts": "Starts",
     "endedOn": "Ended",
     "entrants": "{n, plural, one {# player} other {# players}}",
-    "reward": "{n} points for first place",
+    "reward": "{n} points for your first score",
     "play": "Play",
     "joined": "You’re in",
     "join": "Join free",
     "standings": "Standings",
     "standingsLead": "Best verified solo score during the event.",
-    "noScores": "No scores yet. Yours could be the first.",
-    "joinedToast": "You’re in. Your best solo score now counts."
+    "noScores": "Yours could be the first.",
+    "joinedToast": "You’re in. Your best solo score now counts.",
+    "noScoresTitle": "No scores yet"
   },
   "games": {
     "title": "Games",
@@ -370,7 +372,6 @@
     "losses": "Losses",
     "rating": "Rating",
     "facts": "Details",
-    "requirements": "What you need",
     "requirementsCanvas": "A current version of Chrome, Edge, Firefox or Safari with hardware graphics on.",
     "requirementsBody": "A current version of Chrome, Edge, Firefox or Safari.",
     "accessibility": "Accessibility",
@@ -405,10 +406,10 @@
     "everyone": "Everyone",
     "friends": "Friends",
     "byGame": "Ranked by best score in this game.",
-    "byTotal": "Ranked by the sum of each player’s best score in every game."
+    "byTotal": "Ranked by the sum of each player’s best score in every game.",
+    "demoIncluded": "Some of these players are sample data."
   },
   "play": {
-    "sound": "Sound",
     "fullscreen": "Full screen",
     "hud": {
       "score": "Score",
@@ -549,7 +550,42 @@
       "rotate": "Turn",
       "drop": "Drop",
       "down": "Move down"
-    }
+    },
+    "soundMenu": "Sound settings",
+    "sounds": {
+      "on": "All sound",
+      "effects": "Effects",
+      "music": "Music"
+    },
+    "fullscreenOff": "Leave full screen",
+    "help": "How to play",
+    "controlsTitle": "Controls",
+    "clockRuns": "The clock keeps running while this is open.",
+    "close": "Close",
+    "leave": "Leave",
+    "keep": "Keep playing",
+    "askSolo": {
+      "title": "Leave this round?",
+      "body": "It stops here and no score is saved.",
+      "action": "Leave the round"
+    },
+    "askRoom": {
+      "title": "Forfeit this match?",
+      "body": "If you leave now, the match counts as a forfeit for you."
+    },
+    "offline": "Offline",
+    "offlineHint": "You can finish the round. The score is sent when the connection is back.",
+    "connected": "Connected",
+    "seconds": "seconds left",
+    "roundN": "Round {n}",
+    "ready": "Ready to play?",
+    "finished": "Round finished",
+    "checking": "Checking your result",
+    "sendAgain": "Send again",
+    "notSent": "Your score has not been sent yet.",
+    "notSentHint": "The connection dropped. Your round is kept on this page.",
+    "standings": "Live standings",
+    "guestName": "Guest"
   },
   "rooms": {
     "title": "Multiplayer",
@@ -604,14 +640,12 @@
     "forfeit": "Forfeit and leave",
     "leave": "Leave",
     "spectateScores": "Everyone is playing the same board. Live scores are in the list.",
-    "scoreboard": "Players",
     "host": "Host",
     "you": "you",
     "away": "Disconnected",
     "ready": "Ready",
     "notReady": "Not ready",
     "wantsRematch": "Wants a rematch",
-    "theirTurn": "Their turn",
     "finished": "Finished",
     "playingNow": "Playing",
     "copied": "Link copied",
@@ -671,7 +705,13 @@
     "report": "Report {name}",
     "rematchAsked": "Rematch requested",
     "rematch": "Rematch",
-    "seeBoard": "Leaderboard"
+    "seeBoard": "Leaderboard",
+    "vs": "VS",
+    "quickFor": "Quick match in {game}",
+    "searchingHint": "Keep this page open. The match starts by itself.",
+    "notSent": "Your score has not been sent yet",
+    "notSentHint": "The live server did not answer. Your round is kept on this page.",
+    "connected": "Connected"
   },
   "report": {
     "title": "Report {name}",
@@ -760,12 +800,14 @@
   "errorPage": {
     "title": "This page did not load",
     "body": "The server may be starting or stopped. Check that it is running, then try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "home": "Go to the home page"
   },
   "notFound": {
     "title": "We could not find that page",
     "body": "It may have moved, or the link may be wrong.",
-    "cta": "Browse games"
+    "cta": "Browse games",
+    "home": "Go to the home page"
   },
   "favourites": {
     "title": "Favourites",
@@ -888,7 +930,11 @@
       "loss": "Lost",
       "draw": "Draw",
       "forfeit": "Forfeit"
-    }
+    },
+    "playOwn": "Play a round",
+    "noBadgesSelf": "Achievements you unlock appear here.",
+    "seeAll": "See all achievements",
+    "times": "Rounds"
   },
   "wallet": {
     "title": "Virtual wallet",
@@ -920,12 +966,25 @@
     "activity": "Activity",
     "reference": "Reference",
     "points": "Points",
-    "after": "Balance after"
+    "after": "Balance after",
+    "howTitle": "How you earn points",
+    "how": {
+      "game": "Finish a round and the server checks it",
+      "win": "Win a match against other players",
+      "achievement": "Unlock an achievement",
+      "event": "Join a free event and set your first score in it",
+      "welcome": "Create your account",
+      "varies": "Varies",
+      "once": "once"
+    },
+    "cap": "Rounds and wins together give up to {n} points a day.",
+    "useCta": "See avatars",
+    "play": "Play a round"
   },
   "membership": {
     "title": "Membership",
     "lead": "Every game is free. Paid plans add comfort and looks.",
-    "sandbox": "Sandbox mode. No payment provider is connected, no card is asked for and nothing is charged. Changing plan here only updates your local database.",
+    "sandbox": "Sandbox mode. No payment provider is connected, no card is asked for and nothing is charged. Changing your plan only changes what you can use on this site.",
     "yourPlan": "Your plan",
     "freeNote": "No renewal, no card.",
     "endsOn": "Ends on {date}. You keep your benefits until then.",
@@ -987,7 +1046,8 @@
       "active": "Active",
       "cancelled": "Cancelled",
       "expired": "Ended"
-    }
+    },
+    "plans": "Choose a plan"
   },
   "help": {
     "title": "Help centre",
@@ -1042,7 +1102,7 @@
       "security": "Security",
       "privacy": "Privacy",
       "notifications": "Notifications",
-      "appearance": "Appearance",
+      "appearance": "Look and sound",
       "play": "Play limits",
       "account": "Delete account"
     },
@@ -1160,6 +1220,30 @@
     "deleteHint": "Your profile, email and sign-in details are removed. Past match results stay without your name so other players’ records remain correct.",
     "deleteStart": "Delete account",
     "deleteWarn": "This can’t be undone.",
-    "deleteCta": "Delete permanently"
+    "deleteCta": "Delete permanently",
+    "sound": "Sound",
+    "soundHint": "Saved on this device. Nothing plays until you start a game.",
+    "sounds": {
+      "on": "All sound",
+      "onHint": "Turns everything on or off.",
+      "effects": "Effects",
+      "effectsHint": "Short sounds when you move, score or win.",
+      "music": "Music",
+      "musicHint": "A quiet loop during a match."
+    }
+  },
+  "steps": {
+    "title": "First steps",
+    "lead": "{done} of {total} done. LUSH Bot shows you the way.",
+    "play": "Play your first round",
+    "playHint": "Alone, at your own pace.",
+    "email": "Confirm your email",
+    "emailHint": "This opens multiplayer.",
+    "avatar": "Choose your avatar",
+    "avatarHint": "Six are free from the start.",
+    "friend": "Add a friend",
+    "friendHint": "Search for a username.",
+    "done": "Done",
+    "close": "Hide first steps"
   }
 }

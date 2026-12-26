@@ -27,6 +27,15 @@ test("register, verify with the emailed code, sign out, reset the password and s
   await page.getByLabel("6-digit code").fill(await code());
   await page.getByRole("button", { name: "Verify email" }).click();
   await page.waitForURL((u) => u.pathname === "/");
+  // A new player gets four first steps. The email is done already, and closing them lasts.
+  const steps = page.getByRole("region", { name: "First steps" });
+  await expect(steps.getByText("1 of 4 done")).toBeVisible();
+  await expect(steps.getByRole("link", { name: /Play your first round/ })).toBeVisible();
+  await steps.getByRole("button", { name: "Hide first steps" }).click();
+  await expect(steps).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Play now" })).toBeVisible();
+  await expect(steps).toHaveCount(0);
   await page.getByRole("button", { name: /New Player|Account/ }).first().click();
   await page.getByRole("menuitem", { name: "Sign out" }).click();
   await expect(page.getByRole("link", { name: "Sign in" }).first()).toBeVisible();

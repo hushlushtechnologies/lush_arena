@@ -19,7 +19,7 @@ interface Seat extends RoomPlayer { sockets: Set<string>; dropTimer?: NodeJS.Tim
 interface Room {
   id: string; code: string; gameId: string; visibility: "public" | "private" | "matchmaking"; capacity: number; difficulty: Difficulty; hostId: string; phase: RoomPhase; seats: Map<string, Seat>; watchers: Set<string>;
   startsAt: number | null; endsAt: number | null; matchId: string | null; seed: number | null; xo: { board: Cell[]; turn: string; marks: Record<string, 1 | 2>; turnEndsAt: number; line: readonly number[] | null } | null;
-  results: RoomResult[] | null; note: string | null; timers: Set<NodeJS.Timeout>; touched: number; chat: RoomChat[]; settling: boolean;
+  results: RoomResult[] | null; note: string | null; timers: Set<NodeJS.Timeout>; touched: number; chat: RoomChat[]; settling: boolean; round: number;
 }
 
 /**
@@ -47,7 +47,7 @@ export class Rooms implements OnModuleDestroy {
   view(r: Room): RoomState {
     return {
       code: r.code, gameId: r.gameId, visibility: r.visibility, capacity: r.capacity, difficulty: r.difficulty, hostId: r.hostId, phase: r.phase, spectators: r.watchers.size, startsAt: r.startsAt, endsAt: r.endsAt, matchId: r.matchId, seed: r.phase === "lobby" ? null : r.seed,
-      players: [...r.seats.values()].map(({ sockets: _s, dropTimer: _d, forfeit: _f, submission: _x, ...p }) => p), xo: r.xo ? { ...r.xo, line: r.xo.line ? [...r.xo.line] : null } : null, results: r.results, note: r.note, serverNow: Date.now(),
+      players: [...r.seats.values()].map(({ sockets: _s, dropTimer: _d, forfeit: _f, submission: _x, ...p }) => p), xo: r.xo ? { ...r.xo, line: r.xo.line ? [...r.xo.line] : null } : null, results: r.results, note: r.note, round: r.round, serverNow: Date.now(),
     };
   }
   private push(r: Room) { r.touched = Date.now(); this.bus.emit("room", { code: r.code, event: "room:state", data: this.view(r) }); }
@@ -79,7 +79,7 @@ export class Rooms implements OnModuleDestroy {
     do code = Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join(""); while (this.rooms.has(code));
     const capacity = Math.min(o.capacity, g.max_players);
     const row = await this.db.one("insert into rooms (code, game_id, host_id, visibility, capacity, difficulty) values ($1,$2,$3,$4,$5,$6) returning id", [code, o.gameId, u.id, o.visibility, capacity, o.difficulty]);
-    this.rooms.set(code, { id: row!.id, code, ...o, capacity, hostId: u.id, phase: "lobby", seats: new Map(), watchers: new Set(), startsAt: null, endsAt: null, matchId: null, seed: null, xo: null, results: null, note: null, timers: new Set(), touched: Date.now(), chat: [], settling: false });
+    this.rooms.set(code, { id: row!.id, code, ...o, capacity, hostId: u.id, phase: "lobby", seats: new Map(), watchers: new Set(), startsAt: null, endsAt: null, matchId: null, seed: null, xo: null, results: null, note: null, timers: new Set(), touched: Date.now(), chat: [], settling: false, round: 0 });
     return code;
   }
   /** Joining and reconnecting are the same call: a player who still holds a seat simply gets it back. */
@@ -188,6 +188,7 @@ export class Rooms implements OnModuleDestroy {
     r.endsAt = r.startsAt + (engine.maxTicks / engine.hz) * 1000 + SUBMIT_WINDOW;
     const players = [...r.seats.values()].sort((a, b) => a.seat - b.seat);
     for (const s of players) { Object.assign(s, { score: 0, finished: false, wantsRematch: false, forfeit: false, submission: undefined }); this.presence.playing.set(s.id, r.gameId); }
+    r.round += 1; // shown on the match screen, and used for nothing else
     r.matchId = await this.play.createMatch(r.gameId, "multiplayer", r.difficulty, r.seed, players.map((p) => p.id), r.id);
     await this.db.run("update rooms set status = 'playing' where id = $1", [r.id]);
     if (r.gameId === "xo-clash") {

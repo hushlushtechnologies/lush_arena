@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Button, cn, GameArt, toast } from "@lush/ui";
+import { Button, cn, toast } from "@lush/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, Clock, Heart, Swords, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,8 +9,6 @@ import type { Game, Me } from "@lush/types";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { api, useErrorText, useMe } from "@/lib/api";
 import { useFmt } from "@/lib/format";
-
-export const GameThumb = ({ id, className }: { id: string; className?: string }) => <span className={cn("block aspect-[4/3] w-16 shrink-0 overflow-hidden rounded-md", className)}><GameArt id={id} /></span>;
 
 export function FavouriteButton({ game, labelled, className }: { game: Pick<Game, "id" | "name">; labelled?: boolean; className?: string }) {
   const t = useTranslations("games");
@@ -32,23 +30,6 @@ export function FavouriteButton({ game, labelled, className }: { game: Pick<Game
     ? <Button variant="secondary" onClick={flip} aria-pressed={on} className={className}><Heart className={on ? "fill-accent text-accent" : ""} />{on ? t("saved") : t("save")}</Button>
     : <button type="button" onClick={flip} aria-pressed={on} aria-label={t("favourite", { name: game.name })} className={cn("grid size-10 place-items-center rounded-md bg-lacquer/70 text-champagne backdrop-blur-sm hover:bg-lacquer", className)}><Heart className={cn("size-[18px]", on && "fill-current")} /></button>;
 }
-export function GameCard({ game, className }: { game: Game; className?: string }) {
-  const t = useTranslations("games");
-  const f = useFmt();
-  return (
-    <article className={cn("group relative", className)}>
-      <div className="sheen relative aspect-[4/3] overflow-hidden rounded-lg border border-line-strong bg-lacquer transition-[border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-accent">
-        <GameArt id={game.artwork} dim={!game.playable} />
-        {!game.playable && <Badge tone="lacquer" className="absolute bottom-2 start-2">{game.status === "maintenance" ? t("maintenance") : t("soon")}</Badge>}
-        {game.playable && game.playingNow > 0 && <Badge tone="lacquer" className="absolute bottom-2 start-2"><span className="size-1.5 rounded-full bg-[#4ade80]" />{t("playing", { n: f.num(game.playingNow) })}</Badge>}
-      </div>
-      <h3 className="mt-2.5 truncate text-[15px]"><Link href={`/games/${game.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-accent">{game.name}</Link></h3>
-      <p className="truncate text-[13px] text-muted">{game.categoryName}</p>
-      <FavouriteButton game={game} className="absolute end-1.5 top-1.5 z-10 opacity-100 transition-opacity lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 aria-pressed:opacity-100" />
-    </article>
-  );
-}
-export const GameGrid = ({ games }: { games: Game[] }) => <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-4 xl:grid-cols-4 2xl:grid-cols-5">{games.map((g) => <li key={g.id}><GameCard game={g} /></li>)}</ul>;
 export const GameMeta = ({ game, className }: { game: Game; className?: string }) => {
   const t = useTranslations("games");
   const f = useFmt();
@@ -87,4 +68,3 @@ export function Rail({ title, href, children, count, className }: { title: strin
     </section>
   );
 }
-export const GameRail = ({ title, href, games }: { title: string; href?: string; games: Game[] }) => games.length === 0 ? null : <Rail title={title} href={href}>{games.map((g) => <li key={g.id} className="w-[min(44vw,232px)] shrink-0 snap-start"><GameCard game={g} /></li>)}</Rail>;

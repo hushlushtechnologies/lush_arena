@@ -1,0 +1,47 @@
+[
+ {
+  "out": "pass-free",
+  "ball": 1,
+  "pass": "free",
+  "w": 640,
+  "h": 440,
+  "samples": 320,
+  "base": [
+   0.5,
+   0.45,
+   0.36
+  ],
+  "key": 5,
+  "exp": 1.12
+ },
+ {
+  "out": "pass-plus",
+  "ball": 1,
+  "pass": "plus",
+  "w": 640,
+  "h": 440,
+  "samples": 320,
+  "base": [
+   0.5,
+   0.45,
+   0.36
+  ],
+  "key": 5,
+  "exp": 1.12
+ },
+ {
+  "out": "pass-elite",
+  "ball": 1,
+  "pass": "elite",
+  "w": 640,
+  "h": 440,
+  "samples": 320,
+  "base": [
+   0.5,
+   0.45,
+   0.36
+  ],
+  "key": 5,
+  "exp": 1.12
+ }
+]

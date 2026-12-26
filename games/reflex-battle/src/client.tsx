@@ -13,21 +13,21 @@ function View({ runner, t, live }: ViewProps<ReflexState>) {
   const showLast = s.last && (s.phase === "rest" || (s.phase === "wait" && s.last.kind === "falseStart" && s.t < 150));
   const status = showLast ? t(`reflex.${s.last!.kind}`, { ms: s.last!.ms }) : lit ? (lit.decoy ? t("reflex.hold") : t("reflex.tap")) : t("reflex.wait");
   return (
-    <div className="mx-auto w-[min(100%,54dvh,440px)] p-4">
-      <p aria-live="polite" className={`mb-4 h-8 text-center font-display text-xl font-semibold ${showLast ? (s.last!.kind === "hit" || s.last!.kind === "held" ? "text-champagne" : "text-[#ff8a80]") : lit ? (lit.decoy ? "text-[#ff8a80]" : "text-champagne") : "text-white/70"}`}>{status}</p>
+    <div className="mx-auto w-[min(100%,calc(var(--play,66dvh)-72px),480px)] p-4">
+      <p aria-live="polite" className={`mb-4 h-8 text-center font-display text-xl font-semibold ${showLast ? (s.last!.kind === "hit" || s.last!.kind === "held" ? "text-champagne" : "text-[#ff8a80]") : lit ? (lit.decoy ? "text-[#ff8a80]" : "text-champagne") : "text-white"}`}>{status}</p>
       <div dir="ltr" role="group" aria-label={t("reflex.board")} onKeyDown={gridKeys(3)} className="grid grid-cols-3 gap-3">
         {Array.from({ length: 9 }, (_, i) => {
           const on = lit?.cell === i;
           return (
             <button key={i} type="button" data-cell aria-label={t(on ? (lit!.decoy ? "reflex.padDecoy" : "reflex.padLit") : "reflex.pad", { n: i + 1 })}
               onPointerDown={(e) => { if (live) { e.preventDefault(); send(runner, i); } }} onClick={(e) => { if (live && e.detail === 0) send(runner, i); }}
-              className={`grid aspect-square touch-none place-items-center rounded-lg border-2 outline-none focus-visible:ring-2 focus-visible:ring-champagne ${on ? (lit!.decoy ? "border-[#ff8a80] bg-[#3a1512]" : "border-champagne bg-[linear-gradient(135deg,#996515,#D4AF37_35%,#F5D98B_65%,#B8860B)]") : "border-[#d4af3740] bg-[#17130c] active:bg-[#241d10]"}`}>
-              <svg viewBox="0 0 40 40" className="w-1/2" aria-hidden fill="none" strokeWidth="4" strokeLinecap="round">{on ? (lit!.decoy ? <path d="M9 9 31 31M31 9 9 31" stroke="#ff8a80" /> : <circle cx="20" cy="20" r="11" fill="#080808" />) : <circle cx="20" cy="20" r="4" fill="#d4af3755" />}</svg>
+              className={`grid aspect-square touch-none place-items-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-white active:translate-y-0.5 ${on ? (lit!.decoy ? "bg-[#d32f2f] shadow-[inset_0_-7px_0_#7f1515,inset_0_0_0_2px_#ffb4ab]" : "bg-[#f5d98b] shadow-[inset_0_-7px_0_#b8860b,inset_0_0_0_2px_#fff3cf]") : "bg-[#7340d6] shadow-[inset_0_-7px_0_#3d1782,inset_0_0_0_1px_#a27bf0]"}`}>
+              <svg viewBox="0 0 40 40" className="w-1/2" aria-hidden fill="none" strokeWidth="4" strokeLinecap="round">{on ? (lit!.decoy ? <path d="M9 9 31 31M31 9 9 31" stroke="#fff" /> : <circle cx="20" cy="20" r="11" fill="#3d1782" />) : <circle cx="20" cy="20" r="4" fill="#cdb6ff" />}</svg>
             </button>
           );
         })}
       </div>
-      <div className="mt-4 flex justify-center gap-1.5" aria-hidden>{Array.from({ length: ROUNDS }, (_, i) => <span key={i} className={`h-1 w-5 rounded-full ${i < s.index ? "bg-gold" : i === s.index ? "bg-champagne" : "bg-white/15"}`} />)}</div>
+      <div className="mt-4 flex justify-center gap-1.5" aria-hidden>{Array.from({ length: ROUNDS }, (_, i) => <span key={i} className={`h-1 w-5 rounded-full ${i < s.index ? "bg-champagne" : i === s.index ? "bg-white" : "bg-white/25"}`} />)}</div>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { Badge, Button, buttonVariants, cn, Dialog, DialogContent, Logo, LogoMark, Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger, ThemeMenu, Tip, toast, Avatar, Empty, Skeleton } from "@lush/ui";
+import { Badge, Button, buttonVariants, cn, Dialog, DialogContent, Logo, LogoMark, Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger, ThemeMenu, Tip, toast, Avatar, Skeleton } from "@lush/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { Award, Bell, Clock, Crown, Gamepad2, Gem, Globe, Heart, HelpCircle, Home, LogOut, Mail, Medal, Menu as MenuIcon, PanelLeft, Search, Settings, Swords, Trophy, User, Users, type LucideIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,6 +11,7 @@ import { api, useAct, useGet, useMe } from "@/lib/api";
 import { useFmt } from "@/lib/format";
 import { worldOf } from "@/lib/art";
 import { getSocket } from "@/lib/socket";
+import { BotState } from "./bot";
 import { CoverArt, CoverThumb } from "./cover";
 
 type Item = [key: Parameters<ReturnType<typeof useTranslations<"nav">>>[0], href: string, icon: LucideIcon];
@@ -156,6 +157,8 @@ export function Shell({ children, promo }: { children: ReactNode; promo?: Promo 
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(false);
   const s = useGet<Status>("/content/status").data;
+  // A match gets the whole screen on phones: no quick bar, and no footer below it.
+  const inMatch = /^\/(play|room)\//.test(usePathname());
   useEffect(() => { try { setRail(localStorage.getItem("lush-rail") === "1"); } catch { /* storage blocked */ } }, []);
   useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); } }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   const toggle = () => setRail((v) => { try { localStorage.setItem("lush-rail", v ? "0" : "1"); } catch { /* storage blocked */ } return !v; });
@@ -173,7 +176,7 @@ export function Shell({ children, promo }: { children: ReactNode; promo?: Promo 
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-40 flex h-14 items-center gap-1 bg-sidebar px-3 md:h-16 md:gap-2 md:px-6">
-          <Link href="/" aria-label={t("homeLink")} className="me-auto flex rounded-md md:hidden"><Logo className="gap-2 [&>span]:text-[14px] [&>svg]:size-7.5 rtl:max-[23.7rem]:[&>span]:hidden" /></Link>
+          <Link href="/" aria-label={t("homeLink")} className="me-auto flex rounded-md md:hidden"><Logo className="gap-2 [&>span]:text-[14px] [&>svg]:size-7.5 max-[22.4rem]:[&>span]:hidden rtl:max-[23.7rem]:[&>span]:hidden" /></Link>
           <button type="button" onClick={() => setSearch(true)} aria-keyshortcuts="Control+K" className="me-auto hidden h-10 w-[min(380px,40vw)] items-center gap-2.5 rounded-md bg-elevated px-3.5 text-sm text-muted transition-colors hover:text-ink md:flex"><Search className="size-5" aria-hidden />{t("search")}</button>
           <Button variant="ghost" size="icon-md" className="md:hidden" onClick={() => setSearch(true)} aria-label={t("search")}><Search className="size-5!" /></Button>
           <span className="contents max-md:hidden"><Suspense fallback={<span className="size-10" />}><LanguageMenu /></Suspense><ThemeMenu labels={theme} /></span>
@@ -183,11 +186,11 @@ export function Shell({ children, promo }: { children: ReactNode; promo?: Promo 
         </header>
         <Notices />
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1440px] flex-1 px-3 pb-10 pt-4 outline-none has-[>[data-lobby]]:max-w-[1720px] max-md:has-[>[data-lobby]]:pt-2.5 md:px-6">{children}</main>
-        <Footer localTools={Boolean(s?.localTools)} />
+        {!inMatch && <Footer localTools={Boolean(s?.localTools)} />}
       </div>
       <Dialog open={drawer} onOpenChange={setDrawer}><DialogContent side="start" title={t("menuTitle")} closeLabel={t("close")}><nav aria-label={t("main")} className="-mx-2"><NavList drawer onGo={() => setDrawer(false)} promo={promo} /></nav><div className="mt-4 flex items-center justify-between border-t pt-3 text-sm">{t("theme")}<ThemeMenu labels={theme} /></div><div className="flex items-center justify-between text-sm">{t("language")}<Suspense><LanguageMenu /></Suspense></div></DialogContent></Dialog>
       <SearchDialog open={search} onOpen={setSearch} />
-      <BottomNav onMenu={() => setDrawer(true)} />
+      {!inMatch && <BottomNav onMenu={() => setDrawer(true)} />}
     </div>
   );
 }
@@ -220,6 +223,6 @@ export function NeedsAccount({ children, title }: { children: ReactNode; title?:
   const me = useMe();
   const path = usePathname();
   if (me) return children;
-  return <Empty icon={User} title={title ?? t("needAccount")} action={<div className="flex gap-2"><Button asChild size="sm"><Link href={`/login?next=${encodeURIComponent(path)}`}>{t("signIn")}</Link></Button><Button asChild variant="secondary" size="sm"><Link href="/register">{t("join")}</Link></Button></div>}>{t("needAccountBody")}</Empty>;
+  return <BotState pose="wave" title={title ?? t("needAccount")} action={<><Button asChild size="sm"><Link href={`/login?next=${encodeURIComponent(path)}`}>{t("signIn")}</Link></Button><Button asChild variant="secondary" size="sm"><Link href="/register">{t("join")}</Link></Button></>}>{t("needAccountBody")}</BotState>;
 }
 export const PageHead = ({ title, lead, actions }: { title: ReactNode; lead?: ReactNode; actions?: ReactNode }) => <div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div className="min-w-0"><h1 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)]">{title}</h1>{lead && <p className="mt-2 max-w-[62ch] text-muted">{lead}</p>}</div>{actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}</div>;
