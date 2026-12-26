@@ -16,7 +16,8 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 
 ## Redesign in progress
 - Only the home page, header, sidebar, phone bar and footer have the new design. Other pages still show the older cards with line drawings.
-- Six coming games have no 3D cover yet.
+- LUSH Bot exists as pictures only. It isn't on empty pages yet (phase 2E), and it doesn't move.
+- The side promo of LUSH HUNT and the chest in its cover are from phase 2C. The new banner shows the chest in a warmer gold.
 - The "page not found" screen has no main heading, which screen readers use to find their way. Planned for phase 2E.
 
 ## Technical

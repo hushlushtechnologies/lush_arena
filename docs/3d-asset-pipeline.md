@@ -7,6 +7,10 @@
 | --- | --- |
 | Covers, icons, banners, LUSH Bot, simple objects | People, faces, cloth, hair, moving characters, files an artist can edit |
 
+**To make a picture again** (in `design/v0.2.0/art-source`, after `npm install`): `npm run watch` opens the renderer, then copy a job file such as `jobs-2d-banners.json` into `queue`. `npm run publish` turns the results into the files of the site and fails if one is empty or too large.
+
+It draws in small tiles. A single long step makes Windows reset the graphics card, and every later picture comes out empty. That happened once in phase 2D.
+
 It can export pictures only. It has **not** produced any `.blend`, `.fbx` or `.glb` file.
 
 ## Next: Blender
@@ -34,7 +38,9 @@ Names: `type-name-version`, such as `cover-xo-clash-v1.webp` or `char-lush-bot-v
 | Item | Limit |
 | --- | --- |
 | Cover | 45 KB |
-| Desktop hero / phone hero | 160 KB / 110 KB |
+| Desktop banner | 160 KB |
+| Phone banner, card | 60 KB |
+| LUSH Bot pose | 40 KB |
 | Category icon | 16 KB |
 | First screen, all pictures together | 600 KB |
 | 3D model on the website | 1.5 MB and 40,000 triangles, loaded only when needed |

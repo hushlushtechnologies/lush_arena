@@ -81,16 +81,18 @@ The full list is in [security.md](security.md).
 - Interface audit and comparison: [ui-ux-audit.md](ui-ux-audit.md). Plan: [redesign-plan.md](redesign-plan.md).
 - Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. Direction C was chosen on 25 December 2026.
 
-## New in 0.2.0 so far (phase 2C)
+## New in 0.2.0 so far (phases 2C and 2D)
 Built and tested on this PC. **Waiting for the owner's approval.**
 
 | Part | What is there |
 | --- | --- |
 | Home page | Banner, two side cards, category bar, six playable games on the first screen, coming games, campaign cards |
-| Covers | 13 of 19 games have a 3D cover. The other six show the older line drawing on their own colour |
+| Covers | All 19 games have a 3D cover |
+| LUSH Bot | 11 poses without background, 7 faces, and a character sheet with front, side and back. Pictures only, not on any page yet |
+| Banners | LUSH HUNT is on the home page. LUSH ESCAPE, LUSH CLASH, Membership and New games are ready to be chosen in the admin portal. 18 social pictures |
 | Navigation | Sidebar with six main entries, narrow by itself on tablets. New header, phone bar and footer |
 | Design system | New colours, corners and buttons, shared with the admin portal. See [design-system.md](design-system.md) |
-| Pictures | 26 files, 300 KB together, in [asset-list.md](asset-list.md) |
+| Pictures | 62 files, 1298 KB together, in [asset-list.md](asset-list.md) |
 
 **Not changed yet:** the layout of all other player pages, their game cards, the match screen and the admin portal.
 
@@ -100,7 +102,7 @@ Built and tested on this PC. **Waiting for the owner's approval.**
 | --- | --- |
 | Type checks in every package | Clean |
 | Unit and integration tests | 84 passed, 1 skipped (it needs a separate PostgreSQL server) |
-| Browser tests in Microsoft Edge, including accessibility in both themes | 18 of 18 passed |
+| Browser tests in Microsoft Edge, including accessibility in both themes | 19 of 19 passed |
 | `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
 
 **Not tested:** a match between two players on Supabase, the portal signed in as the real Super Admin, real phones, Safari, Firefox, screen readers, and many players at once.

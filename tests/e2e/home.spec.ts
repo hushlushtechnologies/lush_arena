@@ -38,3 +38,23 @@ test("the phone bar shows every label in full in both languages, and its menu op
   await expect(page.getByRole("button", { name: "القائمة", exact: true })).toBeVisible();
   expect(await cutOff()).toEqual([]);
 });
+
+test("every game has its own cover, and a campaign strip uses the picture made for the screen and the language", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  // All 19 games: no cover falls back to the line drawing.
+  const covers = page.locator("[data-lobby] article");
+  await expect(covers).toHaveCount(19);
+  expect(await covers.evaluateAll((l) => l.filter((e) => !e.querySelector("img")).map((e) => e.textContent))).toEqual([]);
+  const picture = page.getByRole("link", { name: /LUSH HUNT is taking shape/ }).locator("img");
+  const shown = () => picture.evaluate((e: HTMLImageElement) => {
+    e.scrollIntoView();
+    return e.naturalWidth > 0 ? `${/(card|phone)/.exec(e.currentSrc)?.[0]} ${getComputedStyle(e).scale}` : "";
+  });
+  await expect.poll(shown).toBe("card none");
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect.poll(shown).toBe("phone none");
+  // The scene moves to the other side in Arabic, so the text keeps its empty half.
+  await page.goto("/ar");
+  await expect.poll(() => page.locator('a[href$="/games/lush-hunt"] picture img').evaluate((e: HTMLImageElement) => getComputedStyle(e).scale)).toBe("-1 1");
+});

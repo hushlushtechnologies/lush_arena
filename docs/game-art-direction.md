@@ -27,26 +27,28 @@
 | Penalty Clash | Ball in front of a goal | Grass #2F7A1B | In the site |
 | Air Hockey | Two mallets and a puck | Blue #0F55B8 | In the site |
 | Math Rush | Plus, times, equals, divide | Pink #A30F5B | In the site |
-| LUSH CLASH | – | Purple #3B2A6B | **Not made** |
-| Target Clash | – | Rust #7A2A14 | **Not made** |
-| Survival Run | – | Forest #2C5520 | **Not made** |
-| Word War | – | Navy #1D3A70 | **Not made** |
-| Connect Clash | – | Berry #7D1C48 | **Not made** |
-| Carrom Clash | – | Wood #5E3B12 | **Not made** |
+| LUSH CLASH | Gold cup with pieces of the quick duels | Magenta #7A1A86 | In the site |
+| Target Clash | Three targets, an arrow in the middle | Amber #A35400 | In the site |
+| Survival Run | LUSH Bot jumping a hurdle | Leaf green #4D6B0C | In the site |
+| Word War | Letter blocks W, A and ض | Indigo #3730A3 | In the site |
+| Connect Clash | Upright board, a gold disc falling in | Crimson #A8243F | In the site |
+| Carrom Clash | Carrom board with its pieces | Wood #7A3E10 | In the site |
 
-Games without a cover show the older line drawing on their colour. Every file is listed in [asset-list.md](asset-list.md).
+All 19 games have a cover. The last six got brighter colours than planned, because the planned ones looked dull beside the others. A new game shows its line drawing on its own colour until its cover is made. Every file is listed in [asset-list.md](asset-list.md).
 
 ## Characters
-Only LUSH Bot exists, as a model made in code with four poses. The others are descriptions, not artwork.
+Only LUSH Bot exists, as a model made in code. It can be drawn from any side, in eleven poses and with seven faces. It has no skeleton and can't move yet. The others are descriptions, not artwork.
 
 | # | Character | Role | Look | Accessories | State |
 | --- | --- | --- | --- | --- | --- |
-| 04 | **LUSH Bot** | Guide, first steps, empty pages, help | Round black lacquer robot, gold trim, glowing face, the logo's two rings as a halo | None | Wave, present, stand and win poses made. Turnaround sheet, more faces and animation missing |
+| 04 | **LUSH Bot** | Guide, first steps, empty pages, help | Round black lacquer robot, gold trim, glowing face, the logo's two rings as a halo | Magnifier, controller, key, lantern, explorer's hat | Sheet and 11 poses made. Animation and a file an artist can edit are missing |
 | 01 | Treasure Hunter | LUSH HUNT | Practical explorer, dark green canvas, gold buckles | Lamp, rope, compass | Planned |
 | 02 | Escape Specialist | LUSH ESCAPE | Quick thinker, midnight blue overall | Key ring, notebook | Planned |
 | 03 | Arena Athlete | Basket and Penalty Clash | Fast, black and gold sportswear, no club marks | Wristbands | Planned |
 | 05 | Racer | Future racing games | Black suit with gold lines, helmet under the arm | Helmet, gloves | Planned |
 | 06 | Puzzle Master | Brain and puzzle games | Calm, ivory coat, wine-red details | Tile set | Planned |
+
+**LUSH Bot's sheet:** open [previews/pictures.html](../design/v0.2.0/previews/pictures.html). It shows the views, faces, materials, colours and poses. The poses go on empty pages, errors and the first steps in phase 2E.
 
 Each character sheet needs: front, side and back view, colours, materials, five faces, accessories, and idle, action and victory poses. People should show a mix of ages, body types and backgrounds, with modest clothing that suits all our regions.
 
@@ -55,18 +57,22 @@ Each character sheet needs: front, side and back view, colours, materials, five 
 | Banner | Message | Scene | State |
 | --- | --- | --- | --- |
 | Welcome | Six games, all free | LUSH Bot and floating game objects | In the site |
-| LUSH HUNT | One Keeper, three Hunters | Mansion hall with the lit chest | Cover only |
-| LUSH ESCAPE | Four players, one clock | Corridor with the keyhole door | Cover only |
-| LUSH CLASH | Short rounds, one winner | Objects of all six games around a trophy | Trophy only |
-| Membership | Free, Plus and Elite | Three cards: ivory, black and gold | In the site |
-| New games | What's next | Row of new covers on stands | Planned |
+| LUSH HUNT | One Keeper, three Hunters | LUSH Bot with hat and lantern, dark hall, lit chest | On the home page |
+| LUSH ESCAPE | Four players, one clock | LUSH Bot running out with the key, lit keyhole door | Ready to use |
+| LUSH CLASH | Short rounds, one winner | A black and an ivory robot, the cup, game objects | Ready to use |
+| Membership | Free, Plus and Elite | Ivory, black and gold card, crown, on black and gold | Ready to use |
+| New games | What's next | LUSH Bot pointing at the six new covers | Ready to use |
+
+"Ready to use" means the picture is in the site and appears when an administrator makes a banner with that artwork: `arena` (Welcome), `lush-hunt`, `lush-escape`, `lush-clash`, `membership` or `new-games`. No banner was added or changed in the live data. LUSH Bot stands in for the people in your brief until a 3D artist makes them.
 
 | Size | Pixels | Use |
 | --- | --- | --- |
-| Lobby hero | 1680 × 560 | Desktop. Text side stays empty |
-| Large hero | 1680 × 768 | Campaigns |
-| Phone hero | 780 × 860 | Text sits below the picture |
-| Side and membership card | 900 × 400 | Home and wallet |
+| Lobby hero | 1680 × 560 | Main banner from 1440 px. Text side stays empty |
+| Compact banner | 780 × 444 | Main banner and strips below 1440 px, phones and tablets included. Objects in the right half |
+| Card | 900 × 400 | Side cards, and half-width strips from 1440 px |
 | Cover | 480 × 640 | All covers |
 | Category icon | 176 × 176, transparent | Category bar |
+| LUSH Bot pose | 480 × 520, transparent | Empty pages, errors, first steps |
 | Social | 1080 × 1080, 1080 × 1920 and 1200 × 630 | Posts, stories, link previews |
+
+The planned 1680 × 768 and 780 × 860 sizes were dropped: nothing on the new home page has that shape.

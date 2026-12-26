@@ -1,6 +1,6 @@
 # Pending work
 
-> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). It waits for your approval of the new home page.
+> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). It waits for your approval of the new home page and the new pictures.
 
 LUSH ARENA, state on 26 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
@@ -71,7 +71,8 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | 2A Audit and planning | Completed |
 | 2B Design direction | Completed, C chosen |
 | 2C Home page and design system | Built and tested, waiting for your approval |
-| 2D Artwork, 2E Player pages, 2F Admin portal, 2H Small games | Planned |
+| 2D Artwork | Built and tested, waiting for your approval |
+| 2E Player pages, 2F Admin portal, 2H Small games | Planned |
 | 2G Two-player test | Blocked until you create two test accounts |
 | 2I Unity games | Blocked until the rules and the installs are approved |
 | 2J Production preparation | Blocked until hosting and a domain exist |

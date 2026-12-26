@@ -13,7 +13,7 @@ import { FavouriteButton } from "./games";
 
 export function CoverArt({ artwork, eager, className }: { artwork: string; eager?: boolean; className?: string }) {
   const src = COVERS[artwork];
-  // Games whose scene isn't made yet show their engraving on their own colour.
+  // A new game shows its engraving on its own colour until its cover is made.
   return src
     ? <Image src={src} alt="" unoptimized loading={eager ? "eager" : "lazy"} className={cn("absolute inset-0 size-full object-cover", className)} />
     : <GameArt id={artwork} className="absolute inset-x-0 bottom-0 top-auto h-[68%] bg-transparent mix-blend-screen [mask-image:linear-gradient(transparent,#000_30%)]" />;

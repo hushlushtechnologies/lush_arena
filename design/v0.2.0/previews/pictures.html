@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUSH ARENA 0.2.0: covers, LUSH Bot and banners</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  body { padding: 28px clamp(12px, 3vw, 40px) 64px; }
+  main { max-width: 1320px; margin: auto; display: grid; gap: 56px; grid-template-columns: minmax(0, 1fr); }
+  header { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+  h1 { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -.03em; } h2 { font-size: 24px; letter-spacing: -.02em; } h3 { font-size: 15px; }
+  [dir="rtl"] :is(h1, h2) { letter-spacing: 0; line-height: 1.3; }
+  p { color: var(--mute); max-width: 68ch; } header p, section > p { margin-top: 6px; }
+  .set { display: flex; gap: 8px; } .set button { height: 38px; padding: 0 14px; border-radius: 10px; background: var(--up); font-weight: 600; font-size: 13px; }
+  .row { display: grid; gap: 12px; margin-top: 18px; }
+  .covers { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cover { position: relative; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden; container-type: inline-size; } .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .cover::after { content: ""; position: absolute; inset: 0 0 auto; height: 45%; background: linear-gradient(#0006, #0000); }
+  .cover b { position: absolute; z-index: 1; inset: 7cqi 8cqi auto; color: #fff; font: 700 21cqi/.9 var(--display); text-transform: uppercase; letter-spacing: -.035em; } [dir="rtl"] .cover b { line-height: 1.12; letter-spacing: 0; }
+  .sheet { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 2vw, 26px); display: grid; gap: 30px; margin-top: 18px; grid-template-columns: minmax(0, 1fr); }
+  figure { text-align: center; } figcaption { margin-top: 6px; font-size: 13px; color: var(--mute); } figure img { width: 100%; height: auto; }
+  .views { grid-template-columns: repeat(4, minmax(0, 1fr)); } .faces { grid-template-columns: repeat(7, minmax(0, 1fr)); } .poses { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .mats { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } .mats li { display: flex; align-items: center; gap: 12px; font-size: 13px; } .mats img { width: 56px; height: 56px; } .mats b { display: block; } .mats span { color: var(--mute); }
+  @media (max-width: 900px) { .covers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .views { grid-template-columns: repeat(2, minmax(0, 1fr)); } .faces { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .banner { position: relative; overflow: hidden; border-radius: 14px; color: #fff; aspect-ratio: 3/1; min-height: 208px; width: 100%; } .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+  [dir="rtl"] .banner img:not([data-own]) { transform: scaleX(-1); } [dir="rtl"] .banner img[data-own] { object-position: 0 50%; }
+  .banner div { position: absolute; inset-inline-start: 5%; inset-block: 0; width: 34%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; }
+  .banner strong, .banner span { text-wrap: balance; } .banner strong { font: 700 clamp(19px, 3.1vw, 42px)/1.02 var(--display); letter-spacing: -.03em; } [dir="rtl"] .banner strong { line-height: 1.25; letter-spacing: 0; } .banner span { font-size: clamp(13px, 1.15vw, 15px); }
+  @media (max-width: 720px) { .banner div { width: 38%; } }
+  @media (max-width: 720px) { .banner[style] img { object-position: 41% 50%; } }
+  .banners { gap: 14px; } .social { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; } @media (max-width: 720px) { .social { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .social a { display: block; } .social img { border-radius: 10px; width: 100%; height: auto; background: var(--card, #151515); } .social a:hover { color: var(--accent-ink); }
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+const ART = "../../../apps/web/src/art/", BOT = "bot/", SOCIAL = "../social/";
+const T = {
+  en: { title: "Covers, LUSH Bot and banners", lead: "The new pictures of step 2D. All text on this page is live text on top of the picture, so it can be changed and translated.", lang: "العربية", theme: ["Light", "Dark"],
+    covers: "Six new covers", coversP: "With these, all 19 games have one. The top is empty for the title.", bot: "LUSH Bot", botP: "One model, seen from every side. The poses have no background, so they work on dark and light pages.",
+    views: "Views", faces: "Faces", mats: "Materials and colours", poses: "Poses and props", banners: "Banners", bannersP: "The side with the text stays empty. In Arabic the picture is mirrored. New games has its own Arabic picture, because letters can't be mirrored.", social: "For posts, stories and link previews", socialP: "Without text, so each post can have its own. Select a picture to open it at full size." },
+  ar: { title: "الأغلفة وLUSH Bot واللافتات", lead: "الصور الجديدة للخطوة 2D. كل نص في هذه الصفحة مكتوب فوق الصورة، لذلك يمكن تغييره وترجمته.", lang: "English", theme: ["فاتح", "داكن"],
+    covers: "ستة أغلفة جديدة", coversP: "أصبح لكل لعبة من الألعاب التسع عشرة غلاف. الجزء العلوي فارغ للعنوان.", bot: "LUSH Bot", botP: "نموذج واحد من كل الجهات. الوضعيات بلا خلفية، لذلك تناسب الصفحات الداكنة والفاتحة.",
+    views: "الجهات", faces: "الوجوه", mats: "الخامات والألوان", poses: "الوضعيات والأدوات", banners: "اللافتات", bannersP: "جهة النص تبقى فارغة، وتنعكس الصورة في العربية. للافتة الألعاب الجديدة صورة عربية خاصة لأن الحروف لا تُعكس.", social: "للمنشورات والقصص ومعاينة الروابط", socialP: "بلا نص، ليكون لكل منشور نصه. اختر صورة لفتحها بالحجم الكامل." },
+};
+const COVERS = [["lush-clash", "Lush Clash", "لاش كلاش"], ["target-clash", "Target Clash", "تحدي الأهداف"], ["survival-run", "Survival Run", "سباق البقاء"], ["word-war", "Word War", "حرب الكلمات"], ["connect-clash", "Connect Clash", "تحدي التوصيل"], ["carrom-clash", "Carrom Clash", "تحدي الكيرم"]];
+const VIEWS = [["front", "Front", "أمام"], ["quarter", "Three-quarter", "ثلاثة أرباع"], ["side", "Side", "جانب"], ["back", "Back", "خلف"]];
+const FACES = [["happy", "Happy", "سعيد"], ["open", "Attentive", "منتبه"], ["wink", "Wink", "غمزة"], ["focus", "Focused", "مركّز"], ["wow", "Surprised", "متفاجئ"], ["sad", "Sorry", "آسف"], ["sleep", "Resting", "مستريح"]];
+const MATS = [["lacquer", "Black lacquer", "لاكيه أسود", "#0D0C0B"], ["gold", "Polished gold", "ذهب مصقول", "#D4A437"], ["visor", "Dark glass", "زجاج داكن", "#050505"], ["glow", "Warm light", "ضوء دافئ", "#FFBF4A"], ["rubber", "Soft rubber", "مطاط ناعم", "#1A1917"], ["ivory", "Ivory, for a second robot", "عاجي، لروبوت ثانٍ", "#F1EADB"]];
+const POSES = [["stand", "Idle", "وقوف"], ["wave", "Hello", "تحية"], ["present", "Welcome", "ترحيب"], ["point", "This way", "من هنا"], ["think", "Thinking", "تفكير"], ["search", "Searching, with a magnifier", "بحث بعدسة"], ["play", "Playing, with a controller", "لعب بوحدة تحكم"], ["run", "Running", "ركض"], ["win", "Victory", "فوز"], ["oops", "Something went wrong", "حدث خطأ"], ["sleep", "Nothing here yet", "لا شيء هنا بعد"]];
+const BANNERS = [["welcome", "Six games. All free.", "ست ألعاب، كلها مجانية", "Pick a game and play in seconds.", "اختر لعبة وابدأ خلال ثوانٍ."], ["lush-hunt", "One Keeper. Three Hunters.", "حارس واحد وثلاثة صيادين", "LUSH HUNT is taking shape.", "لعبة LUSH HUNT قيد الإعداد."], ["lush-escape", "Four players, one clock.", "أربعة لاعبين وساعة واحدة", "Solve the rooms together in LUSH ESCAPE.", "حلّوا الغرف معاً في LUSH ESCAPE."], ["lush-clash", "Short rounds, one winner.", "جولات قصيرة وفائز واحد", "Six quick duels in LUSH CLASH.", "ست مواجهات سريعة في LUSH CLASH."], ["membership", "Free, Plus and Elite.", "مجاني وبلس وإيليت", "Choose what fits the way you play.", "اختر ما يناسب طريقة لعبك."], ["new-games", "See what's next.", "شاهد القادم", "Six more games are on the way.", "ست ألعاب أخرى في الطريق."]];
+let ar = location.hash === "#ar", light = false;
+function draw() {
+  const t = ar ? T.ar : T.en, n = (x) => (ar ? x[2] : x[1]); document.documentElement.lang = ar ? "ar" : "en"; document.documentElement.dir = ar ? "rtl" : "ltr"; document.documentElement.dataset.theme = light ? "light" : "dark";
+  const own = (id) => ar && id === "new-games", pic = (id, s) => id === "welcome" && s === "hero" ? "hero-welcome-v1.webp" : `campaign-${id}-${s}${own(id) ? "-ar" : ""}-v1.webp`;
+  app.innerHTML = `<header><div><h1>${t.title}</h1><p>${t.lead}</p></div><div class="set"><button id="l">${t.lang}</button><button id="m">${t.theme[light ? 1 : 0]}</button></div></header>
+  <section><h2>${t.covers}</h2><p>${t.coversP}</p><div class="row covers">${COVERS.map((c) => `<div class="cover"><img src="${ART}cover-${c[0]}-v1.webp" alt="" width="480" height="640"><b style="font-size:${Math.min(21, 130 / Math.max(...n(c).split(" ").map((w) => w.length)))}cqi">${n(c).split(" ").join("<br>")}</b></div>`).join("")}</div></section>
+  <section><h2>${t.bot}</h2><p>${t.botP}</p><div class="sheet">
+    <div><h3>${t.views}</h3><div class="row views">${VIEWS.map((v) => `<figure><img src="${BOT}view-${v[0]}.webp" alt="" width="480" height="520"><figcaption>${n(v)}</figcaption></figure>`).join("")}</div></div>
+    <div><h3>${t.faces}</h3><div class="row faces">${FACES.map((v) => `<figure><img src="${BOT}face-${v[0]}.webp" alt="" width="320" height="320"><figcaption>${n(v)}</figcaption></figure>`).join("")}</div></div>
+    <div><h3>${t.mats}</h3><ul class="row mats">${MATS.map((v) => `<li><img src="${BOT}ball-${v[0]}.webp" alt="" width="200" height="200"><div><b>${n(v)}</b><span dir="ltr">${v[3]}</span></div></li>`).join("")}</ul></div>
+    <div><h3>${t.poses}</h3><div class="row poses">${POSES.map((v) => `<figure><img src="${ART}bot-${v[0]}-v1.webp" alt="" width="480" height="520"><figcaption>${n(v)}</figcaption></figure>`).join("")}</div></div></div></section>
+  <section><h2>${t.banners}</h2><p>${t.bannersP}</p><div class="row banners">${BANNERS.map((b) => `<div class="banner" ${b[0] === "welcome" ? 'style="color:#1a1002"' : ""}><picture>${b[0] === "welcome" ? "" : `<source media="(max-width: 720px)" srcset="${ART}${pic(b[0], "phone")}">`}<img ${own(b[0]) ? "data-own" : ""} src="${ART}${pic(b[0], "hero")}" alt=""></picture><div><strong>${n(b)}</strong><span>${ar ? b[4] : b[3]}</span></div></div>`).join("")}</div></section>
+  <section><h2>${t.social}</h2><p>${t.socialP}</p>${[["square", 1080, 1080], ["story", 1080, 1920], ["link", 1200, 630]].map(([s, w, h]) => `<div class="row"><h3 dir="ltr" style="text-align:start">${w} × ${h}</h3><div class="row social" style="margin:0">${BANNERS.map((b) => `<a href="${SOCIAL}${b[0]}-${s}.jpg"><img loading="lazy" width="${w}" height="${h}" src="${SOCIAL}${b[0]}-${s}.jpg" alt="${b[0]}"></a>`).join("")}</div></div>`).join("")}</section>`;
+  document.title = "LUSH ARENA 0.2.0: " + t.title; l.onclick = () => { ar = !ar; history.replaceState(null, "", ar ? "#ar" : "#en"); draw(); }; m.onclick = () => { light = !light; draw(); };
+}
+draw();
+</script></body></html>

@@ -24,7 +24,7 @@ Each game's colour is in `apps/web/src/lib/art.ts` and in [game-art-direction.md
 
 ## Rules
 1. **Surfaces before borders.** Background, card and raised separate things. Borders are for fields and tables.
-2. **One gold button per screen.** Other buttons are raised grey. On a coloured banner the button is black with champagne text.
+2. **One gold button per screen.** Other buttons are raised grey. On the bright welcome banner the button is black with champagne text, on a dark campaign banner it is gold.
 3. **Covers are upright, 3:4.** The title is live text, at most two lines, and sizes itself to the cover.
 4. **Spacing.** 10 px between covers (8 px on phones), 26 px between sections (20 px on phones).
 5. **Corners.** 6, 10, 12 and 16 px.
@@ -45,5 +45,7 @@ Space Grotesk for headings, covers and scores, Inter for text, IBM Plex Sans Ara
 
 ## Components
 Shared ones are in `packages/ui`, built on Radix: buttons, fields, dialogs, drawers, menus, tabs, tables, badges, empty and error states. New in the player site for 0.2.0: game cover, scrolling row, category bar, banner, side card and campaign card.
+
+**Campaign pictures** (`campaign-art.tsx`) are drawn for each place: a wide one, a card, and a compact one for every window below 1440 px. The side with the text is empty, and the start of the picture fades into the banner's colour. On phones the welcome banner shows the middle of the wide picture, so the robot stays large. In Arabic the picture is mirrored, unless it has letters in it and its own Arabic drawing.
 
 **Charts.** Four series colours, checked for colour-vision deficiency. Each chart has a table view and a CSV download. There are never two scales on one chart.

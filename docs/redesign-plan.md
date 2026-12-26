@@ -42,7 +42,7 @@ The light theme is drawn separately, not inverted: white header and sidebar on i
 
 ## Built differently from the preview
 - **Multiplayer stays in the sidebar.** Without it, the match lobby was hard to find.
-- **On very wide screens** (from 1600 px) the banner is 332 px tall instead of 274, so the robot isn't cut off.
+- **On very wide screens** (from 1600 px) the banner is 332 px tall instead of 274. The picture keeps its full height at the end side, so nothing of it is cut off.
 - **Announcements, play limits and help** are in one quiet row at the bottom of the page.
 - **Recent and favourite games** get their own row only when more than six games are open. Until then they would repeat the row above.
 
@@ -66,7 +66,7 @@ Effort is my working time and a rough estimate. Your review time and outside acc
 | 2A Audit and planning | This document set | Done | – | – |
 | 2B Design direction | Three previews | Done | – | C chosen |
 | 2C Home page and design system | Tokens, components, new home page in both languages and themes | Built, waiting for your approval | Direction chosen | You approve the home page |
-| 2D Artwork | 6 missing covers, LUSH Bot set, banners | 2 to 4 hours, mostly rendering | You say so | Files exist and are listed |
+| 2D Artwork | 6 missing covers, LUSH Bot set, banners | Built, waiting for your approval | You say so | Files exist and are listed |
 | 2E Player pages and match screen | All other pages, six games | 4 to 6 hours | Home page approved | Browser tests pass |
 | 2F Admin portal | 42 modules | 2 to 4 hours | After 2E | Checked with your Super Admin sign-in |
 | 2G Two-player test on Supabase | Matches, reconnecting, rematch | 1 to 2 hours | You create two test accounts | Report written |

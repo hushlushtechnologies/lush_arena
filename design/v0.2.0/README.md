@@ -1,5 +1,7 @@
 # Design previews for 0.2.0
 
+**New pictures of phase 2D:** run the command below and open http://localhost:3300/pictures.html, or double-click [previews/pictures.html](previews/pictures.html). It shows the six covers, LUSH Bot's character sheet, the banners in English and Arabic, and the [social](social) pictures.
+
 Double-click one of these files to open it in your browser. Or run `node design/v0.2.0/serve.mjs` and open http://localhost:3300.
 
 | Direction | File |

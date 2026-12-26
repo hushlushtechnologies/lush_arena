@@ -1,5 +1,24 @@
 # Testing report
 
+## Phase 2D, covers, LUSH Bot and banners, 26 December 2026
+Checked in Edge on this PC, on a production build with sample data. Phone and tablet sizes were simulated, not tried on real devices. No banner was added or changed in the live data.
+
+| Check | Result |
+| --- | --- |
+| Type checks, all packages | Clean |
+| Unit and integration tests | 84 passed, 1 skipped (needs a separate PostgreSQL server) |
+| Browser tests in Edge, both themes | 19 of 19 passed, 1 of them new. In the full run the new one failed because of a mistake in the test itself. It passed after the correction, when the three home page tests ran again |
+| All six campaigns as main banner and as strip, 120 views: 2 languages, 10 widths from 360 to 1920 | Right picture for the size and language, no text cut off, no sideways scrolling |
+| Text contrast on those banners, measured on the pictures | Large titles 3.7 or better (3.0 needed), small text 5.2 or better (4.5 needed) |
+| Accessibility scan with campaign banners, WCAG 2.2 A and AA, 24 views | 0 violations |
+| Home page with the live content, 24 views: 2 languages, 2 themes, widths 360 to 1920 | No broken picture, no cut-off title, no sideways scrolling |
+| Contrast of the titles on all 19 covers | 3.2 or better (3.0 needed) |
+| Pictures loaded before scrolling | Phone 348 KB, desktop 402 to 420 KB. The limit is 600 KB |
+
+**Found and fixed:** On tablets and small desktop windows the banner text ran into the artwork, at 1100 px also on the welcome banner of phase 2C. All widths from 768 to 1439 px now use the compact picture. On very wide screens the top and bottom of the scenes were cut off. The title of Survival Run was too weak on its first cover.
+
+**Not measured again:** the loading times below. The home page now loads about 100 KB more pictures than when they were taken.
+
 ## Phase 2C, home page and design system, 26 December 2026
 Checked in Edge on this PC, on a production build with sample data. Phone and tablet sizes were simulated, not tried on real devices.
 
@@ -61,4 +80,4 @@ Checked in Edge on this PC on 25 December 2026. Phone and tablet sizes were simu
 After this phase, type checks were clean and 81 unit and integration tests passed (1 skipped). The browser tests were not repeated, because no application code changed.
 
 ## Not tested
-A match between two players on Supabase. The portal signed in as the real Super Admin. Real phones, Safari, Firefox and screen readers. Many players at once. Loading speed over the internet. Unity and Blender, which are not installed.
+A match between two players on Supabase. The portal signed in as the real Super Admin. Real phones, Safari, Firefox and screen readers. Many players at once. Loading speed over the internet. Unity and Blender, which are not installed. The new campaign scenes with a banner made in the live admin portal.
