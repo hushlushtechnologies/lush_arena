@@ -4,8 +4,8 @@ Studied for structure only, from its public pages. No code, artwork, text or log
 
 | Topic | Seen there | LUSH ARENA |
 | --- | --- | --- |
-| Navigation | Collapsible icon sidebar with about 17 entries, most of them money products | Collapsible sidebar grouped by play, you and help |
-| Home | Promotional carousel, two promo cards, rows of games with arrows | Playable board in the hero, then rows |
+| Navigation | Collapsible icon sidebar with about 17 entries, most of them money products | Collapsible sidebar: six main entries, personal entries after signing in |
+| Home | Promotional carousel, two promo cards, rows of games with arrows | One banner, two side cards, category bar, then two rows of covers |
 | Catalogue | 13,885 games listed, provider ribbons, live player counts | 19 titles: six playable, the rest marked coming soon |
 | Search | Search box, provider button, category chips, skeleton loading | Search, category, mode, difficulty and sort |
 | Game page | Demo switch, share, full screen, sign-in prompt | Free play for everyone, rules, controls, leaderboard, accessibility notes |

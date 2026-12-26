@@ -3,6 +3,7 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
 import "@fontsource/ibm-plex-sans-arabic/latin-600.css";
 import "../globals.css";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale: hasLocale(routing.locales, locale) ? locale : "en", namespace: "common" });
   return { title: { default: `LUSH ARENA · ${t("tagline")}`, template: "%s · LUSH ARENA" }, description: t("description"), applicationName: "LUSH ARENA", alternates: { languages: { en: "/", ar: "/ar" } } };
 }
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FAF9F6" }, { media: "(prefers-color-scheme: dark)", color: "#080808" }] };
+export const viewport: Viewport = { themeColor: "#101010" };
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

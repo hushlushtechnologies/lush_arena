@@ -1,6 +1,6 @@
 # Redesign plan, 0.1.0 to 0.2.0
 
-Status on 25 December 2026: **Phase 2A is finished. Phase 2B waits for one decision, the design direction.** Nothing in the real site has been redesigned yet.
+Status on 26 December 2026: **Direction C is chosen. Phase 2C, the home page and design system, is built and waits for your approval.** The other pages have the new header, sidebar and colours, but still their old layout.
 
 The same project, database, accounts, Ireland region and sign-in system stay. No table, user or record is removed.
 
@@ -17,7 +17,7 @@ Open them in a browser and switch theme, language and visitor or signed-in at th
 | Weak at | Covers look alike, so games are harder to find | Needs a new large scene for every campaign | Less quiet than A |
 | Page height at 1440 px | 1,920 px | 2,080 px | 1,294 px |
 
-**Recommendation: C.** It fixes the three biggest problems at once: hidden games, no artwork and covers that look the same. Gold stays for the brand and the main button, so it feels special again. A's black and gold look fits the membership page, and B's arena fits campaign banners, so neither is wasted.
+**Chosen on 25 December 2026: C.** It fixes the three biggest problems at once: hidden games, no artwork and covers that look the same. Gold stays for the brand and the main button, so it feels special again. A's black and gold look fits the membership page, and B's arena fits campaign banners, so neither is wasted.
 
 ## What changes
 1. **Artwork instead of outlines.** Every game gets a colour and a 3D scene. See [game-art-direction.md](game-art-direction.md).
@@ -36,9 +36,15 @@ The light theme is drawn separately, not inverted: white header and sidebar on i
 | Card / raised | #141414 / #202020 | #FFFFFF / #F2EFE8 |
 | Lines | #2B2B2B | #E5E1D8 |
 | Text / quiet text | #F5F5F5 / #A3A3A3 | #181818 / #606060 |
-| Accent | #D4AF37 | #996515, or #8A5A11 on raised surfaces |
+| Accent | #D4AF37 | #8A5A11 |
 
 **Fonts.** Keep Space Grotesk, Inter and IBM Plex Sans Arabic. They are installed, free to use and work together. What changes is the use: bold, tight Space Grotesk for cover titles, and no headline above 40 px in the lobby.
+
+## Built differently from the preview
+- **Multiplayer stays in the sidebar.** Without it, the match lobby was hard to find.
+- **On very wide screens** (from 1600 px) the banner is 332 px tall instead of 274, so the robot isn't cut off.
+- **Announcements, play limits and help** are in one quiet row at the bottom of the page.
+- **Recent and favourite games** get their own row only when more than six games are open. Until then they would repeat the row above.
 
 ## Pages after the home page
 
@@ -58,9 +64,9 @@ Effort is my working time and a rough estimate. Your review time and outside acc
 | Phase | Work | Effort | Starts when | Finished when |
 | --- | --- | --- | --- | --- |
 | 2A Audit and planning | This document set | Done | – | – |
-| 2B Design direction | Three previews | Done, waiting for you | – | You choose one |
-| 2C Home page and design system | Tokens, components, new home page in both languages and themes | 1 to 2 hours | Direction chosen | You approve the home page |
-| 2D Artwork | 6 missing covers, LUSH Bot set, banners | 2 to 4 hours, mostly rendering | With 2C | Files exist and are listed |
+| 2B Design direction | Three previews | Done | – | C chosen |
+| 2C Home page and design system | Tokens, components, new home page in both languages and themes | Built, waiting for your approval | Direction chosen | You approve the home page |
+| 2D Artwork | 6 missing covers, LUSH Bot set, banners | 2 to 4 hours, mostly rendering | You say so | Files exist and are listed |
 | 2E Player pages and match screen | All other pages, six games | 4 to 6 hours | Home page approved | Browser tests pass |
 | 2F Admin portal | 42 modules | 2 to 4 hours | After 2E | Checked with your Super Admin sign-in |
 | 2G Two-player test on Supabase | Matches, reconnecting, rematch | 1 to 2 hours | You create two test accounts | Report written |

@@ -1,3 +1,12 @@
 import type { ReactNode } from "react";
+import type { Game } from "@lush/types";
 import { Shell } from "@/components/shell";
-export default function AppLayout({ children }: { children: ReactNode }) { return <Shell>{children}</Shell>; }
+import { COVERS } from "@/lib/art";
+import { get, getMe } from "@/lib/server";
+/** Visitors see the next LUSH Original in the sidebar. If the list can't be read, the sidebar simply has no promo. */
+async function nextOriginal() {
+  const list = await get<{ items: Game[] }>("/games", { category: "originals", size: "12" }).catch(() => null);
+  const g = list?.items.find((x) => !x.playable && x.featured && COVERS[x.artwork]);
+  return g ? { slug: g.slug, name: g.name, artwork: g.artwork } : null;
+}
+export default async function AppLayout({ children }: { children: ReactNode }) { return <Shell promo={(await getMe()) ? null : await nextOriginal()}>{children}</Shell>; }

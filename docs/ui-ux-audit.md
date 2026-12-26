@@ -2,6 +2,8 @@
 
 LUSH ARENA 0.1.0, reviewed on 25 December 2026 for the 0.2.0 redesign. Measured in Microsoft Edge at 1440 × 900 and 390 × 844. No application code was changed by this audit.
 
+> **26 December 2026:** the "Priority 1" items below are built in phase 2C. The findings describe the site before that.
+
 ## What works and should stay
 - Six playable games, server-checked results, rooms, accounts, points and the admin portal all work and are tested.
 - Colours, fonts and components already come from shared packages, so the look can change in one place.

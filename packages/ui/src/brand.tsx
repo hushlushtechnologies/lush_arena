@@ -13,7 +13,7 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 export const Logo = ({ className, compact }: { className?: string; compact?: boolean }) => (
-  <span className={cn("inline-flex items-center gap-2.5", className)} dir="ltr"><LogoMark className="size-8 shrink-0" />{!compact && <span className="font-display text-[17px] font-bold leading-none tracking-[0.06em] text-ink" style={{ fontFamily: '"Space Grotesk Variable", sans-serif' }}>LUSH <span className="text-accent">ARENA</span></span>}</span>
+  <span className={cn("inline-flex items-center gap-2.5", className)} dir="ltr"><LogoMark className="size-8 shrink-0" />{!compact && <span className="font-display text-[17px] font-bold leading-none tracking-[0.05em] whitespace-nowrap text-ink" style={{ fontFamily: '"Space Grotesk Variable", sans-serif' }}>LUSH <span className="text-accent">ARENA</span></span>}</span>
 );
 
 const star = (n: number, r1: number, r2: number, rot = 0) => Array.from({ length: n * 2 }, (_, i) => { const a = (Math.PI * i) / n + rot - Math.PI / 2; const r = i % 2 ? r2 : r1; return `${(32 + r * Math.cos(a)).toFixed(2)},${(32 + r * Math.sin(a)).toFixed(2)}`; }).join(" ");

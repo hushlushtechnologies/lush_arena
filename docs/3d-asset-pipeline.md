@@ -44,7 +44,7 @@ Names: `type-name-version`, such as `cover-xo-clash-v1.webp` or `char-lush-bot-v
 Pictures are the default. Live 3D (React Three Fiber) is used only where turning or moving something helps, such as LUSH Bot in the first steps and cosmetics in the shop. It loads after the page, always has a picture as a fallback, and stays still when the device asks for less motion.
 
 ## Asset list
-Every file gets a line with name, version, source, licence, author, size and where it is used. The admin portal can show this list later. Nothing without a clear licence is published.
+Every file gets a line in [asset-list.md](asset-list.md) with name, version, source, licence, author, size and where it is used. The admin portal can show this list later. Nothing without a clear licence is published.
 
 ## Decision needed
 **Who makes the people?** A 3D artist gives the best and most consistent result. Licensed models are faster. Image generators are quick, but the same person looks different each time, they give no 3D model, and they may cost credits. My suggestion: launch with LUSH Bot and objects, and hire an artist for characters 01 and 02 when LUSH HUNT starts.

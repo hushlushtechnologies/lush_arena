@@ -14,6 +14,11 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - The admin portal is in English only.
 - Two-step sign-in is available to staff but not required.
 
+## Redesign in progress
+- Only the home page, header, sidebar, phone bar and footer have the new design. Other pages still show the older cards with line drawings.
+- Six coming games have no 3D cover yet.
+- The "page not found" screen has no main heading, which screen readers use to find their way. Planned for phase 2E.
+
 ## Technical
 - Rooms are in one process's memory. Restarting the API cancels open matches.
 - Starting a second solo match on the same account ends the first, including in another tab.

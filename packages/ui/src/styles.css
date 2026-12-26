@@ -9,8 +9,9 @@
   --color-ok-soft: var(--ok-soft); --color-bad-soft: var(--bad-soft); --color-warn-soft: var(--warn-soft); --color-info-soft: var(--info-soft);
   --color-lacquer: #0b0a08; --color-gold: #d4af37; --color-champagne: #f5d98b;
   --font-display: var(--font-head); --font-sans: var(--font-text);
-  --radius-sm: 4px; --radius-md: 7px; --radius-lg: 10px; --radius-xl: 14px;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 12px; --radius-xl: 16px;
   --shadow-card: var(--shadow-card); --shadow-pop: var(--shadow-pop);
+  --breakpoint-wide: 68.75rem; /* 1100 px: the sidebar shows its labels and the lobby shows six covers in a row */
   --animate-in: rise .22s cubic-bezier(.2,.7,.2,1); --animate-fade: fade .16s ease-out; --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
   @keyframes fade { from { opacity: 0; } }

@@ -1,8 +1,8 @@
 # Pending work
 
-> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). It waits for your choice of design direction.
+> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). It waits for your approval of the new home page.
 
-LUSH ARENA, state on 25 December 2026. What already exists is in [completed-work.md](completed-work.md).
+LUSH ARENA, state on 26 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
 Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, because groups C and D depend on outside accounts, legal answers and your decisions.
 
@@ -14,6 +14,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | A2 | In Supabase, confirm **Email OTP expiration** is 1800 and **Enable IP address forwarding** is on | The connection check can't read these two |
 | A3 | Delete the extra account in Supabase if it isn't needed | It has no player profile and can't sign in |
 | A4 | Check what your Supabase plan includes: backups, and whether a quiet project is paused | Not checked yet |
+| A5 | In the admin portal, under Banners, write a new text for the home page banner | The saved text still describes the playable board that is gone. The site shows a built-in welcome until you change it |
 
 ## B. Can be built now, nothing needed from outside
 
@@ -68,8 +69,9 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | Phase | State |
 | --- | --- |
 | 2A Audit and planning | Completed |
-| 2B Design direction | In progress, waiting for your choice |
-| 2C Home page, 2D Artwork, 2E Player pages, 2F Admin portal, 2H Small games | Planned |
+| 2B Design direction | Completed, C chosen |
+| 2C Home page and design system | Built and tested, waiting for your approval |
+| 2D Artwork, 2E Player pages, 2F Admin portal, 2H Small games | Planned |
 | 2G Two-player test | Blocked until you create two test accounts |
 | 2I Unity games | Blocked until the rules and the installs are approved |
 | 2J Production preparation | Blocked until hosting and a domain exist |

@@ -1,6 +1,6 @@
 # Completed work
 
-LUSH ARENA by Hush Lush Technologies. State on 25 December 2026, version 0.1.0 plus the Supabase connection.
+LUSH ARENA by Hush Lush Technologies. State on 26 December 2026, version 0.1.0 plus the Supabase connection and the new home page of 0.2.0.
 
 This file says what exists today. What is left is in [pending-work.md](pending-work.md). Both can be read without the code.
 
@@ -27,7 +27,7 @@ This file says what exists today. What is left is in [pending-work.md](pending-w
 | Social | Friends, requests, groups, block, report |
 | Help | FAQs, support tickets, conversation with staff |
 | Play limits | Daily limit, breaks, self-exclusion |
-| Look and language | English, Arabic (right to left), light, dark and system themes |
+| Look and language | English, Arabic (right to left), light, dark (default) and system themes |
 
 ## Games
 
@@ -79,16 +79,29 @@ The full list is in [security.md](security.md).
 ## Planning for 0.2.0
 - The project has version history (Git, on this PC only). The state before the redesign is tagged.
 - Interface audit and comparison: [ui-ux-audit.md](ui-ux-audit.md). Plan: [redesign-plan.md](redesign-plan.md).
-- Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. They are designs, not part of the site.
+- Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. Direction C was chosen on 25 December 2026.
 
-## Tests, 25 December 2026
+## New in 0.2.0 so far (phase 2C)
+Built and tested on this PC. **Waiting for the owner's approval.**
+
+| Part | What is there |
+| --- | --- |
+| Home page | Banner, two side cards, category bar, six playable games on the first screen, coming games, campaign cards |
+| Covers | 13 of 19 games have a 3D cover. The other six show the older line drawing on their own colour |
+| Navigation | Sidebar with six main entries, narrow by itself on tablets. New header, phone bar and footer |
+| Design system | New colours, corners and buttons, shared with the admin portal. See [design-system.md](design-system.md) |
+| Pictures | 26 files, 300 KB together, in [asset-list.md](asset-list.md) |
+
+**Not changed yet:** the layout of all other player pages, their game cards, the match screen and the admin portal.
+
+## Tests, 26 December 2026
 
 | Test | Result |
 | --- | --- |
 | Type checks in every package | Clean |
-| Unit and integration tests | 81 passed, 1 skipped (it needs a separate PostgreSQL server) |
-| Browser tests in Microsoft Edge, including accessibility in both themes | 16 of 16 passed |
-| `npm run supabase:check` on the real project | All steps passed |
+| Unit and integration tests | 84 passed, 1 skipped (it needs a separate PostgreSQL server) |
+| Browser tests in Microsoft Edge, including accessibility in both themes | 18 of 18 passed |
+| `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
 
 **Not tested:** a match between two players on Supabase, the portal signed in as the real Super Admin, real phones, Safari, Firefox, screen readers, and many players at once.
 

@@ -9,8 +9,8 @@ import { cn } from "./cn";
 export const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-[background,border-color,color,transform,opacity] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:size-4",
   { variants: {
-    variant: { primary: "gold-fill sheen font-semibold", secondary: "border border-line-strong bg-card text-ink hover:border-accent hover:text-accent", ghost: "text-muted hover:bg-elevated hover:text-ink", danger: "bg-bad-soft text-bad hover:bg-bad hover:text-bg", link: "h-auto! px-0! text-accent underline-offset-4 hover:underline" },
-    size: { sm: "h-9 px-3 text-sm", md: "h-11 px-4 text-[15px]", lg: "h-12 px-6 text-base", icon: "size-11", "icon-sm": "size-9" },
+    variant: { primary: "gold-fill font-semibold hover:brightness-108", secondary: "border border-transparent bg-elevated text-ink hover:bg-line", onyx: "bg-[#14100a] font-semibold text-champagne hover:bg-black", ghost: "text-muted hover:bg-elevated hover:text-ink", danger: "bg-bad-soft text-bad hover:bg-bad hover:text-bg", link: "h-auto! px-0! text-accent underline-offset-4 hover:underline" },
+    size: { sm: "h-9 px-3 text-sm", md: "h-11 px-4 text-[15px]", lg: "h-12 px-6 text-base", icon: "size-11", "icon-md": "size-10", "icon-sm": "size-9" },
   }, defaultVariants: { variant: "primary", size: "md" } },
 );
 export type ButtonProps = ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean };
@@ -101,7 +101,7 @@ export const MenuCheck = ({ children, ...p }: ComponentProps<typeof RMenu.Checkb
 export const MenuLabel = (p: ComponentProps<typeof RMenu.Label>) => <RMenu.Label {...p} className={cn("px-2.5 py-2 text-xs text-muted", p.className)} />;
 export const MenuSeparator = () => <RMenu.Separator className="my-1 h-px bg-line" />;
 export const TooltipProvider = RTooltip.Provider;
-export const Tip = ({ label, children, side = "bottom" }: { label: ReactNode; children: ReactNode; side?: "top" | "bottom" | "left" | "right" }) => <RTooltip.Root><RTooltip.Trigger asChild>{children}</RTooltip.Trigger><RTooltip.Portal><RTooltip.Content side={side} sideOffset={6} className="z-[60] animate-fade rounded-md bg-ink px-2 py-1 text-xs font-medium text-bg">{label}</RTooltip.Content></RTooltip.Portal></RTooltip.Root>;
+export const Tip = ({ label, children, side = "bottom", className }: { label: ReactNode; children: ReactNode; side?: "top" | "bottom" | "left" | "right"; className?: string }) => <RTooltip.Root><RTooltip.Trigger asChild>{children}</RTooltip.Trigger><RTooltip.Portal><RTooltip.Content side={side} sideOffset={6} className={cn("z-[60] animate-fade rounded-md bg-ink px-2 py-1 text-xs font-medium text-bg", className)}>{label}</RTooltip.Content></RTooltip.Portal></RTooltip.Root>;
 
 const none = () => () => {};
 /** False on the server and during hydration, true afterwards. */
@@ -110,7 +110,7 @@ export function ThemeMenu({ labels, className }: { labels: { title: string; ligh
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
   return (
-    <Menu><MenuTrigger asChild><Button variant="ghost" size="icon" aria-label={labels.title} className={className}><Sun className="size-5! dark:hidden" /><Moon className="hidden size-5! dark:block" /></Button></MenuTrigger>
+    <Menu><MenuTrigger asChild><Button variant="ghost" size="icon" aria-label={labels.title} className={cn("size-10", className)}><Sun className="size-5! dark:hidden" /><Moon className="hidden size-5! dark:block" /></Button></MenuTrigger>
       <MenuContent>{([["light", labels.light, Sun], ["dark", labels.dark, Moon], ["system", labels.system, Monitor]] as const).map(([v, l, I]) => <MenuItem key={v} onSelect={() => setTheme(v)} aria-current={mounted && theme === v ? "true" : undefined}><I />{l}{mounted && theme === v && <Check className="ms-auto text-accent!" />}</MenuItem>)}</MenuContent></Menu>
   );
 }
