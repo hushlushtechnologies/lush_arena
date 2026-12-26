@@ -2,7 +2,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { AlertTriangle, Check, ChevronDown, Inbox, Loader2, Monitor, Moon, Sun, X, type LucideIcon } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Direction, Checkbox as RCheckbox, Dialog as RDialog, DropdownMenu as RMenu, Slot, Switch as RSwitch, Tabs as RTabs, Tooltip as RTooltip } from "radix-ui";
+import { Direction, Checkbox as RCheckbox, Dialog as RDialog, DropdownMenu as RMenu, Popover as RPopover, Slot, Switch as RSwitch, Tabs as RTabs, Tooltip as RTooltip } from "radix-ui";
 import { createContext, useContext, useId, useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { cn } from "./cn";
 
@@ -57,8 +57,8 @@ export const Badge = ({ className, tone, ...p }: ComponentProps<"span"> & { tone
 export const Skeleton = ({ className, ...p }: ComponentProps<"div">) => <div aria-hidden className={cn("animate-pulse-soft rounded-md bg-elevated", className)} {...p} />;
 export const Progress = ({ value, label, className }: { value: number; label: string; className?: string }) => <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100} className={cn("h-1.5 overflow-hidden rounded-full bg-elevated", className)}><div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${Math.min(100, Math.max(0, value))}%` }} /></div>;
 
-export function Empty({ icon: I = Inbox, title, children, action }: { icon?: LucideIcon; title: string; children?: ReactNode; action?: ReactNode }) {
-  return <div className="grid place-items-center gap-3 rounded-lg border border-dashed border-line-strong px-6 py-14 text-center"><I className="size-7 text-accent" strokeWidth={1.5} aria-hidden /><div className="max-w-sm"><p className="font-display text-lg font-semibold">{title}</p>{children && <p className="mt-1 text-sm text-muted">{children}</p>}</div>{action}</div>;
+export function Empty({ icon: I = Inbox, title, children, action, className }: { icon?: LucideIcon; title: string; children?: ReactNode; action?: ReactNode; className?: string }) {
+  return <div className={cn("grid place-items-center gap-3 rounded-lg border border-dashed border-line-strong px-6 py-14 text-center", className)}><I className="size-7 text-accent" strokeWidth={1.5} aria-hidden /><div className="max-w-sm"><p className="font-display text-lg font-semibold">{title}</p>{children && <p className="mt-1 text-sm text-muted">{children}</p>}</div>{action}</div>;
 }
 export function Failure({ title, message, retry, retryLabel }: { title: string; message?: string; retry?: () => void; retryLabel?: string }) {
   return <div role="alert" className="grid place-items-center gap-3 rounded-lg border border-bad/40 bg-bad-soft px-6 py-10 text-center"><AlertTriangle className="size-7 text-bad" strokeWidth={1.5} aria-hidden /><div><p className="font-display text-lg font-semibold">{title}</p>{message && <p className="mt-1 text-sm text-muted">{message}</p>}</div>{retry && <Button variant="secondary" size="sm" onClick={retry}>{retryLabel}</Button>}</div>;
@@ -80,16 +80,25 @@ export function Segmented<T extends string>({ value, onChange, items, label, siz
 }
 
 export const Dialog = RDialog.Root; export const DialogTrigger = RDialog.Trigger; export const DialogClose = RDialog.Close;
-export function DialogContent({ title, description, children, className, side, closeLabel = "Close" }: { title: string; description?: ReactNode; children: ReactNode; className?: string; side?: "start" | "end"; closeLabel?: string }) {
+/** The cursor starts at whatever is marked data-autofocus. On touch screens text fields are left out, so the keyboard does not cover the dialog. */
+const startAt = (e: Event) => {
+  const mark = (e.currentTarget as HTMLElement).querySelector<HTMLElement>("[data-autofocus]");
+  const to = mark?.matches("form") ? mark.querySelector<HTMLElement>("input, textarea, select") : mark;
+  if (!to || (to.matches("input, textarea, select") && matchMedia("(pointer: coarse)").matches)) return;
+  e.preventDefault(); to.focus();
+};
+/** `tools` sit beside the close button and `footer` stays in view while the content scrolls. */
+export function DialogContent({ title, description, children, className, side, closeLabel = "Close", tools, footer }: { title: string; description?: ReactNode; children: ReactNode; className?: string; side?: "start" | "end"; closeLabel?: string; tools?: ReactNode; footer?: ReactNode }) {
   return (
     <RDialog.Portal>
       <RDialog.Overlay className="fixed inset-0 z-50 animate-fade bg-[var(--scrim)] backdrop-blur-[2px]" />
-      <RDialog.Content {...(description ? {} : { "aria-describedby": undefined })} className={cn("fixed z-50 flex flex-col border bg-card shadow-pop outline-none", side ? cn("inset-y-0 w-[min(94vw,34rem)] animate-fade", side === "end" ? "end-0 border-y-0 border-e-0" : "start-0 w-[min(86vw,20rem)] border-y-0 border-s-0") : "inset-x-3 bottom-3 mx-auto max-h-[88dvh] max-w-lg animate-in rounded-xl sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2", className)}>
+      <RDialog.Content onOpenAutoFocus={startAt} {...(description ? {} : { "aria-describedby": undefined })} className={cn("fixed z-50 flex flex-col border bg-card shadow-pop outline-none", side ? cn("inset-y-0 w-[min(94vw,34rem)] animate-fade", side === "end" ? "end-0 border-y-0 border-e-0" : "start-0 w-[min(86vw,20rem)] border-y-0 border-s-0") : "inset-x-3 bottom-3 mx-auto max-h-[88dvh] max-w-lg animate-in rounded-xl sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2", className)}>
         <div className="flex items-start justify-between gap-4 border-b px-5 py-4">
-          <div><RDialog.Title className="font-display text-lg font-semibold">{title}</RDialog.Title>{description && <RDialog.Description className="mt-0.5 text-sm text-muted">{description}</RDialog.Description>}</div>
-          <RDialog.Close asChild><Button variant="ghost" size="icon-sm" aria-label={closeLabel} className="-me-2 -mt-1"><X /></Button></RDialog.Close>
+          <div className="min-w-0"><RDialog.Title className="break-words font-display text-lg font-semibold">{title}</RDialog.Title>{description && <RDialog.Description className="mt-0.5 text-sm text-muted">{description}</RDialog.Description>}</div>
+          <div className="-me-2 -mt-1 flex shrink-0 items-center gap-1">{tools}<RDialog.Close asChild><Button variant="ghost" size="icon-sm" aria-label={closeLabel}><X /></Button></RDialog.Close></div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
+        {footer && <div className="border-t px-5 py-3.5">{footer}</div>}
       </RDialog.Content>
     </RDialog.Portal>
   );
@@ -100,6 +109,8 @@ export const MenuItem = ({ className, ...p }: ComponentProps<typeof RMenu.Item>)
 export const MenuCheck = ({ children, ...p }: ComponentProps<typeof RMenu.CheckboxItem>) => <RMenu.CheckboxItem {...p} onSelect={(e) => e.preventDefault()} className="flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm outline-none data-highlighted:bg-elevated"><span className="grid size-4 place-items-center rounded-sm border border-line-strong"><RMenu.ItemIndicator><Check className="size-3 text-accent" strokeWidth={3} /></RMenu.ItemIndicator></span>{children}</RMenu.CheckboxItem>;
 export const MenuLabel = (p: ComponentProps<typeof RMenu.Label>) => <RMenu.Label {...p} className={cn("px-2.5 py-2 text-xs text-muted", p.className)} />;
 export const MenuSeparator = () => <RMenu.Separator className="my-1 h-px bg-line" />;
+export const Popover = RPopover.Root; export const PopoverTrigger = RPopover.Trigger;
+export const PopoverContent = ({ className, ...p }: ComponentProps<typeof RPopover.Content>) => <RPopover.Portal><RPopover.Content align="start" sideOffset={6} collisionPadding={12} {...p} className={cn("z-50 animate-fade rounded-lg border bg-card p-3 shadow-pop outline-none", className)} /></RPopover.Portal>;
 export const TooltipProvider = RTooltip.Provider;
 export const Tip = ({ label, children, side = "bottom", className }: { label: ReactNode; children: ReactNode; side?: "top" | "bottom" | "left" | "right"; className?: string }) => <RTooltip.Root><RTooltip.Trigger asChild>{children}</RTooltip.Trigger><RTooltip.Portal><RTooltip.Content side={side} sideOffset={6} className={cn("z-[60] animate-fade rounded-md bg-ink px-2 py-1 text-xs font-medium text-bg", className)}>{label}</RTooltip.Content></RTooltip.Portal></RTooltip.Root>;
 

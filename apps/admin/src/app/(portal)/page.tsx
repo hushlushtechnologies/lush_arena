@@ -1,2 +1,2 @@
-import { ModuleView } from "@/components/module";
-export default function Page() { return <ModuleView id="dashboard" />; }
+import { Start } from "@/components/start";
+export default function Page() { return <Start />; }

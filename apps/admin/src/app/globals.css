@@ -1,3 +1,26 @@
 @import "tailwindcss";
 @import "@lush/ui/styles.css";
 @source "../../../../packages/ui/src";
+
+/* The portal takes its shapes from the shared design system and its colours from the neutrals.
+   Gold is kept for two things: the mark of the brand, and "you are here" in the navigation.
+   In charts the first measure is blue. Both orders were checked for colour-vision deficiency. */
+:root {
+  --here: #996515;
+  --accent: #181818; --accent-soft: #18181812; --accent-line: #18181859;
+  --gold-gradient: #181818; --on-gold: #ffffff;
+  --chart-1: #3b62c9; --chart-2: #996515;
+}
+.dark {
+  --here: #d4af37;
+  --accent: #f5f5f5; --accent-soft: #f5f5f51a; --accent-line: #f5f5f566;
+  --gold-gradient: #f5f5f5; --on-gold: #080808;
+  --chart-1: #5b8fe8; --chart-2: #b8860b;
+}
+@layer base {
+  body { font-size: 14px; line-height: 1.5; }
+  :is(button, a).gold-fill:hover { filter: none; opacity: .86; }
+  /* A fingertip needs more room than a mouse pointer. */
+  @media (pointer: coarse) { :where(button:not([role="checkbox"], [role="switch"]), select, input:not([type="checkbox"], [type="radio"]), nav a) { min-block-size: 44px; } }
+}
+@media print { header, aside, [data-screen-only] { display: none !important; } }

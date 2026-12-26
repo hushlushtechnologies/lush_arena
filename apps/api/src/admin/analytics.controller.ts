@@ -1,10 +1,19 @@
 import { Controller, Get, Inject, Query } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
-import { Require } from "../common/http";
+import { Require, User, type SessionUser } from "../common/http";
 import { Db } from "../db/database";
 import { Presence, Settings } from "../services/core";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+/** Work that waits for a decision by staff. Each count is sent only to people who may open the module it links to. */
+const WAITING: Record<string, string> = {
+  support: "select count(*)::int as n from support_tickets where status = 'open'",
+  complaints: "select count(*)::int as n from support_tickets where status = 'open' and category in ('game_result','account','subscription')",
+  verifications: "select count(*)::int as n from account_verifications where status = 'pending'",
+  reports: "select count(*)::int as n from player_reports where status = 'open'",
+  anti_cheat: "select count(*)::int as n from anti_cheat_flags where status = 'open'",
+  results: "select count(*)::int as n from result_reviews where status = 'open'",
+};
 @ApiTags("Administration") @Controller("admin/analytics")
 export class AnalyticsController {
   constructor(@Inject(Db) private readonly db: Db, @Inject(Settings) private readonly settings: Settings, @Inject(Presence) private readonly presence: Presence) {}
@@ -17,10 +26,12 @@ export class AnalyticsController {
   private series(from: string, to: string, inner: string) { return this.db.many(`select to_char(d, 'YYYY-MM-DD') as day, ${inner} from generate_series($1::date, $2::date, interval '1 day') d order by d`, [from, to]); }
   private D(demo: boolean, a: string) { return demo ? "true" : `not ${a}.is_demo`; }
 
-  @Require("dashboard.view") @Get("overview") async overview(@Query() q: Record<string, string>) {
+  @Require("dashboard.view") @Get("overview") async overview(@Query() q: Record<string, string>, @User() u: SessionUser) {
     const { demo, from, to, meta } = await this.scope(q);
     const p = this.D(demo, "p"); const m = this.D(demo, "m");
-    const [t, series, games, tickets, members] = await Promise.all([
+    const span = (a: string, b: string, name: string) => `(select count(*)::int from profiles p where ${p} and p.created_at >= ${a} and p.created_at < ${b}) as "${name}Registrations", (select count(distinct r.user_id)::int from match_results r join matches m on m.id = r.match_id where ${m} and r.created_at >= ${a} and r.created_at < ${b}) as "${name}Active", (select count(*)::int from matches m where ${m} and m.status = 'completed' and m.started_at >= ${a} and m.started_at < ${b}) as "${name}Matches"`;
+    const mine = Object.keys(WAITING).filter((k) => u.permissions.has(`${k}.view`) && !(k === "complaints" && u.permissions.has("support.view")));
+    const [t, series, games, tickets, members, period, waiting] = await Promise.all([
       this.db.one(`select (select count(*)::int from profiles p where ${p}) as users, (select count(distinct r.user_id)::int from match_results r join matches m on m.id = r.match_id where ${m} and r.created_at >= date_trunc('day', now())) as dau,
         (select count(distinct r.user_id)::int from match_results r join matches m on m.id = r.match_id where ${m} and r.created_at > now() - interval '30 days') as mau, (select count(*)::int from matches m where ${m}) as matches, (select count(*)::int from matches m where ${m} and m.status = 'completed') as completed,
         (select count(*)::int from games) as games, (select count(*)::int from games where status = 'published') as published, (select count(*)::int from anti_cheat_flags where status = 'open') as flags,
@@ -29,8 +40,10 @@ export class AnalyticsController {
       this.db.many(`select g.id, g.name, count(m.id)::int as matches from games g left join matches m on m.game_id = g.id and ${m} and m.started_at >= $1::date and m.started_at < $2::date + 1 where g.is_playable group by g.id, g.name order by 3 desc`, [from, to]),
       this.db.one("select count(*) filter (where status = 'open')::int as open, count(*)::int as total, round(avg(extract(epoch from first_response_at - created_at) / 3600)::numeric, 1) as hours from support_tickets"),
       this.db.one(`select count(*)::int as n, coalesce(sum(case when s.period = 'annual' then s.price_aed / 12 else s.price_aed end), 0) as mrr from subscriptions s join profiles p on p.id = s.user_id where s.status = 'active' and ${p}`),
+      this.db.one(`select ${span("$1::date", "$2::date + 1", "now")}, ${span("$1::date - ($2::date - $1::date + 1)", "$1::date", "before")}`, [from, to]),
+      Promise.all(mine.map(async (k) => [k, (await this.db.one(WAITING[k]!))!.n as number] as const)),
     ]);
-    return { meta, totals: { ...t, online: this.presence.total, members: members!.n, mrr: members!.mrr }, series, games, tickets };
+    return { meta, period, waiting: Object.fromEntries(waiting), totals: { ...t, online: this.presence.total, members: members!.n, mrr: members!.mrr }, series, games, tickets };
   }
   @Require("user_analytics.view") @Get("users") async users(@Query() q: Record<string, string>) {
     const { demo, from, to, meta } = await this.scope(q);

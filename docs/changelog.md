@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **Phase 2F of 0.2.0, admin portal, waiting for review.** New layout for all 42 modules: a narrow side bar with nine groups, the modules of a group under the header, and "Go to a module" (Ctrl K). Neutral colours, gold only in the logo and to show where you are. All addresses, roles, reasons and audit entries stay as they were.
+- Tables fit the window, with headings, first column and actions always in view. Active filters are listed and can be removed one by one. One date filter for tables and charts.
+- Details of a record show all fields, the possible actions, the previous and next record, and who changed it. The last part needs the right to read the audit log. New: `GET /admin/resources/{key}/rows/{id}/history`.
+- The dashboard starts with work that waits for staff and compares each period with the one before. `GET /admin/analytics/overview` also returns `waiting` and `period`. Counts are sent only for modules the person may open.
+- Unsaved changes are never lost without a question. Confirmations name the records they apply to. After a failed save the cursor goes to the field.
+- Tickets can be assigned, resolved and given a priority from the conversation.
+- Support staff start at a page they may open, instead of a message that they can't open the dashboard.
+- Two quick clicks in a filter are both kept. Before, the second could undo the first.
 - **Phase 2E of 0.2.0, player pages and match screen, waiting for review.** All player pages use the new covers, panels and colours: games, game details, multiplayer, tournaments, leaderboards, achievements, membership, wallet, favourites, recent games, friends, notifications, profile, settings, help and sign-in.
 - One match screen for all six games, with score, time, round, connection, rules, sound and full screen. Countdown, win, loss, draw and rematch look the same everywhere. Scoring and checking did not change.
 - Leaving a running match asks first, also when a link in the menu is clicked.

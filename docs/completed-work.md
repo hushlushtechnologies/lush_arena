@@ -51,7 +51,7 @@ The server decides every score. The rules of each game are in [game-design](game
 | Compliance | Regional availability, Legal documents, Compliance reporting, Audit logs |
 | System | Security monitoring, Employees, Roles and permissions, System health, Maintenance, General settings |
 
-Tables can be searched, filtered and exported. Sensitive actions need a written reason. Staff changes go to an audit log that nobody can edit, and match results can't be rewritten.
+The portal has its own quieter design since phase 2F: a narrow side bar with the groups, "Go to a module" with Ctrl K, tables that fit the window, and a dashboard that starts with the work that is waiting. Tables can be searched, filtered and exported. Details show who changed a record. Sensitive actions need a written reason. Staff changes go to an audit log that nobody can edit, and match results can't be rewritten.
 
 ## Supabase
 
@@ -81,8 +81,8 @@ The full list is in [security.md](security.md).
 - Interface audit and comparison: [ui-ux-audit.md](ui-ux-audit.md). Plan: [redesign-plan.md](redesign-plan.md).
 - Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. Direction C was chosen on 25 December 2026.
 
-## New in 0.2.0 so far (phases 2C, 2D and 2E)
-Built and tested on this PC. **Phase 2E, the player pages and the match screen, waits for the owner's review.**
+## New in 0.2.0 so far (phases 2C to 2F)
+Built and tested on this PC. **Phase 2F, the admin portal, waits for the owner's review and for a check with the real Super Admin account.**
 
 | Part | What is there |
 | --- | --- |
@@ -97,18 +97,17 @@ Built and tested on this PC. **Phase 2E, the player pages and the match screen, 
 | Membership | Free, Plus and Elite with their own card pictures. Still a sandbox, nobody is charged |
 | Sound | Separate switches for all sound, effects and music, saved on the device. Music starts switched off |
 | Navigation | Sidebar with six main entries, narrow by itself on tablets. New header, phone bar and footer |
+| Admin portal | New layout for all 42 modules in both themes. Roles, reasons and the audit log work as before. See [admin-flows.md](admin-flows.md) |
 | Design system | New colours, corners and buttons, shared with the admin portal. See [design-system.md](design-system.md) |
 | Pictures | 65 files, 1352 KB together, in [asset-list.md](asset-list.md) |
-
-**Not changed yet:** the layout of the admin portal (phase 2F).
 
 ## Tests, 26 December 2026
 
 | Test | Result |
 | --- | --- |
 | Type checks in every package | Clean |
-| Unit and integration tests | 84 passed, 1 skipped (it needs a separate PostgreSQL server) |
-| Browser tests in Microsoft Edge, including accessibility in both themes | 21 of 21 passed |
+| Unit and integration tests | 85 passed, 1 skipped (it needs a separate PostgreSQL server) |
+| Browser tests in Microsoft Edge, including accessibility in both themes | 24 of 24 passed |
 | `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
 
 **Not tested:** a match between two players on Supabase, the portal signed in as the real Super Admin, real phones, Safari, Firefox, screen readers, and many players at once.
@@ -121,7 +120,7 @@ Built and tested on this PC. **Phase 2E, the player pages and the match screen, 
 | API and live rooms | NestJS 12, Socket.IO 4 |
 | Database and accounts | Supabase (PostgreSQL). The demo copy uses an embedded PostgreSQL. |
 | Games | One package each: rules shared by browser and server, screen separate |
-| Size | 26 player pages, 108 API operations, 64 tables, 6 database migrations |
+| Size | 26 player pages, 109 API operations, 64 tables, 6 database migrations |
 
 ## Decisions already made
 

@@ -1,6 +1,6 @@
 # Design system
 
-> **Version 0.2.0, Direction C.** In use on every player page and in all six games. The admin portal has the colours, corners and buttons, and keeps its old layout until phase 2F.
+> **Version 0.2.0, Direction C.** In use on every player page, in all six games and in the admin portal. The portal uses the same parts in a quieter way, described at the end.
 
 **Idea.** A calm black (or ivory) room with bright toys in it. Each game owns one colour and one 3D scene. Gold belongs to the brand and to the main button, so it means something again.
 
@@ -68,3 +68,28 @@ The frame is dark in both themes, so the game's colour looks the same. You alway
 **Campaign pictures** (`campaign-art.tsx`) are drawn for each place: a wide one, a card, and a compact one for every window below 1440 px. The side with the text is empty, and the start of the picture fades into the banner's colour. On phones the welcome banner shows the middle of the wide picture, so the robot stays large. In Arabic the picture is mirrored, unless it has letters in it and its own Arabic drawing.
 
 **Charts.** Four series colours, checked for colour-vision deficiency. Each chart has a table view and a CSV download. There are never two scales on one chart.
+
+## The admin portal
+The same type, corners and surfaces, but it must not look like the player site. Its own rules are in `apps/admin/src/app/globals.css`.
+
+1. **No gold on controls.** Buttons, links, ticks and switches are black on ivory and white on black. Gold is in the logo and marks where you are in the navigation.
+2. **Dense, but readable.** Table rows are 40 px high, 48 px on touch screens. Text is 14 px, headings 22 px.
+3. **Nothing important scrolls away.** On a computer the page fits the window: headings, filters and page buttons stay, and only the rows scroll. Sideways, the first column and the actions stay.
+4. **Work before charts.** The dashboard starts with what waits for a decision.
+5. **No decoration.** No game art, no LUSH Bot, no movement.
+
+**Status.** Each meaning has its own shape, colour and word, so it can be read without seeing colour.
+
+| Meaning | Mark | Examples |
+| --- | --- | --- |
+| Good or finished | Full green dot | Active, Published, Approved, Resolved |
+| Someone has to act, or it is about to happen | Half amber dot | Open, Pending, Upcoming, Maintenance |
+| Problem | Red diamond | Suspended, Rejected, High, Critical |
+| Running or for information | Blue ring with a dot | Waiting player, In progress, New |
+| Over, or nothing special | Empty grey ring | Draft, Closed, Ended, Normal, Low |
+
+Values that only sort things into kinds, such as Technical or Monthly, have no mark.
+
+**Charts.** Colour follows what is measured: blue for players, revenue and the first series, gold-brown for new accounts, expenses and the second series, green for matches and results. Checked for colour-vision deficiency in this order. The page always compares with the period of the same length just before.
+
+**Parts.** `parts.tsx` (page title, panel, status, small table, figures), `resource.tsx` with the shared `data-table.tsx` (every long table), `record.tsx` (values, changes, history), `dialogs.tsx` (forms, confirmations, unsaved changes), `date-range.tsx`, `directory.tsx` (Go to a module), `charts.tsx`.

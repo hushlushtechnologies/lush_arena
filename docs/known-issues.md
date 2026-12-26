@@ -15,7 +15,7 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Two-step sign-in is available to staff but not required.
 
 ## Redesign in progress
-- The admin portal has the new colours but still its old layout (phase 2F).
+- The new admin portal has not been looked at with the real Super Admin account yet.
 - LUSH Bot exists as pictures only. It doesn't move.
 - The side promo of LUSH HUNT and the chest in its cover are from phase 2C. The new banner shows the chest in a warmer gold.
 
@@ -25,6 +25,7 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Memory Clash and Reflex Battle seeds are on the player's device. See [ADR 4](adr/0004-replay-verification.md).
 - A page that doesn't exist shows the not-found screen but answers with status 200, because the layout streams first. Fix before search engines matter.
 - On a tall phone the basketball court is small, with empty space around it.
+- While a filter or row menu of the portal is open, the automatic accessibility check reports hidden buttons behind it. The menu keeps the keyboard inside, so nobody can reach them. It comes from the menu library.
 - The embedded database allows one API at a time. A second copy stops with a message.
 
 ## Content

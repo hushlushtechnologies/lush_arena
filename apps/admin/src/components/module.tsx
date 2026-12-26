@@ -1,10 +1,11 @@
 "use client";
 import { ADMIN_MODULES, type ModuleKey } from "@lush/types";
-import { Empty, Skeleton } from "@lush/ui";
+import { Skeleton } from "@lush/ui";
 import { Lock } from "lucide-react";
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { useCan } from "@/lib/api";
+import { Message } from "./parts";
 import { Resource } from "./resource";
 const Wait = () => <div aria-busy className="space-y-4"><Skeleton className="h-9 w-64" /><Skeleton className="h-28" /><Skeleton className="h-80" /></div>;
 const own: Partial<Record<ModuleKey, ComponentType>> = {
@@ -15,7 +16,7 @@ const own: Partial<Record<ModuleKey, ComponentType>> = {
 export function ModuleView({ id }: { id: string }) {
   const can = useCan();
   const m = ADMIN_MODULES.find((x) => x.key === id)!;
-  if (!can(`${id}.view`)) return <Empty icon={Lock} title={`Your role can’t open ${m.label}`}>Ask a Super Admin if you need it.</Empty>;
+  if (!can(`${id}.view`)) return <Message icon={Lock} title={`Your role can’t open ${m.label}`}>Ask a Super Admin if you need it for your work.</Message>;
   const Own = own[m.key];
   return Own ? <Own /> : <Resource key={id} id={m.key} />;
 }

@@ -51,7 +51,8 @@ export const ADMIN_MODULES = [
 ] as const satisfies readonly { key: string; label: string; group: string; icon: string; actions: Action[] }[];
 export type ModuleKey = (typeof ADMIN_MODULES)[number]["key"];
 
-export type ColumnType = "text" | "number" | "datetime" | "date" | "status" | "boolean" | "money" | "tags" | "json" | "points";
+/** "label" is a stored code such as age_declaration, shown in words. */
+export type ColumnType = "text" | "label" | "number" | "datetime" | "date" | "status" | "boolean" | "money" | "tags" | "json" | "points";
 export interface AdminColumn { key: string; label: string; type: ColumnType; sortable: boolean; hidden?: boolean; filter?: { value: string; label: string }[] }
 export interface AdminField {
   key: string; label: string; type: "text" | "textarea" | "number" | "boolean" | "select" | "tags" | "datetime" | "date"; required?: boolean; help?: string; options?: { value: string; label: string }[];

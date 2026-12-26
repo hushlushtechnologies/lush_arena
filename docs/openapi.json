@@ -1803,6 +1803,20 @@
         ]
       }
     },
+    "/admin/resources/{key}/rows/{id}/history": {
+      "get": {
+        "operationId": "AdminController_history",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Administration"
+        ]
+      }
+    },
     "/admin/resources/{key}/actions/{action}": {
       "post": {
         "operationId": "AdminController_action",

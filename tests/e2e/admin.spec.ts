@@ -52,8 +52,14 @@ test("Super Admin filters, edits, adjusts with a reason, exports, and the audit 
 
 test("support staff answer a ticket but cannot reach finance", async ({ page, context }) => {
   await signIn(context, "Support", true);
+  await page.goto("/"); // this role may not open the dashboard, so it starts at its first module
+  await expect(page.getByRole("heading", { level: 1, name: "Users" })).toBeVisible();
   await page.goto("/support");
+  await expect(page.getByRole("link", { name: "Finance", exact: true })).toHaveCount(0);
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Customer support" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Profit and loss" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "1002" }).click();
   await page.getByRole("dialog").getByRole("textbox", { name: "Reply" }).fill("Thanks, we are looking into the sound.");
   await page.getByRole("button", { name: "Send reply" }).click();
@@ -72,4 +78,68 @@ test("role permissions save and can be undone", async ({ page, context }) => {
   const box = page.getByRole("checkbox", { name: "Partners: export" });
   const before = await box.getAttribute("aria-checked");
   for (const want of [before === "true" ? "false" : "true", before]) { await box.click(); await page.getByRole("button", { name: "Save changes" }).click(); await expect(page.getByText("Content Manager saved").first()).toBeVisible(); await page.reload(); await page.getByRole("button", { name: /^Content Manager/ }).click(); await expect(box).toHaveAttribute("aria-checked", want!); }
+});
+
+test("the finder opens a module from the keyboard, and quick filter clicks are all kept", async ({ page, context }) => {
+  const errors = watch(page);
+  await signIn(context, "Super Admin", true);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Waiting for staff" })).toBeVisible();
+  await page.getByRole("link", { name: /Support tickets/ }).click();
+  await expect(page).toHaveURL(/support\?f_status=open/);
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog").getByRole("link")).toHaveCount(42);
+  await page.keyboard.type("subscr");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1, name: "Subscriptions" })).toBeVisible();
+  await page.getByRole("button", { name: "Status", exact: true }).first().click();
+  for (const name of ["Active", "Cancelled", "Expired"]) await page.getByRole("menuitemcheckbox", { name }).click();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/f_status=active%2Ccancelled%2Cexpired/);
+  await page.getByRole("button", { name: "Remove filter Status: Cancelled" }).click();
+  await expect(page).toHaveURL(/f_status=active%2Cexpired/);
+  await page.getByRole("button", { name: "Started", exact: true }).first().click();
+  await page.getByRole("button", { name: "Last 7 days" }).click();
+  await expect(page).toHaveURL(/from=.*to=/);
+  await page.getByRole("button", { name: "Clear all" }).click();
+  await expect(page).toHaveURL(/subscriptions$/);
+  expect(errors).toEqual([]);
+});
+
+test("details show who changed a record, and typed changes are never lost without asking", async ({ page, context }) => {
+  await signIn(context, "Super Admin", true);
+  await page.goto("/partners");
+  await page.getByRole("button", { name: "Example Studio" }).click();
+  const box = page.getByRole("dialog");
+  await box.getByRole("button", { name: "Edit" }).click();
+  const website = box.getByLabel(/^Name/).first();
+  const name = await website.inputValue();
+  await website.fill("Something else");
+  await page.keyboard.press("Escape");
+  const ask = page.getByRole("dialog", { name: "Discard your changes?" });
+  await expect(ask.getByRole("button", { name: "Keep editing" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(website).toHaveValue("Something else");
+  await website.fill(`${name} 2`);
+  await box.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("Saved")).toBeVisible();
+  await page.getByRole("button", { name: `${name} 2` }).click();
+  await expect(box.getByRole("heading", { name: "Changes by staff" })).toBeVisible();
+  await expect(box.getByText("by arena_admin").first()).toBeVisible();
+  await box.getByRole("button", { name: "Next record" }).or(box.getByRole("button", { name: "Previous record" })).first().focus();
+  await expect(box.getByText(/^\d of \d$/)).toBeVisible();
+});
+
+test("the portal never offers a way to edit or delete a verified result", async ({ page, context }) => {
+  await signIn(context, "Super Admin", true);
+  await page.goto("/results");
+  await page.getByRole("button", { name: "Row actions" }).first().click();
+  await expect(page.getByRole("menuitem", { name: "View details" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: /^(Edit|Delete)/ })).toHaveCount(0);
+  await page.getByRole("menuitem", { name: "View details" }).click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: /^(Edit|Delete)/ })).toHaveCount(0);
+  const rows = await (await context.request.get(`${ADMIN}/api/admin/resources/results/rows?size=5`)).json();
+  const url = `${ADMIN}/api/admin/resources/results/rows/${rows.rows[0]._id}`, headers = { "x-lush-client": "admin", origin: ADMIN };
+  expect((await context.request.patch(url, { headers, data: { score: 1 } })).ok()).toBe(false); // the server refuses too
+  expect((await context.request.delete(url, { headers })).ok()).toBe(false);
 });

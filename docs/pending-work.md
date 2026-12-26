@@ -1,6 +1,6 @@
 # Pending work
 
-> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). The player site is finished and waits for your review. The admin portal comes next.
+> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). The admin portal is built and waits for your review. The two-player test comes next and needs two test accounts from you.
 
 LUSH ARENA, state on 26 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
@@ -15,6 +15,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | A3 | Delete the extra account in Supabase if it isn't needed | It has no player profile and can't sign in |
 | A4 | Check what your Supabase plan includes: backups, and whether a quiet project is paused | Not checked yet |
 | A5 | In the admin portal, under Banners, write a new text for the home page banner | The saved text still describes the playable board that is gone. The site shows a built-in welcome until you change it |
+| A6 | Sign in to the new admin portal as Super Admin, so it can be looked through with your real data | The last step of phase 2F. Until now it was only checked with sample accounts |
 
 ## B. Can be built now, nothing needed from outside
 
@@ -72,8 +73,9 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | 2B Design direction | Completed, C chosen |
 | 2C Home page and design system | Completed |
 | 2D Artwork | Completed |
-| 2E Player pages and match screen | Built and tested, waiting for your review |
-| 2F Admin portal, 2H Small games | Planned |
+| 2E Player pages and match screen | Completed |
+| 2F Admin portal | Built and tested with sample data. Waiting for your review and the check with your Super Admin account |
+| 2H Small games | Planned |
 | 2G Two-player test | Blocked until you create two test accounts |
 | 2I Unity games | Blocked until the rules and the installs are approved |
 | 2J Production preparation | Blocked until hosting and a domain exist |

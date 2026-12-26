@@ -77,6 +77,13 @@ export class AdminController {
     if (!row) throw notFound("Record");
     return Object.fromEntries((r.fields ?? []).map((f) => [f.key, row[f.key]]));
   }
+  /** What staff changed on one record, newest first. Only for people who may read the audit log. */
+  @Get("resources/:key/rows/:id/history") async history(@Param("key") key: string, @Param("id") id: string, @User() u: SessionUser) {
+    this.resource(key, u, "view");
+    need(u, "audit", "view");
+    // Answers to a ticket are always logged under "support", also when the ticket was opened from Complaints.
+    return this.db.many(`select l.id::text as id, p.username as actor, l.action, l.reason, l.before, l.after, l.created_at as "createdAt" from audit_logs l left join profiles p on p.id = l.actor_id where l.entity = any($1) and l.entity_id = $2 order by l.created_at desc, l.id desc limit 20`, [["support", "complaints"].includes(key) ? ["support", "complaints"] : [key], id]);
+  }
   private clean(r: Resource, body: Record<string, any>, isNew: boolean) {
     const out: Record<string, any> = {};
     const errors: Record<string, string> = {};

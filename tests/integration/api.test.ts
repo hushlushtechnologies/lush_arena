@@ -165,23 +165,26 @@ describe("social and support", () => {
 });
 
 describe("administration", () => {
+  /** One sign-in per member of staff: the limit on sign-in attempts stays on during tests. */
+  const signedIn = new Map<string, Promise<Client>>();
+  const as = (who: string) => { if (!signedIn.has(who)) signedIn.set(who, new Client().login(`${who}@lush.test`, true)); return signedIn.get(who)!; };
   it("keeps players out and enforces each role on the server", async () => {
     expect((await new Client().post("/admin/auth/login", { email: "player1@lush.test", password: demoPassword })).data.code).toBe("notStaff");
     const player = await new Client().login("player1@lush.test");
     expect((await player.get("/admin/resources/users/rows")).status).toBe(401);
-    const support = await new Client().login("support@lush.test", true);
+    const support = await as("support");
     expect((await support.get("/admin/resources/users/rows")).status).toBe(200);
     expect((await support.get("/admin/resources/expenses/rows")).status).toBe(403);
     expect((await support.put("/admin/settings/min_age", { value: 13 })).status).toBe(403);
     expect((await support.post("/admin/resources/users/actions/suspend", { ids: ["x"], reason: "testing" })).status).toBe(403);
-    const auditor = await new Client().login("auditor@lush.test", true);
+    const auditor = await as("auditor");
     expect((await auditor.get("/admin/resources/expenses/rows")).status).toBe(200);
     expect((await auditor.post("/admin/resources/expenses/rows", {})).status).toBe(403);
   });
   it("serves every module without a server error, with sorting, search and export", async () => {
     const { ADMIN_MODULES } = await import("@lush/types");
     const { byKey } = await import("../../apps/api/src/admin/registry");
-    const a = await new Client().login("admin@lush.test", true);
+    const a = await as("admin");
     const special: Record<string, string> = { dashboard: "/admin/analytics/overview", user_analytics: "/admin/analytics/users", game_analytics: "/admin/analytics/games", revenue: "/admin/analytics/revenue", pnl: "/admin/analytics/pnl", compliance: "/admin/analytics/compliance", rooms: "/admin/rooms", roles: "/admin/roles", health: "/admin/health", settings: "/admin/settings" };
     expect(ADMIN_MODULES).toHaveLength(42);
     for (const m of ADMIN_MODULES) {
@@ -195,7 +198,7 @@ describe("administration", () => {
     }
   });
   it("audits changes, needs reasons, and refuses to publish a game without an engine", async () => {
-    const a = await new Client().login("admin@lush.test", true);
+    const a = await as("admin");
     expect((await a.post("/admin/resources/games/actions/publish", { ids: ["lush-hunt"] })).data.code).toBe("noEngine");
     await expect(srv.db.run("update games set status = 'published' where id = 'lush-hunt'")).rejects.toThrow(/only_built_games_go_live/);
     expect((await a.post("/admin/resources/games/actions/maintenance", { ids: ["xo-clash"] })).data.code).toBe("reason");
@@ -205,16 +208,31 @@ describe("administration", () => {
     await a.post("/admin/resources/games/actions/publish", { ids: ["xo-clash"] });
     const log = (await a.get("/admin/resources/audit/rows?q=maintenance")).data.rows[0];
     expect(log).toMatchObject({ actor: "arena_admin", action: "maintenance", entity_id: "xo-clash", reason: "Checking a report" });
+    // The same entries on the record itself, newest first, and only for people who may read the audit log.
+    const history = await a.get("/admin/resources/games/rows/xo-clash/history");
+    expect(history.data.map((x: any) => x.action)).toEqual(["publish", "maintenance"]);
+    expect(history.data[1]).toMatchObject({ actor: "arena_admin", reason: "Checking a report" });
+    const support = await as("support");
+    expect((await support.get("/admin/resources/users/rows/xo-clash/history")).status).toBe(403); // may open Users, may not read the log
+    const finance = await as("finance");
+    expect((await finance.get("/admin/resources/games/rows/xo-clash/history")).status).toBe(403); // may not open Games
+  });
+  it("counts waiting work only for modules the person may open, and compares with the period before", async () => {
+    const all = (await (await as("admin")).get("/admin/analytics/overview?from=2026-01-01&to=2026-01-31")).data;
+    expect(Object.keys(all.waiting).sort()).toEqual(["anti_cheat", "reports", "results", "support", "verifications"]);
+    expect(Object.keys(all.period).sort()).toEqual(["beforeActive", "beforeMatches", "beforeRegistrations", "nowActive", "nowMatches", "nowRegistrations"]);
+    const some = (await (await as("finance")).get("/admin/analytics/overview")).data;
+    expect(some.waiting).toEqual({});
     await expect(srv.db.run("delete from audit_logs")).rejects.toThrow(/append-only/);
   });
   it("needs a second person to exclude a result", async () => {
-    const a = await new Client().login("admin@lush.test", true);
+    const a = await as("admin");
     const id = (await a.get("/admin/resources/results/rows?size=5")).data.rows[0]._id;
     await a.post("/admin/resources/results/actions/review", { ids: [id], reason: "Looks unusual" });
     expect((await a.post("/admin/resources/results/actions/exclude", { ids: [id], reason: "Deciding alone" })).data.code).toBe("fourEyes");
   });
   it("creates, edits and deletes records, and reports field errors", async () => {
-    const a = await new Client().login("admin@lush.test", true);
+    const a = await as("admin");
     expect((await a.post("/admin/resources/expenses/rows", { category: "hosting" })).data.fields).toHaveProperty("description");
     const id = (await a.post("/admin/resources/expenses/rows", { category: "hosting", description: "Test", amount_aed: 12.5, incurred_on: "2026-12-01" })).data.id;
     expect((await a.req("PATCH", `/admin/resources/expenses/rows/${id}`, { amount_aed: 20 })).status).toBe(200);

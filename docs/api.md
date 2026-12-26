@@ -12,7 +12,7 @@ REST over HTTP on port 4000, plus a Socket.IO connection on the same port. Inter
 - Limits: 900 requests a minute for each address, with tighter limits on sign-in, codes, chat and reports.
 - Scores are never accepted from a client. It sends its inputs, and the server replays them.
 
-## Endpoints (108)
+## Endpoints (109)
 
 ### Authentication
 
@@ -140,6 +140,7 @@ REST over HTTP on port 4000, plus a Socket.IO connection on the same port. Inter
 | GET | `/admin/resources/{key}/rows/{id}` |
 | PATCH | `/admin/resources/{key}/rows/{id}` |
 | DELETE | `/admin/resources/{key}/rows/{id}` |
+| GET | `/admin/resources/{key}/rows/{id}/history` |
 | POST | `/admin/resources/{key}/actions/{action}` |
 | GET | `/admin/tickets/{id}` |
 | POST | `/admin/tickets/{id}/reply` |

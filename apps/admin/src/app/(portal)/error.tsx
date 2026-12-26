@@ -1,3 +1,5 @@
 "use client";
-import { Failure } from "@lush/ui";
-export default function PageError({ error, reset }: { error: Error; reset: () => void }) { return <Failure title="This screen stopped working" message={error.message} retry={reset} retryLabel="Try again" />; }
+import { Button } from "@lush/ui";
+import { TriangleAlert } from "lucide-react";
+import { Message } from "@/components/parts";
+export default function PageError({ error, reset }: { error: Error; reset: () => void }) { return <div role="alert"><Message icon={TriangleAlert} title="This page stopped working" action={<Button size="sm" onClick={reset}>Try again</Button>}>{error.message}</Message></div>; }

@@ -16,3 +16,11 @@ Categories are a bar on the home page. The choice is kept in the address, for ex
 
 ## Admin portal
 A separate site with 42 modules in nine groups: Overview, Finance, Players, Games, Points and membership, Content, Support, Compliance and System. Each person sees only the modules their role allows.
+
+| Place | What it holds |
+| --- | --- |
+| Side bar, from 1024 px | The nine groups. Each opens at the first of its modules that the person may see |
+| Line under the header | The modules of the open group. It scrolls sideways on phones |
+| Go to a module, Ctrl K | All allowed modules by group, with a search field. Below 1024 px the menu button opens it |
+
+Every module keeps its own address, for example `/users` or `/audit`. Filters, sorting, page and period are in the address too, for example `/support?f_status=open`.
