@@ -9,6 +9,8 @@
 - Tickets can be assigned, resolved and given a priority from the conversation.
 - Support staff start at a page they may open, instead of a message that they can't open the dashboard.
 - Two quick clicks in a filter are both kept. Before, the second could undo the first.
+- Signing in to the portal works the first time. Before, the sign-in page came back once.
+- Figures: "Includes demo data" only when there is some, finished matches by game, and no return rate for days that have not passed yet. `GET /admin/analytics/users` also returns how many players each rate is based on (`n1`, `n7`, `n14`).
 - **Phase 2E of 0.2.0, player pages and match screen, waiting for review.** All player pages use the new covers, panels and colours: games, game details, multiplayer, tournaments, leaderboards, achievements, membership, wallet, favourites, recent games, friends, notifications, profile, settings, help and sign-in.
 - One match screen for all six games, with score, time, round, connection, rules, sound and full screen. Countdown, win, loss, draw and rematch look the same everywhere. Scoring and checking did not change.
 - Leaving a running match asks first, also when a link in the menu is clicked.

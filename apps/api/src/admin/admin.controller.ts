@@ -45,7 +45,8 @@ export class AdminController {
     for (const col of r.columns) { const v = q[`f_${col.key}`]; if (v && col.filter) w.push(`(${col.sql})::text = any(string_to_array(${bind(v)}::text, ','))`); }
     const want = q.sort || r.sort;
     const col = r.columns.find((c) => c.key === want.replace(/^-/, "") && c.sortable);
-    const order = `${col ? col.sql : r.id} ${want.startsWith("-") ? "desc nulls last" : "asc nulls last"}, ${r.id}`;
+    const way = want.startsWith("-") ? "desc" : "asc";
+    const order = `${col ? col.sql : r.id} ${way} nulls last, ${r.id} ${way}`; // rows of the same moment keep the order they were written in
     return { select: `select ${r.id}::text as "_id", ${r.columns.map((c) => `${c.sql} as "${c.key}"`).join(", ")} from ${r.from}`, count: `select count(*)::int as n from ${r.from}`, where: `where ${w.join(" and ")}`, order: `order by ${order}`, p };
   }
   @Get("resources/:key") schema(@Param("key") key: string, @User() u: SessionUser) { return this.describe(this.resource(key, u, "view"), u); }

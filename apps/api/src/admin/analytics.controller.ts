@@ -17,11 +17,17 @@ const WAITING: Record<string, string> = {
 @ApiTags("Administration") @Controller("admin/analytics")
 export class AnalyticsController {
   constructor(@Inject(Db) private readonly db: Db, @Inject(Settings) private readonly settings: Settings, @Inject(Presence) private readonly presence: Presence) {}
+  private demoRows: { at: number; any: boolean } | null = null;
+  /** Whether the labelled sample rows exist at all. A real project has none, also while the setting to show them is on. */
+  private async hasDemo() {
+    if (!this.demoRows || Date.now() - this.demoRows.at > 60_000) this.demoRows = { at: Date.now(), any: (await this.db.one("select exists (select 1 from profiles where is_demo) or exists (select 1 from matches where is_demo) or exists (select 1 from expenses where is_demo) as any"))!.any };
+    return this.demoRows.any;
+  }
   private async scope(q: Record<string, string>) {
-    const demo = await this.settings.get("include_demo_data", true);
+    const [demo, any] = await Promise.all([this.settings.get("include_demo_data", true), this.hasDemo()]);
     const to = DAY.test(q.to ?? "") ? q.to! : new Date().toISOString().slice(0, 10);
     const from = DAY.test(q.from ?? "") ? q.from! : new Date(Date.parse(to) - 29 * 86_400_000).toISOString().slice(0, 10);
-    return { demo, from, to, meta: { from, to, includesDemo: demo } };
+    return { demo, from, to, meta: { from, to, includesDemo: demo && any } };
   }
   private series(from: string, to: string, inner: string) { return this.db.many(`select to_char(d, 'YYYY-MM-DD') as day, ${inner} from generate_series($1::date, $2::date, interval '1 day') d order by d`, [from, to]); }
   private D(demo: boolean, a: string) { return demo ? "true" : `not ${a}.is_demo`; }
@@ -37,7 +43,7 @@ export class AnalyticsController {
         (select count(*)::int from games) as games, (select count(*)::int from games where status = 'published') as published, (select count(*)::int from anti_cheat_flags where status = 'open') as flags,
         (select count(*)::int from profiles p where ${p} and p.created_at > now() - interval '7 days') as "newUsers"`),
       this.series(from, to, `(select count(*)::int from profiles p where ${p} and p.created_at >= d and p.created_at < d + interval '1 day') as registrations, (select count(distinct r.user_id)::int from match_results r join matches m on m.id = r.match_id where ${m} and r.created_at >= d and r.created_at < d + interval '1 day') as active, (select count(*)::int from matches m where ${m} and m.status = 'completed' and m.started_at >= d and m.started_at < d + interval '1 day') as matches`),
-      this.db.many(`select g.id, g.name, count(m.id)::int as matches from games g left join matches m on m.game_id = g.id and ${m} and m.started_at >= $1::date and m.started_at < $2::date + 1 where g.is_playable group by g.id, g.name order by 3 desc`, [from, to]),
+      this.db.many(`select g.id, g.name, count(m.id)::int as matches from games g left join matches m on m.game_id = g.id and ${m} and m.status = 'completed' and m.started_at >= $1::date and m.started_at < $2::date + 1 where g.is_playable group by g.id, g.name order by 3 desc`, [from, to]),
       this.db.one("select count(*) filter (where status = 'open')::int as open, count(*)::int as total, round(avg(extract(epoch from first_response_at - created_at) / 3600)::numeric, 1) as hours from support_tickets"),
       this.db.one(`select count(*)::int as n, coalesce(sum(case when s.period = 'annual' then s.price_aed / 12 else s.price_aed end), 0) as mrr from subscriptions s join profiles p on p.id = s.user_id where s.status = 'active' and ${p}`),
       this.db.one(`select ${span("$1::date", "$2::date + 1", "now")}, ${span("$1::date - ($2::date - $1::date + 1)", "$1::date", "before")}`, [from, to]),
@@ -51,8 +57,8 @@ export class AnalyticsController {
     const [series, countries, cohorts, session, funnel] = await Promise.all([
       this.series(from, to, `(select count(*)::int from profiles p where ${p} and p.created_at >= d and p.created_at < d + interval '1 day') as registrations, (select count(distinct r.user_id)::int from match_results r join matches m on m.id = r.match_id where ${m} and r.created_at >= d and r.created_at < d + interval '1 day') as active`),
       this.db.many(`select g.name as country, count(*)::int as players from profiles p join regions g on g.code = p.country where ${p} group by 1 order by 2 desc limit 8`),
-      this.db.many(`with c as (select p.id, date_trunc('week', p.created_at) as week, p.created_at from profiles p where ${p} and p.created_at > now() - interval '8 weeks'), a as (select c.week, c.id, r.created_at - c.created_at as age from c left join match_results r on r.user_id = c.id)
-        select to_char(week, 'YYYY-MM-DD') as week, count(distinct id)::int as size, count(distinct id) filter (where age >= interval '1 day')::int as d1, count(distinct id) filter (where age >= interval '7 days')::int as d7, count(distinct id) filter (where age >= interval '14 days')::int as d14 from a group by 1 order by 1`),
+      this.db.many(`with c as (select p.id, date_trunc('week', p.created_at) as week, p.created_at from profiles p where ${p} and p.created_at > now() - interval '8 weeks'), a as (select c.week, c.id, now() - c.created_at as member, r.created_at - c.created_at as age from c left join match_results r on r.user_id = c.id)
+        select to_char(week, 'YYYY-MM-DD') as week, count(distinct id)::int as size, ${[1, 7, 14].map((n) => `count(distinct id) filter (where member >= interval '${n} days')::int as n${n}`).join(", ")}, count(distinct id) filter (where age >= interval '1 day')::int as d1, count(distinct id) filter (where age >= interval '7 days')::int as d7, count(distinct id) filter (where age >= interval '14 days')::int as d14 from a group by 1 order by 1`),
       this.db.one(`select coalesce(round(avg(ms) / 60000, 1), 0) as minutes from (select sum(r.duration_ms) as ms from match_results r join matches m on m.id = r.match_id where ${m} and r.created_at >= $1::date and r.created_at < $2::date + 1 group by r.user_id, date_trunc('day', r.created_at)) x`, [from, to]),
       this.db.one(`select count(*)::int as registered, count(*) filter (where u.email_confirmed_at is not null)::int as confirmed, count(*) filter (where exists (select 1 from match_results r where r.user_id = p.id))::int as played, count(*) filter (where exists (select 1 from subscriptions s where s.user_id = p.id))::int as subscribed from profiles p join auth.users u on u.id = p.id where ${p}`),
     ]);
@@ -75,7 +81,7 @@ export class AnalyticsController {
       this.db.one(`select (select count(*)::int from profiles p where ${p}) as users, (select count(distinct s.user_id)::int from subscriptions s join profiles p on p.id = s.user_id where s.status = 'active' and ${p}) as active, (select count(*)::int from subscriptions s join profiles p on p.id = s.user_id where ${p} and s.status = 'active' and s.cancel_at_period_end) as ending, (select count(*)::int from subscriptions s join profiles p on p.id = s.user_id where ${p} and s.status in ('expired','cancelled') and s.ended_at > now() - interval '30 days') as ended`),
       this.db.one("select coalesce(sum(impressions),0)::int as views, coalesce(sum(clicks),0)::int as clicks from ads"),
     ]);
-    return { meta, plans, months, totals: { ...t, conversion: t!.users ? Math.round((t!.active / t!.users) * 1000) / 10 : 0 }, ads, note: "Sandbox subscriptions and demo rows only. No payment provider is connected, so none of this is real revenue." };
+    return { meta, plans, months, totals: { ...t, conversion: t!.users ? Math.round((t!.active / t!.users) * 1000) / 10 : 0 }, ads, note: `Sandbox subscriptions${meta.includesDemo ? " and demo rows" : ""} only. No payment provider is connected, so none of this is real revenue.` };
   }
   @Require("pnl.view") @Get("pnl") async pnl() {
     const { demo, meta } = await this.scope({});

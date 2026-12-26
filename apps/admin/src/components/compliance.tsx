@@ -3,7 +3,7 @@ import { Button } from "@lush/ui";
 import { CircleCheck, Printer } from "lucide-react";
 import Link from "next/link";
 import { useGet } from "@/lib/api";
-import { dateTime, num } from "@/lib/format";
+import { dateTime, num, plural } from "@/lib/format";
 import { Loadable } from "./charts";
 import { Facts, Figures, Head, Panel, PanelHead, PlainTable, Status } from "./parts";
 export function Compliance() {
@@ -16,7 +16,7 @@ export function Compliance() {
           <Panel><PanelHead title="What this build does not do" /><ul className="space-y-2.5 text-sm">{statements.map((s) => <li key={s} className="flex gap-2.5"><CircleCheck className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden />{s}</li>)}</ul></Panel>
           <Panel><PanelHead title="Player protection in use" /><Facts items={[["Self-excluded now", num(x.excluded)], ["Taking a break now", num(x.breaks)], ["Daily time limit set", num(x.limits)]]} /></Panel>
           <Panel><PanelHead title="Records, last 30 days" /><Facts items={[["Audit log entries", num(t.auditEntries)], ["Critical security events", num(t.criticalEvents)], ["Licensed gambling providers connected", num(t.licensedProviders)]]} /></Panel>
-          <Panel><PanelHead title="Terms accepted" /><Facts items={terms.map((v) => [`Version ${v.version}`, `${num(v.players)} players`])} /></Panel>
+          <Panel><PanelHead title="Terms accepted" /><Facts items={terms.map((v) => [`Version ${v.version}`, plural(v.players, "player", "players")])} /></Panel>
         </div>
         <Panel><PanelHead title="Where players are"><Link href="/regions" className="text-[13px] font-medium underline-offset-4 hover:underline">Regional availability</Link></PanelHead><PlainTable caption="Players and access by region" head={["Region", "Registration", { label: "Players", end: true }]} rows={regions.map((r) => ({ key: r.code, cells: [r.name, <Status key="s" tone={r.open ? "ok" : "neutral"}>{r.open ? "Open" : "Closed"}</Status>, num(r.players)] }))} /></Panel>
       </div><p className="mt-4 max-w-[95ch] text-[13px] text-muted">This screen reports what the platform records. It is not legal advice, and it does not show that the service may operate in any country.</p></>}</Loadable></>;

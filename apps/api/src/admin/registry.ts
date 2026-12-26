@@ -191,13 +191,13 @@ export const resources: Resource[] = [
   },
   {
     key: "legal", title: "Legal documents", description: "Versioned documents. Publishing a version archives the previous one.", from: "legal_documents d", id: "d.id", sort: "-updated_at", table: "legal_documents", create: true, edit: true, touch: true,
-    columns: [c("slug", "d.slug", "Document"), c("version", "d.version", "Version"), c("title", "d.title", "Title"), st("status", "d.status", "Status", "draft", "published", "archived"), c("effective_at", "d.effective_at", "Effective", "date"), c("updated_at", "d.updated_at", "Updated", "datetime")], search: ["d.title", "d.slug"],
+    columns: [c("slug", "d.slug", "Document", "label"), c("version", "d.version", "Version"), c("title", "d.title", "Title"), st("status", "d.status", "Status", "draft", "published", "archived"), c("effective_at", "d.effective_at", "Effective", "date"), c("updated_at", "d.updated_at", "Updated", "datetime")], search: ["d.title", "d.slug"],
     fields: [f("slug", "Document key", "text", { required: true, createOnly: true, help: "terms, privacy or subscriptions" }), f("version", "Version", "text", { required: true }), ...pair("title", "Title"), ...pair("body", "Text", "textarea"), f("effective_at", "Effective date", "date")],
     actions: [{ key: "publish", label: "Publish", tone: "default", permission: "publish", confirm: "Replaces the version players see now.", needsReason: true, when: { column: "status", in: ["draft"] }, run: (x, id) => x.db.tx(async () => { const d = await x.db.one("select slug from legal_documents where id::text = $1", [id]); await x.db.run("update legal_documents set status = 'archived' where slug = $1 and status = 'published'", [d!.slug]); await x.db.run("update legal_documents set status = 'published', effective_at = coalesce(effective_at, current_date), updated_at = now() where id::text = $1", [id]); }) }],
   },
   {
     key: "audit", title: "Audit logs", description: "Every change made in this portal. Entries cannot be edited or removed.", from: "audit_logs l left join profiles p on p.id = l.actor_id", id: "l.id", sort: "-created_at",
-    columns: [c("created_at", "l.created_at", "When", "datetime"), c("actor", "p.username", "Who"), c("actor_role", "l.actor_role", "Role", "tags", { sortable: true }), c("action", "l.action", "Action", "label"), c("entity", "l.entity", "Module", "label"), c("entity_id", "l.entity_id", "Record"), c("reason", "l.reason", "Reason"), c("before", "l.before", "Before", "json", { hidden: true }), c("after", "l.after", "After", "json", { hidden: true })],
+    columns: [c("created_at", "l.created_at", "When", "datetime"), c("actor", "p.username", "Who"), c("actor_role", "l.actor_role", "Role", "tags", { sortable: true }), c("action", "l.action", "Action", "label"), c("entity", "l.entity", "Module", "module"), c("entity_id", "l.entity_id", "Record"), c("reason", "l.reason", "Reason"), c("before", "l.before", "Before", "json", { hidden: true }), c("after", "l.after", "After", "json", { hidden: true })],
     search: ["p.username", "l.action", "l.entity", "l.entity_id", "l.reason"], date: { sql: "l.created_at", label: "When" },
   },
   {

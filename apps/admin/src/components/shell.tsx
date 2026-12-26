@@ -31,7 +31,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const [finding, setFinding] = useState(false);
   const out = useAct(() => api("/auth/logout", { body: {} }), { onDone: () => router.replace("/login") });
-  const signedOut = me.isSuccess && !me.data;
+  const signedOut = me.isSuccess && !me.data && !me.isFetching;
   useEffect(() => { if (signedOut) router.replace("/login"); }, [signedOut, router]);
   const signedIn = Boolean(me.data);
   useEffect(() => { if (!signedIn) return; const f = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); setFinding((x) => !x); } }; addEventListener("keydown", f); return () => removeEventListener("keydown", f); }, [signedIn]);

@@ -5,6 +5,7 @@ const d = new Intl.DateTimeFormat("en-GB", { ...tz, day: "numeric", month: "shor
 const st = new Intl.DateTimeFormat("en-GB", { ...tz, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }), yr = new Intl.DateTimeFormat("en-GB", { ...tz, year: "numeric" });
 const sd = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }), mo = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
 export const num = (v: unknown) => n.format(Number(v ?? 0));
+export const plural = (v: unknown, one: string, many: string) => `${num(v)} ${Number(v) === 1 ? one : many}`;
 export const aed = (v: unknown) => `${Number(v) < 0 ? "−" : ""}AED ${m.format(Math.abs(Number(v ?? 0)))}`;
 export const compact = (v: unknown) => c.format(Number(v ?? 0));
 export const date = (v: unknown) => (v ? d.format(new Date(String(v))) : "–");

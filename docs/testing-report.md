@@ -1,13 +1,13 @@
 # Testing report
 
 ## Phase 2F, admin portal, 26 December 2026
-Checked in Edge on this PC with sample data and sample staff accounts. Phone and tablet sizes were simulated, not tried on real devices. Nothing was changed in the live data.
+Checked in Edge on this PC with sample data and sample staff accounts, and then with the real Super Admin account on the live data. Phone and tablet sizes were simulated, not tried on real devices. Nothing was changed in the live data.
 
 | Check | Result |
 | --- | --- |
 | Type checks, all packages | Clean |
-| Unit and integration tests | 85 passed, 1 skipped (needs a separate PostgreSQL server) |
-| Browser tests in Edge, both themes | 24 of 24 passed, 3 of them new. Two older ones now check more. The wording "1 rooms open" was corrected after this run |
+| Unit and integration tests | 86 passed, 1 skipped (needs a separate PostgreSQL server) |
+| Browser tests in Edge, both themes | 25 of 25 passed, 4 of them new. Two older ones now check more |
 | All 42 modules at 360 and 430 px, 768, 1024, 1440 and 1920 px, in light or dark, 1440 in both. A walk through the main tasks also at 390 px | Every module opens, no browser errors, no sideways scrolling, one main heading on each |
 | Accessibility scan (WCAG 2.2 A and AA), all 42 modules and 12 dialogs and views, both themes | No fault in the pages, forms, tickets or the module list. One message while a filter menu is open, explained in [known-issues.md](known-issues.md) |
 | All 13 roles, all 42 modules | The menu shows exactly what the role may open, and the server gives the same answer for each module |
@@ -17,7 +17,26 @@ Checked in Edge on this PC with sample data and sample staff accounts. Phone and
 | Verified match results | No button edits or deletes them, and the server refuses it too |
 | Chart colours, light and dark | Pass the check for colour-vision deficiency |
 
-**Found and fixed:**
+### With the real Super Admin account
+The owner signed in, and the portal was then only read: no saving, no actions, no export. The audit log had the same entries before and after.
+
+| Check | Result |
+| --- | --- |
+| Sign-in and rights | Works, all modules are open to this role. It took two sign-ins, see below |
+| All 42 modules on the live data, 1440 and 390 px | Every module opens in about a second, no browser errors, no sideways scrolling |
+| Details and history of a record | Right, including a decision made earlier in the portal |
+| Audit logs, security events, system health | Right. Health shows Supabase, and a database reply of about 130 ms to Ireland |
+
+**Found on the live data and fixed:**
+- **Signing in took two tries.** The first one worked, but the portal still remembered that nobody was signed in and showed the sign-in page again. A new test signs in on the page. It fails on the old code and passes now.
+- Pages said "Includes demo data" although this project has none.
+- "Matches by game" also counted a match that was never finished, so it didn't add up to the number above it.
+- The table of returning players showed 0% for days that have not passed yet. It now shows a dash.
+- Points records written in the same moment were in the wrong order.
+- Games nobody finished showed a score of 0, and Profit and loss advised a wider date range that this page doesn't have.
+- The audit log now uses the names of the modules from the menu.
+
+**Found and fixed before that, with sample data:**
 - Two quick clicks in a filter kept only the second one.
 - Support staff landed on "Your role can't open Executive dashboard" after signing in. They now start at a page they may open.
 - After a failed save the cursor stayed on the button. It now goes to the field that needs attention.
@@ -25,7 +44,7 @@ Checked in Edge on this PC with sample data and sample staff accounts. Phone and
 - Some records showed internal codes such as `age_declaration` instead of words.
 - The red "Suspend" button had too little contrast on the bar for selected rows.
 
-**Not tested:** the portal with the real Super Admin account and the live data, two-step sign-in in the new design, real phones, Safari, Firefox and screen readers.
+**Not tested:** changes, actions and exports on the live data, two-step sign-in in the new design, real phones, Safari, Firefox and screen readers.
 
 ## Phase 2E, player pages and match screen, 26 December 2026
 Checked in Edge on this PC with sample data. Phone and tablet sizes were simulated, not tried on real devices. No account, match or banner was added to the live data.

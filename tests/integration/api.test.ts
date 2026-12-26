@@ -223,6 +223,14 @@ describe("administration", () => {
     expect(Object.keys(all.period).sort()).toEqual(["beforeActive", "beforeMatches", "beforeRegistrations", "nowActive", "nowMatches", "nowRegistrations"]);
     const some = (await (await as("finance")).get("/admin/analytics/overview")).data;
     expect(some.waiting).toEqual({});
+    // The bars by game add up to the number of finished matches above them.
+    expect(some.games.reduce((a: number, g: any) => a + g.matches, 0)).toBe(some.period.nowMatches);
+  });
+  it("never shows a return rate for days that have not passed yet", async () => {
+    for (const c of (await (await as("admin")).get("/admin/analytics/users")).data.cohorts) {
+      expect(c.size).toBeGreaterThanOrEqual(c.n1); expect(c.n1).toBeGreaterThanOrEqual(c.n7); expect(c.n7).toBeGreaterThanOrEqual(c.n14);
+      for (const n of [1, 7, 14]) expect(c[`n${n}`]).toBeGreaterThanOrEqual(c[`d${n}`]);
+    }
     await expect(srv.db.run("delete from audit_logs")).rejects.toThrow(/append-only/);
   });
   it("needs a second person to exclude a result", async () => {

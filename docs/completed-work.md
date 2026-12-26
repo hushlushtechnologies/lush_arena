@@ -82,7 +82,7 @@ The full list is in [security.md](security.md).
 - Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. Direction C was chosen on 25 December 2026.
 
 ## New in 0.2.0 so far (phases 2C to 2F)
-Built and tested on this PC. **Phase 2F, the admin portal, waits for the owner's review and for a check with the real Super Admin account.**
+Built and tested on this PC. **Phase 2F, the admin portal, is also checked with the real Super Admin account and waits for the owner's review.**
 
 | Part | What is there |
 | --- | --- |
@@ -106,11 +106,11 @@ Built and tested on this PC. **Phase 2F, the admin portal, waits for the owner's
 | Test | Result |
 | --- | --- |
 | Type checks in every package | Clean |
-| Unit and integration tests | 85 passed, 1 skipped (it needs a separate PostgreSQL server) |
-| Browser tests in Microsoft Edge, including accessibility in both themes | 24 of 24 passed |
+| Unit and integration tests | 86 passed, 1 skipped (it needs a separate PostgreSQL server) |
+| Browser tests in Microsoft Edge, including accessibility in both themes | 25 of 25 passed |
 | `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
 
-**Not tested:** a match between two players on Supabase, the portal signed in as the real Super Admin, real phones, Safari, Firefox, screen readers, and many players at once.
+**Not tested:** a match between two players on Supabase, changes made in the portal on the live data, real phones, Safari, Firefox, screen readers, and many players at once.
 
 ## How it is built
 

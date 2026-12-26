@@ -6,7 +6,7 @@
 | `npm test` | Game rules, replay, translations, the API on an in-memory database, rooms over real sockets, and crash recovery |
 | `npm run test:e2e` | Builds both sites, starts them on ports 3100, 3101 and 4100 with a throwaway database, and drives them in Microsoft Edge |
 
-The browser tests cover the home page (categories, row arrows, phone bar), registration, email code, password reset, solo play with server checking, a two-player private match with chat and rematch, quick match with a reload in the middle, admin filtering, editing, points, export and audit, the module finder, record history, unsaved changes, verified results that can't be edited, role limits, and an accessibility scan of the player pages and all 42 admin modules with a 360-pixel overflow check in both themes.
+The browser tests cover the home page (categories, row arrows, phone bar), registration, email code, password reset, solo play with server checking, a two-player private match with chat and rematch, quick match with a reload in the middle, signing in to the portal, admin filtering, editing, points, export and audit, the module finder, record history, unsaved changes, verified results that can't be edited, role limits, and an accessibility scan of the player pages and all 42 admin modules with a 360-pixel overflow check in both themes.
 
 The sign-in limit also applies to tests. Running them twice against the same copy ends in "Too many attempts", so use a fresh start.
 

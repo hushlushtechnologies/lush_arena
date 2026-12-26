@@ -4,7 +4,7 @@ import { Badge, Button, Checkbox, cn, Empty, Input, Select, Switch } from "@lush
 import { DoorOpen, Lock, Save } from "lucide-react";
 import { useMemo, useState } from "react";
 import { api, useAct, useCan, useGet } from "@/lib/api";
-import { dateTime, num, stamp, words } from "@/lib/format";
+import { dateTime, num, plural, stamp, words } from "@/lib/format";
 import { Loadable } from "./charts";
 import { ActionDialog, Discard, type Doing } from "./dialogs";
 import { Facts, Figures, Head, Note, Panel, PANEL, PanelHead, PlainTable, Status } from "./parts";
@@ -80,7 +80,7 @@ interface HealthData { uptimeSeconds: number; node: string; environment: string;
 export function Health() {
   const q = useGet<HealthData>("/health", undefined, { refetchInterval: 10_000 });
   return <><Head title="System health" lead={`Measured by this server${q.dataUpdatedAt ? ` on ${dateTime(new Date(q.dataUpdatedAt).toISOString())}` : ""} and refreshed every ten seconds.`} /><Loadable q={q}>{(h) => <>
-    <Figures items={[{ label: "API uptime", value: `${Math.floor(h.uptimeSeconds / 3600)}h ${Math.floor((h.uptimeSeconds % 3600) / 60)}m`, note: `${words(h.environment)} environment` }, { label: "Database reply", value: `${h.database.latencyMs} ms`, note: `${h.database.sizeMb} MB stored` }, { label: "API memory", value: `${num(h.memoryMb)} MB`, note: `${num(h.heapMb)} MB in use by code` }, { label: "Online players", value: num(h.online), note: h.rooms === 1 ? "1 room open" : `${num(h.rooms)} rooms open` }, { label: "Signed-in sessions", value: num(h.sessions), note: h.running === 1 ? "1 match running" : `${num(h.running)} matches running` }]} />
+    <Figures items={[{ label: "API uptime", value: `${Math.floor(h.uptimeSeconds / 3600)}h ${Math.floor((h.uptimeSeconds % 3600) / 60)}m`, note: `${words(h.environment)} environment` }, { label: "Database reply", value: `${h.database.latencyMs} ms`, note: `${h.database.sizeMb} MB stored` }, { label: "API memory", value: `${num(h.memoryMb)} MB`, note: `${num(h.heapMb)} MB in use by code` }, { label: "Online players", value: num(h.online), note: `${plural(h.rooms, "room", "rooms")} open` }, { label: "Signed-in sessions", value: num(h.sessions), note: `${plural(h.running, "match", "matches")} running` }]} />
     <div className="grid items-start gap-4 xl:grid-cols-2"><Panel><PanelHead title="Services in this build" /><Facts items={[["API and realtime", `Node.js ${h.node}`], ["Database", `${h.database.engine}, ${h.database.version}`], ["Email", `Local outbox, messages kept: ${num(h.outbox)}`]]} /></Panel>
       <Panel><PanelHead title="Outside services" hint="“Not connected” means the account or keys have not been supplied. Nothing is simulated in their place." /><Facts items={Object.entries(h.integrations).map(([k, on]) => [k, <Status key="s" tone={on ? "ok" : "neutral"}>{on ? "Key present" : "Not connected"}</Status>])} /></Panel></div></>}</Loadable></>;
 }

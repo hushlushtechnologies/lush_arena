@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { ADMIN, signIn, watch } from "./helpers";
+import { ADMIN, API, signIn, watch } from "./helpers";
 test.use({ baseURL: ADMIN });
 
 test("Super Admin filters, edits, adjusts with a reason, exports, and the audit log records it", async ({ page, context }) => {
@@ -67,6 +67,27 @@ test("support staff answer a ticket but cannot reach finance", async ({ page, co
   await page.goto("/pnl");
   await expect(page.getByText(/Your role can’t open/)).toBeVisible();
   expect((await context.request.get(`${ADMIN}/api/admin/analytics/pnl`)).status()).toBe(403); // the server refuses too
+});
+
+test("signing in on the page opens the portal the first time, also for the next person in the same tab", async ({ page, context }) => {
+  const list = (await (await context.request.get(`${API}/auth/local/demo-accounts`)).json()) as { staff: boolean; email: string; password: string; label: string }[];
+  const enter = async (label: string) => {
+    const who = list.find((x) => x.staff && x.label.includes(label))!;
+    await page.getByLabel("Email").fill(who.email);
+    await page.getByLabel("Password").fill(who.password);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  };
+  await page.goto("/"); // signed out: the portal remembers that and shows the sign-in page
+  await expect(page).toHaveURL(/login$/);
+  await enter("Super Admin");
+  await expect(page.getByRole("heading", { level: 1, name: "Executive dashboard" })).toBeVisible();
+  await expect(page).toHaveURL(`${ADMIN}/`);
+  await page.getByRole("button", { name: /^Account menu/ }).click();
+  await page.getByRole("menuitem", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/login$/);
+  await enter("Support");
+  await expect(page.getByRole("heading", { level: 1, name: "Users" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Finance", exact: true })).toHaveCount(0);
 });
 
 test("a player account cannot sign in to the portal", async ({ context }) => { await expect(signIn(context, "Plus", true)).rejects.toThrow(); });

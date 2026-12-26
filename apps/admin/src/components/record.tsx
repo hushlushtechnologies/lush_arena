@@ -1,5 +1,5 @@
 "use client";
-import type { AdminColumn } from "@lush/types";
+import { ADMIN_MODULES, type AdminColumn } from "@lush/types";
 import { Badge, Button, Failure, Skeleton } from "@lush/ui";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
@@ -24,6 +24,7 @@ export function Cell({ type, value, full }: { type: AdminColumn["type"]; value: 
     case "boolean": return value === true || value === "true" ? "Yes" : <span className="text-muted">No</span>;
     case "status": { const s = stateOf(value); return s ? <Status tone={s}>{words(value)}</Status> : words(value); }
     case "label": return words(value);
+    case "module": return ADMIN_MODULES.find((m) => m.key === value)?.label ?? words(value);
     case "tags": { const list = (Array.isArray(value) ? value : String(value).split(",")).map((x) => words(x)); return full ? <span className="flex flex-wrap gap-1">{list.map((x) => <Badge key={x} className="whitespace-normal">{x}</Badge>)}</span> : list.join(", "); }
     case "json": { const o = parse(value); return o && typeof o === "object" ? <span className={full ? "whitespace-normal" : undefined}>{Object.entries(o).map(([k, v]) => `${words(k).toLowerCase()} ${plain(v)}`).join(" · ") || "–"}</span> : <bdi>{String(value)}</bdi>; }
     default: return <bdi>{String(value)}</bdi>;

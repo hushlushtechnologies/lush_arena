@@ -15,7 +15,8 @@ export function Login() {
   const [demo, setDemo] = useState<{ email: string; password: string; label: string }[]>([]);
   // Local development only: the API answers 404 for this list in production.
   useEffect(() => { fetch("/api/auth/local/demo-accounts").then((r) => (r.ok ? r.json() : [])).then((l: { staff: boolean; email: string; password: string; label: string }[]) => setDemo(l.filter((x) => x.staff))).catch(() => undefined); }, []);
-  const done = async () => { await qc.invalidateQueries(); router.replace("/"); };
+  // Forget everything read before: the remembered "nobody is signed in" would send the person straight back here.
+  const done = async () => { qc.clear(); router.replace("/"); };
   const run = async (fn: () => Promise<void>) => { setError(null); setBusy(true); try { await fn(); } catch (e) { setError((e as ApiFailure).message); } finally { setBusy(false); } };
   const login = (email: string, password: string) => run(async () => { const r = await api<{ challenge?: string }>("/auth/login", { body: { email, password } }); if (r.challenge) setChallenge(r.challenge); else await done(); });
   const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = new FormData(e.currentTarget); if (challenge) void run(async () => { await api("/auth/login/2fa", { body: { challenge, code: String(f.get("code")) } }); await done(); }); else void login(String(f.get("email")), String(f.get("password"))); };
