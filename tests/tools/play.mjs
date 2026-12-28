@@ -1,15 +1,16 @@
 // Starts every game, sends real input and takes a picture mid-game and at the end.
 import { chromium } from "@playwright/test";
+const WEB = process.env.E2E_WEB ?? "http://localhost:3100", API = process.env.E2E_API ?? "http://localhost:4100"; // the throwaway copy, never your real data
 const [out, theme = "dark", w = "1280", who = "elite"] = process.argv.slice(2);
 const browser = await chromium.launch({ channel: "msedge", args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const ctx = await browser.newContext({ viewport: { width: +w, height: 900 }, colorScheme: theme });
 await ctx.addInitScript((t) => localStorage.setItem("theme", t), theme);
-if (who !== "-") { const a = (await (await ctx.request.get("http://localhost:4000/auth/local/demo-accounts")).json()).find((x) => x.label.toLowerCase().includes(who)); await ctx.request.post("http://localhost:3000/api/auth/login", { headers: { "x-lush-client": "web", origin: "http://localhost:3000" }, data: { email: a.email, password: a.password } }); }
+if (who !== "-") { const a = (await (await ctx.request.get(`${API}/auth/local/demo-accounts`)).json()).find((x) => x.label.toLowerCase().includes(who)); await ctx.request.post(`${WEB}/api/auth/login`, { headers: { "x-lush-client": "web", origin: WEB }, data: { email: a.email, password: a.password } }); }
 const run = async (id, during) => {
   const page = await ctx.newPage(); const errs = [];
   page.on("response", async (r) => { if (r.status() >= 400) errs.push(`${r.status()} ${(await r.text().catch(() => "")).slice(0, 300)}`); });
   page.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 300))); page.on("pageerror", (e) => errs.push(`page error: ${e.message}`));
-  await page.goto(`http://localhost:3000/play/${id}`); await page.waitForTimeout(1200);
+  await page.goto(`${WEB}/play/${id}`); await page.waitForTimeout(1200);
   await page.getByRole("button", { name: "Start" }).click();
   await page.waitForTimeout(4200);
   await during(page);

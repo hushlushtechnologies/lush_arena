@@ -3,7 +3,10 @@ import Phaser from "phaser";
 import { useEffect, useRef } from "react";
 
 export { Phaser };
-export const INK = { black: 0x080808, lacquer: 0x0f0d09, panel: 0x1a1610, line: 0x3a3020, deep: 0x996515, gold: 0xd4af37, champagne: 0xf5d98b, white: 0xfaf9f6, ivory: 0xfbf5e6, bad: 0xe0564f, ok: 0x59b58c } as const;
+/** The colours of the toys on the website, for games that draw on a canvas. */
+export const INK = { night: 0x150f26, violet: 0x7a2bf2, lilac: 0x9d73ff, pale: 0xe9e2ff, sun: 0xffdf3a, amber: 0xf0a800, pink: 0xff5f9e, sky: 0x55c9f6, orange: 0xff8a3c, white: 0xffffff } as const;
+/** The same typefaces as the page around the canvas. */
+export const fontFamily = () => getComputedStyle(document.documentElement).getPropertyValue("--font-text").trim() || "system-ui, sans-serif";
 export type Frame = (deltaMs: number, now: number) => void;
 
 /**
@@ -32,6 +35,6 @@ export function PhaserHost({ width, height, build, label, className }: { width: 
 
 /** Short floating text such as +3. The dark outline keeps it readable on every game colour. */
 export function popText(scene: Phaser.Scene, x: number, y: number, text: string, color: string, still: boolean) {
-  const o = scene.add.text(x, y, text, { fontFamily: '"Space Grotesk Variable", sans-serif', fontSize: "26px", fontStyle: "bold", color, stroke: "#1a0f08", strokeThickness: 5, resolution: 2 }).setOrigin(0.5).setDepth(20);
+  const o = scene.add.text(x, y, text, { fontFamily: fontFamily(), fontSize: "28px", fontStyle: "800", color, stroke: "#150f26", strokeThickness: 6, resolution: 2 }).setOrigin(0.5).setDepth(20);
   scene.tweens.add({ targets: o, y: still ? y : y - 46, alpha: 0, duration: 800, ease: "Cubic.easeOut", onComplete: () => o.destroy() });
 }

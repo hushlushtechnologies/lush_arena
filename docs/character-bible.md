@@ -35,7 +35,7 @@ LUSH ARENA is a bright world of floating islands. Its landmark is a large double
 
 LUX has a screen instead of a face. Its expressions are drawn on that screen, so they are quick to make and work in every language.
 
-**LUX and today's LUSH Bot.** The portal shows a black robot with a halo. LUX is its new form: the same rings, now in white, black, violet and yellow, the colours of your reference pictures. LUX is approved, so the old pictures are replaced when the new look comes into the real application, so there is one mascot, not two.
+**LUX and the earlier LUSH Bot.** Until 28 December 2026 the player area showed a black robot with a halo. LUX has replaced it everywhere. LUX is its new form: the same rings, now in white, black, violet and yellow, the colours of your reference pictures. LUX is approved, so the old pictures are replaced when the new look comes into the real application, so there is one mascot, not two.
 
 ## Names: possible conflicts
 From a web search on 26 December 2026. **It is not a trademark search.**

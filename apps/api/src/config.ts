@@ -11,7 +11,8 @@ const link = readConnection(process.env, ROOT);
 const production = process.env.NODE_ENV === "production";
 export const config = {
   production,
-  port: Number(process.env.API_PORT ?? 4000),
+  /** Online hosts hand out the port in PORT. On this computer only API_PORT counts, so another program's PORT cannot move it. */
+  port: Number(process.env.API_PORT ?? (production ? process.env.PORT : undefined) ?? 4000),
   webOrigin: process.env.WEB_ORIGIN ?? "http://localhost:3000",
   adminOrigin: process.env.ADMIN_ORIGIN ?? "http://localhost:3001",
   databaseUrl: link.databaseUrl,
@@ -19,8 +20,8 @@ export const config = {
   /** Set when a Supabase project holds the accounts. Server only: the key never reaches a browser. */
   supabase: link.supabase,
   dataDir: process.env.LUSH_DB === "memory" ? null : resolve(ROOT, "apps/api/.data/pg"), // "memory" is used by the tests
-  /** Demo accounts have published passwords, so they are never loaded into a real project. */
-  seedDemo: !link.supabase && (process.env.SEED_DEMO_DATA ?? "true") === "true",
+  /** Demo accounts have published passwords, so they are never loaded into a real project or on an online host. */
+  seedDemo: !production && !link.supabase && (process.env.SEED_DEMO_DATA ?? "true") === "true",
   /** The local mailbox and one-click demo sign-in exist only outside production. */
   localTools: !production,
 };

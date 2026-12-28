@@ -31,9 +31,10 @@ if not errorlevel 1 (
   exit /b 0
 )
 echo.
-echo   Player site   http://localhost:3000
-echo   Admin portal  http://localhost:3001
-echo   API explorer  http://localhost:4000/docs
+echo   Website        http://localhost:3000
+echo   Player area    http://localhost:3000/lobby
+echo   Admin portal   http://localhost:3001
+echo   API explorer   http://localhost:4000/docs
 echo.
 echo   Your browser opens when everything is ready. Keep this window open. Press Ctrl+C to stop.
 echo.

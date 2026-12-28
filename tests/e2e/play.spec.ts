@@ -12,22 +12,22 @@ test("a guest can practise, and a signed-in result is checked by the server and 
   expect(errors).toEqual([]);
 });
 test("coming-soon games explain themselves and cannot be started", async ({ page }) => {
-  await page.goto("/games/lush-hunt");
+  await page.goto("/lobby/games/lush-hunt");
   await expect(page.getByRole("main").getByText(/In development/i).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Play solo|Play now/ })).toHaveCount(0);
 });
 test("language and theme persist, and Arabic is right to left", async ({ page }) => {
-  await page.goto("/ar/games");
+  await page.goto("/ar/lobby/games");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await page.evaluate(() => localStorage.setItem("theme", "dark"));
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 test("a wrong address has a main heading and a way back", async ({ page }) => {
-  await page.goto("/games/no-such-game");
+  await page.goto("/lobby/games/no-such-game");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("We could not find that page");
   await page.getByRole("main").getByRole("link", { name: "Browse games" }).click();
-  await page.waitForURL("**/games");
+  await page.waitForURL("**/lobby/games");
 });
 test("sound switches are kept on the device, and leaving a round asks first", async ({ page }) => {
   await page.goto("/play/xo-clash");
@@ -45,5 +45,5 @@ test("sound switches are kept on the device, and leaving a round asks first", as
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Leave", exact: true }).click();
   await page.getByRole("button", { name: "Leave the round" }).click();
-  await page.waitForURL("**/games/xo-clash");
+  await page.waitForURL("**/lobby/games/xo-clash");
 });

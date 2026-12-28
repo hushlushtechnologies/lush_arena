@@ -1,6 +1,7 @@
 // Screenshots pages at given widths and reports overflow, console errors and broken text.
 // node tests/tools/shots.mjs <outDir> <base> <widths> <theme> <locale> <account|-> path...
 import { chromium } from "@playwright/test";
+const API = process.env.E2E_API ?? "http://localhost:4100"; // the throwaway copy, never your real data
 const [out, base, widths, theme, locale, who, ...paths] = process.argv.slice(2);
 const browser = await chromium.launch({ channel: "msedge" });
 for (const w of widths.split(",").map(Number)) {
@@ -11,7 +12,7 @@ for (const w of widths.split(",").map(Number)) {
   page.on("console", (m) => m.type() === "error" && problems.push(m.text().slice(0, 300)));
   page.on("pageerror", (e) => problems.push(`page error: ${e.message.slice(0, 300)}`));
   if (who !== "-") {
-    const list = await (await ctx.request.get("http://localhost:4000/auth/local/demo-accounts")).json();
+    const list = await (await ctx.request.get(`${API}/auth/local/demo-accounts`)).json();
     const a = list.find((x) => x.label.toLowerCase().includes(who));
     const admin = base.endsWith("3001");
     const r = await ctx.request.post(`${base}/api/${admin ? "admin/auth/login" : "auth/login"}`, { headers: { "x-lush-client": "web", origin: base }, data: { email: a.email, password: a.password } });

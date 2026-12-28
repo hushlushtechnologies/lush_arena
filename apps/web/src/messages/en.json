@@ -1187,6 +1187,7 @@
     "language": "Language",
     "accent": "Accent",
     "accentHint": "Changes buttons and highlights across the app.",
+    "accentArena": "Arena violet",
     "accentSignIn": "Sign in to choose an accent.",
     "limitSaved": "Limit saved",
     "breakStarted": "Your break has started",
@@ -1234,7 +1235,7 @@
   },
   "steps": {
     "title": "First steps",
-    "lead": "{done} of {total} done. LUSH Bot shows you the way.",
+    "lead": "{done} of {total} done. LUX shows you the way.",
     "play": "Play your first round",
     "playHint": "Alone, at your own pace.",
     "email": "Confirm your email",

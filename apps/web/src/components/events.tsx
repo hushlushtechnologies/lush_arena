@@ -6,10 +6,9 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { api, useAct, useGet, useMe } from "@/lib/api";
-import { worldOf } from "@/lib/art";
 import { useFmt } from "@/lib/format";
+import { CoverArt } from "./art";
 import { BotState } from "./bot";
-import { CoverArt } from "./cover";
 import { PANEL } from "./panel";
 import { Ago, Day } from "./text";
 
@@ -33,7 +32,7 @@ export function EventCard({ event: e }: { event: EventRow }) {
   const join = useAct(() => api(`/events/${e.id}/join`, { body: {} }), { done: t("joinedToast"), refresh: ["/events"], onDone: () => { setJoined(true); router.refresh(); } });
   return (
     <article className={cn(PANEL, "flex overflow-hidden")}>
-      <div className="relative w-28 shrink-0 overflow-hidden sm:w-36" style={{ background: worldOf(e.artwork) }}><CoverArt artwork={e.artwork} className={cn("object-[50%_80%]", e.state === "ended" && "opacity-45")} /></div>
+      <div className="relative w-28 shrink-0 overflow-hidden sm:w-36"><CoverArt artwork={e.artwork} className={cn(e.state === "ended" && "opacity-45 saturate-50")} /></div>
       <div className="flex min-w-0 flex-1 flex-col p-4">
         <div className="mb-1.5 flex items-center gap-2"><Badge tone={e.state === "live" ? "ok" : e.state === "upcoming" ? "accent" : "neutral"}>{t(e.state)}</Badge><span className="truncate text-[13px] text-muted">{e.gameName}</span></div>
         <h3 className="text-lg leading-snug">{e.name}</h3><p className="mt-1 line-clamp-2 text-sm text-muted">{e.description}</p>

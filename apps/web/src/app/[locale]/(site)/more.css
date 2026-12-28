@@ -1,0 +1,33 @@
+/* What the website needs on top of the approved concept: the state of the header, the pages besides the first one, and the opening. */
+html:has(.site) { background: #fff; color-scheme: light; scrollbar-color: #b9bddb transparent; }
+.site .logo .mark { width: 34px; height: 34px; --mark-1: #6a1bf0; --mark-2: #9a5bff; }
+.site .head nav a[aria-current="page"], .site .drawer nav a[aria-current="page"] { color: var(--vio); }
+.site .drawer-end .btn { width: 100%; } .site .drawer-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .site .hold.wide { width: auto; display: inline-flex; align-items: center; gap: 10px; padding-inline: 16px; border-radius: 99px; font-weight: 600; font-size: 16px; } .site .drawer-end .lang { justify-content: center; }
+.site .btn.ghost.line { box-shadow: inset 0 0 0 2px var(--ink); }
+.site h1.as-h2 { font: 900 var(--h, clamp(52px, 8.2vw, 134px))/0.86 var(--display); font-stretch: 62%; } .site h1.as-h2 i { color: var(--in, #fff); -webkit-text-stroke: 0.045em var(--ink); }
+[dir="rtl"] .site h1.as-h2 { font-size: calc(var(--h, clamp(52px, 8.2vw, 134px)) * 0.62); line-height: 1.22; font-stretch: normal; font-weight: 800; }
+.site .sub > :first-child { padding-top: clamp(130px, 13vw, 210px); } .site .library h1 { --h: clamp(60px, 9vw, 150px); --in: var(--ice); } .site .about h1 { --h: clamp(48px, 6.4vw, 104px); margin-bottom: 26px; }
+.site .sub .about h3 { margin-block: 44px 8px; } .site .sub .about .btn { margin-top: 18px; }
+.site .g .go { align-items: center; } .site .g .go .more { text-decoration: underline; }
+/* The whole team on its own page */
+.site .roll { background: #fff; padding-block: clamp(40px, 5vw, 80px) clamp(80px, 9vw, 150px); } .site .roll ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(16px, 2.4vw, 36px); margin-top: clamp(30px, 4vw, 60px); }
+.site .roll .pic { display: grid; place-items: end center; height: clamp(300px, 28vw, 430px); padding-top: 26px; margin-bottom: 20px; border-radius: 34px; corner-shape: round bevel round round; background: radial-gradient(circle at 50% 40%, #fff, var(--p) 74%); overflow: clip; } [dir="rtl"] .site .roll .pic { corner-shape: bevel round round round; } .site .roll img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 16px 16px #150f2633); }
+.site .roll h3 { font-size: clamp(34px, 3.4vw, 54px); font-weight: 900; font-stretch: 62%; } [dir="rtl"] .site .roll h3 { font-size: clamp(26px, 2.4vw, 38px); font-stretch: normal; } .site .roll .role { margin-block: 6px 8px; } .site .roll li > p:last-child { color: var(--soft); max-width: 44ch; }
+@media (max-width: 1000px) { .site .roll ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 700px) { .site .roll ul { gap: 34px 12px; } .site .roll .pic { height: 62vw; border-radius: 24px; } .site .roll li > p:last-child { font-size: 15px; } }
+.site .stop { min-height: 88svh; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 120px 20px 60px; text-align: center; } .site .stop img { width: min(320px, 70vw); } .site .stop h1 { --h: clamp(40px, 5.4vw, 84px); }
+/* Header: signed out it keeps both ways in at every width; the language moves into the menu on phones */
+@media (max-width: 1240px) { .site .head .btn.small { display: inline-flex; } }
+@media (max-width: 700px) { .site .head .lang, .site .head .hold { display: none; } .site .drawer .hold.wide { display: inline-flex; } .site .head .sign { display: inline-flex; padding-inline: 10px; } .site .head .btn.small { min-height: 44px; padding-inline: 16px; } }
+@media (max-width: 420px) { .site .head .btn.join { display: none; } .site .head .sign { background: var(--ink); color: #fff; border-radius: 99px; padding-inline: 16px; } }
+/* The Arabic words are longer, so there Join moves into the menu a little earlier. */
+@media (max-width: 500px) { [dir="rtl"] .site .head .btn.join { display: none; } [dir="rtl"] .site .head .sign { background: var(--ink); color: #fff; border-radius: 99px; padding-inline: 16px; } }
+/* The opening runs in the style sheet, so it starts with the first picture and never waits for a script */
+@media (prefers-reduced-motion: no-preference) {
+  .site .gate h1 > span > span { animation: lines 1s cubic-bezier(0.16, 0.9, 0.24, 1) backwards; } .site .gate .l1 > span { animation-delay: 0.09s; } .site .gate .l2 > span { animation-delay: 0.18s; } @keyframes lines { from { transform: translateY(112%) rotate(5deg); } }
+  .site .gate .open > p, .site .gate .go > *, .site .gate .tab { animation: fadein 0.7s 0.4s backwards; } .site .gate .go > :nth-child(2) { animation-delay: 0.52s; } @keyframes fadein { from { opacity: 0; } }
+  .site .hero { animation: step-up 1.1s cubic-bezier(0.16, 0.9, 0.24, 1) backwards; } @keyframes step-up { from { transform: translateY(90px) scale(1.06); } }
+  .site .g .top .star { animation: stand 0.9s cubic-bezier(0.16, 0.9, 0.24, 1) backwards; } @keyframes stand { from { transform: translateY(12%); } } .site .g .toy img { animation: spin-in 1s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; } @keyframes spin-in { from { transform: scale(0.7) rotate(-22deg); } }
+}
+@media (prefers-reduced-motion: reduce) { .site .hold { display: none; } }
+/* The height of the header is known inside .site only, so the space above a jump target is set here */
+html:has(.site) { scroll-padding-top: 96px; }

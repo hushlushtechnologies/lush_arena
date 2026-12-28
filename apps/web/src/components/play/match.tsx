@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useRouter as useRawRouter } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import type { Game } from "@lush/types";
-import { worldOf } from "@/lib/art";
+import { lookOf } from "@/lib/art";
 import { useFmt } from "@/lib/format";
 import { Bot, type Pose } from "../bot";
 
@@ -37,7 +37,7 @@ export function useFullScreen() {
 const net = (f: () => void) => { window.addEventListener("online", f); window.addEventListener("offline", f); return () => { window.removeEventListener("online", f); window.removeEventListener("offline", f); }; };
 export const useOnline = () => useSyncExternalStore(net, () => navigator.onLine, () => true);
 
-const BAR = "text-[#c9c9c9] hover:bg-white/10 hover:text-white pointer-coarse:size-11";
+const BAR = "text-[#cfc7e6] hover:bg-white/10 hover:text-white pointer-coarse:size-11";
 function SoundMenu() {
   const t = useTranslations("play");
   const s = useSound();
@@ -86,7 +86,7 @@ function LeaveButton({ rule }: { rule: LeaveRule }) {
     return () => { document.removeEventListener("click", follow, true); window.removeEventListener("beforeunload", close); };
   }, [ask]);
   return <>
-    <Button variant="ghost" size="sm" className="h-10 px-2.5 text-[#c9c9c9] hover:bg-white/10 hover:text-white pointer-coarse:h-11" onClick={() => { if (ask) { setTo(undefined); setOpen(true); } else rule.onLeave(); }}><LogOut className="size-5! rtl:-scale-x-100" /><span className="max-md:sr-only">{t("leave")}</span></Button>
+    <Button variant="ghost" size="sm" className="h-10 px-2.5 text-[#cfc7e6] hover:bg-white/10 hover:text-white pointer-coarse:h-11" onClick={() => { if (ask) { setTo(undefined); setOpen(true); } else rule.onLeave(); }}><LogOut className="size-5! rtl:-scale-x-100" /><span className="max-md:sr-only">{t("leave")}</span></Button>
     {ask && <Dialog open={open} onOpenChange={setOpen}><DialogContent title={ask.title} closeLabel={t("close")}><p className="text-sm text-muted">{ask.body}</p><div className="mt-6 flex flex-wrap justify-end gap-2"><Button autoFocus variant="secondary" onClick={() => setOpen(false)}>{t("keep")}</Button><Button variant="danger" onClick={() => { setOpen(false); rule.onLeave(to); }}>{ask.action}</Button></div></DialogContent></Dialog>}
   </>;
 }
@@ -99,19 +99,19 @@ function Player({ p, end }: { p: Side; end?: boolean }) {
   return (
     <li className={cn("flex min-w-0 items-center gap-2 rounded-lg px-1.5 py-1 md:gap-2.5 md:px-2", end && "flex-row-reverse text-end", p.active && "bg-white/12 shadow-[inset_0_-2px_0_var(--accent)]", p.away && "opacity-60")}>
       <Avatar crest={p.avatar} name="" className="size-8 shrink-0 rounded-full md:size-9" />
-      <span className="min-w-0 leading-tight"><span className={cn("block truncate text-[13px] md:text-sm", p.me ? "font-semibold text-white" : "font-medium text-[#d4d4d4]")}>{p.name}</span>{p.note && <span className="block truncate text-[11px] text-[#b5b5b5]">{p.note}</span>}</span>
-      {(p.mark ?? p.score ?? null) !== null && <span className={cn("shrink-0 font-display text-lg font-bold tabular md:text-xl", p.me && "text-champagne")}>{p.mark ?? f.num(p.score!)}</span>}
+      <span className="min-w-0 leading-tight"><span className={cn("block truncate text-[13px] md:text-sm", p.me ? "font-semibold text-white" : "font-medium text-[#ddd6f0]")}>{p.name}</span>{p.note && <span className="block truncate text-[11px] text-[#b9afd6]">{p.note}</span>}</span>
+      {(p.mark ?? p.score ?? null) !== null && <span className={cn("shrink-0 font-display text-lg font-bold tabular md:text-xl", p.me && "text-sun")}>{p.mark ?? f.num(p.score!)}</span>}
     </li>
   );
 }
 /** Half of the players stand on each side of the clock. */
 const Half = ({ players, end }: { players: Side[]; end?: boolean }) => <ul className={cn("flex min-w-0 flex-col gap-0.5 md:flex-row md:flex-wrap md:gap-2", end ? "items-end md:justify-end" : "items-start")}>{players.map((p) => <Player key={p.id} p={p} end={end} />)}</ul>;
-export const Clock = ({ value, label, warn }: { value: ReactNode; label: ReactNode; warn?: boolean }) => <div className="grid min-w-16 justify-items-center px-1 text-center leading-none"><span className={cn("font-display text-[26px] font-bold tabular md:text-3xl", warn ? "text-[#ff9a90]" : "text-white")}>{value}</span><span className="mt-1 whitespace-nowrap text-[11px] text-[#b5b5b5]">{label}</span></div>;
-export const Marks = ({ items, className }: { items: { key: string; label: string; value: ReactNode }[]; className?: string }) => <dl className={cn("flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1 md:gap-x-6", className)}>{items.map((h) => <div key={h.key} className="flex flex-col-reverse text-end leading-tight"><dt className="text-[11px] text-[#b5b5b5]">{h.label}</dt><dd className="font-display text-base font-semibold text-white tabular md:text-lg">{h.value}</dd></div>)}</dl>;
+export const Clock = ({ value, label, warn }: { value: ReactNode; label: ReactNode; warn?: boolean }) => <div className="grid min-w-16 justify-items-center px-1 text-center leading-none"><span className={cn("font-display text-[26px] font-bold tabular md:text-3xl", warn ? "text-[#ff9a90]" : "text-white")}>{value}</span><span className="mt-1 whitespace-nowrap text-[11px] text-[#b9afd6]">{label}</span></div>;
+export const Marks = ({ items, className }: { items: { key: string; label: string; value: ReactNode }[]; className?: string }) => <dl className={cn("flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1 md:gap-x-6", className)}>{items.map((h) => <div key={h.key} className="flex flex-col-reverse text-end leading-tight"><dt className="text-[11px] text-[#b9afd6]">{h.label}</dt><dd className="font-display text-base font-semibold text-white tabular md:text-lg">{h.value}</dd></div>)}</dl>;
 
 /**
  * The one match screen. Every game and every phase stands in this frame: the bar with the way out, the score line,
- * and the field in the game's own colour. It is always dark, so the field is the brightest thing on the page.
+ * and the field with a light in the game's own colour. It is always dark, so the field is the brightest thing on the page.
  */
 export function MatchScreen({ game, sub, status, leave, screen, players, clock, marks, running, overlay, children, plain }: {
   game: Game; sub?: ReactNode; status?: ReactNode; leave: LeaveRule; screen: ReturnType<typeof useFullScreen>; players?: Side[]; clock?: ReactNode; marks?: ReactNode; running?: boolean; overlay?: ReactNode; children?: ReactNode; /** Before the first match: no score line. */ plain?: boolean;
@@ -120,28 +120,28 @@ export function MatchScreen({ game, sub, status, leave, screen, players, clock, 
   const half = players ? Math.ceil(players.length / 2) : 0;
   const { full } = screen;
   return (
-    <div data-table style={{ "--world": worldOf(game.artwork), "--play": full ? "calc(100dvh - 128px)" : undefined } as CSSProperties}
+    <div data-table style={{ "--c": lookOf(game.artwork).c, "--play": full ? "calc(100dvh - 128px)" : undefined } as CSSProperties}
       className={cn("dark flex min-w-0 scroll-mt-[72px] flex-col overflow-hidden bg-card text-ink [--play:max(330px,calc(100dvh_-_208px))] md:[--play:max(400px,calc(100dvh_-_252px))]", full ? "fixed inset-0 z-[45] overflow-y-auto pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]" : "rounded-xl")}>
       <div className="flex min-h-13 shrink-0 items-center gap-1 px-1.5 md:px-2.5">
         <LeaveButton rule={leave} />
-        <div className="min-w-0 flex-1 px-1 md:px-2"><h1 className="truncate text-base font-semibold leading-tight tracking-normal md:text-lg">{game.name}</h1>{sub && <p className="flex min-w-0 items-center gap-2 truncate text-xs text-[#b5b5b5]">{sub}</p>}</div>
+        <div className="min-w-0 flex-1 px-1 md:px-2"><h1 className="truncate text-base leading-tight md:text-xl">{game.name}</h1>{sub && <p className="flex min-w-0 items-center gap-2 truncate text-xs text-[#b9afd6]">{sub}</p>}</div>
         {status}
         <Help game={game} running={Boolean(running)} />
         <SoundMenu />
         <Tip label={t(full ? "fullscreenOff" : "fullscreen")}><Button variant="ghost" size="icon-md" className={BAR} aria-label={t(full ? "fullscreenOff" : "fullscreen")} onClick={() => void screen.toggle()}>{full ? <Minimize2 className="size-5!" /> : <Maximize2 className="size-5!" />}</Button></Tip>
       </div>
-      {!plain && <div className="grid min-h-16 shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 bg-black/35 px-2 py-1.5 md:px-4">
+      {!plain && <div className="grid min-h-16 shrink-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 bg-black/28 px-2 py-1.5 md:px-4">
         <Half players={players?.slice(0, half) ?? []} />{clock ?? <span />}
         {marks ?? <Half end players={players?.slice(half) ?? []} />}
       </div>}
-      <div className={cn("relative isolate grid min-h-[var(--play)] flex-1 grid-cols-[minmax(0,1fr)] overflow-hidden text-white [&>*]:[grid-area:1/1]")} style={{ background: "radial-gradient(130% 100% at 50% 0%, var(--world), color-mix(in oklab, var(--world) 58%, #000) 100%)" }}>
+      <div className={cn("relative isolate grid min-h-[var(--play)] flex-1 grid-cols-[minmax(0,1fr)] overflow-hidden text-white [&>*]:[grid-area:1/1]")} style={{ background: "radial-gradient(70% 55% at 50% 0%, color-mix(in srgb, var(--c) 26%, transparent), transparent), radial-gradient(130% 110% at 50% 0%, #3b1f8c, #1a1038 78%)" }}>
         <div className="grid min-w-0 place-items-center">{children}</div>
-        {overlay && <div className="relative z-10 grid animate-fade place-items-center bg-black/72 p-3 md:p-6">{overlay}</div>}
+        {overlay && <div className="relative z-10 grid animate-fade place-items-center bg-[#120c22]/82 p-3 md:p-6">{overlay}</div>}
       </div>
     </div>
   );
 }
-export const StatusChip = ({ children, warn }: { children: ReactNode; warn?: boolean }) => <span role="status" className={cn("inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2 text-xs font-medium", warn ? "bg-[#4a2f00] text-[#ffd98a]" : "text-[#c9c9c9]")}>{children}</span>;
+export const StatusChip = ({ children, warn }: { children: ReactNode; warn?: boolean }) => <span role="status" className={cn("inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium", warn ? "bg-[#4a2f00] text-[#ffd98a]" : "text-[#cfc7e6]")}>{children}</span>;
 /** The browser lost its connection. The round goes on, because it runs on this device. */
 export function Offline() {
   const t = useTranslations("play");
@@ -151,9 +151,9 @@ export function Offline() {
 export function Countdown({ n, players }: { n: number; players?: Side[] }) {
   const t = useTranslations("rooms");
   return (
-    <div className="pointer-events-none relative z-10 grid place-content-center justify-items-center gap-5 bg-black/60">
-      {players && players.length > 1 && <div className="flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 px-4">{players.map((p, i) => <div key={p.id} className="contents">{i > 0 && <span className={cn("font-display text-2xl font-bold text-champagne md:text-3xl", players.length > 2 && "max-md:hidden")}>{t("vs")}</span>}<span className={cn("grid w-24 justify-items-center gap-2 text-center md:w-32", players.length > 2 && "w-16 md:w-24")}><Avatar crest={p.avatar} name="" className={cn("rounded-full ring-3 ring-accent [&>svg]:rounded-full", players.length > 2 ? "size-12 md:size-16" : "size-18 md:size-24")} /><span className="w-full truncate font-semibold">{p.name}</span></span></div>)}</div>}
-      <span role="timer" aria-live="assertive" className="grid h-24 place-items-center"><span key={n} className="animate-in font-display text-8xl font-bold text-champagne tabular">{n || "–"}</span></span>
+    <div className="pointer-events-none relative z-10 grid place-content-center justify-items-center gap-5 bg-[#120c22]/66">
+      {players && players.length > 1 && <div className="flex max-w-full flex-wrap items-center justify-center gap-x-5 gap-y-3 px-4">{players.map((p, i) => <div key={p.id} className="contents">{i > 0 && <span className={cn("font-display text-2xl font-bold text-sun md:text-3xl", players.length > 2 && "max-md:hidden")}>{t("vs")}</span>}<span className={cn("grid w-24 justify-items-center gap-2 text-center md:w-32", players.length > 2 && "w-16 md:w-24")}><Avatar crest={p.avatar} name="" className={cn("rounded-full ring-3 ring-accent [&>svg]:rounded-full", players.length > 2 ? "size-12 md:size-16" : "size-18 md:size-24")} /><span className="w-full truncate font-semibold">{p.name}</span></span></div>)}</div>}
+      <span role="timer" aria-live="assertive" className="grid h-24 place-items-center"><span key={n} className="animate-in font-display text-8xl font-bold text-sun tabular">{n || "–"}</span></span>
     </div>
   );
 }
@@ -163,8 +163,8 @@ export function ResultCard({ pose, title, value, valueLabel, children, actions, 
     <section aria-label={label} className="grid w-full max-w-[660px] animate-in items-end gap-x-6 rounded-xl bg-card p-4 text-ink md:grid-cols-[168px_minmax(0,1fr)] md:p-6">
       <Bot pose={pose} eager className="w-28 justify-self-center max-md:-mb-1 md:w-42 md:self-center" />
       <div className="min-w-0 max-md:text-center">
-        <h2 role="status" className="text-2xl md:text-[28px]">{title}</h2>
-        {value !== undefined && <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 max-md:justify-center"><span className="font-display text-5xl font-bold leading-none text-champagne tabular">{value}</span><span className="text-sm text-muted">{valueLabel}</span></p>}
+        <h2 role="status" className="text-[30px] uppercase leading-none md:text-[40px] rtl:text-2xl rtl:leading-snug md:rtl:text-3xl">{title}</h2>
+        {value !== undefined && <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 max-md:justify-center"><span className="font-display text-5xl font-bold leading-none text-sun tabular">{value}</span><span className="text-sm text-muted">{valueLabel}</span></p>}
         {children}
         {actions && <div className="mt-5 flex flex-wrap gap-2 max-md:justify-center">{actions}</div>}
       </div>

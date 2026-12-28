@@ -1,6 +1,6 @@
 # Redesign plan, 0.1.0 to 0.2.0
 
-> **Replaced for new work** by [next-generation-plan.md](next-generation-plan.md) on 26 December 2026. That plan uses the letters 2A to 2J again with other meanings. Everything marked done here stays in use until its new version is approved.
+> **Replaced for new work** by [next-generation-plan.md](next-generation-plan.md) on 26 December 2026. That plan uses the letters 2A to 2J again with other meanings. Everything marked done here was replaced on 28 December 2026 by the look of concept A, see [design-system.md](design-system.md). The layout of the pages and all functions stayed.
 
 Status on 26 December 2026: **Direction C is on every player page, in all six games and in the admin portal. Phase 2F, the portal, is built and waits for your review.** You said to go on with it on 26 December 2026. It was looked through with your real Super Admin account on the same day, without changing anything.
 

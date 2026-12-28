@@ -26,7 +26,7 @@ test("register, verify with the emailed code, sign out, reset the password and s
   await expect(page.getByRole("alert").first()).toBeVisible();
   await page.getByLabel("6-digit code").fill(await code());
   await page.getByRole("button", { name: "Verify email" }).click();
-  await page.waitForURL((u) => u.pathname === "/");
+  await page.waitForURL("**/lobby");
   // A new player gets four first steps. The email is done already, and closing them lasts.
   const steps = page.getByRole("region", { name: "First steps" });
   await expect(steps.getByText("1 of 4 done")).toBeVisible();

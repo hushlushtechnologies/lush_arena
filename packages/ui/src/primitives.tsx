@@ -7,10 +7,10 @@ import { createContext, useContext, useId, useSyncExternalStore, type ComponentP
 import { cn } from "./cn";
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-[background,border-color,color,transform,opacity] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[background,border-color,color,transform,opacity] active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:size-4",
   { variants: {
-    variant: { primary: "gold-fill font-semibold hover:brightness-108", secondary: "border border-transparent bg-elevated text-ink hover:bg-line", onyx: "bg-[#14100a] font-semibold text-champagne hover:bg-black", ghost: "text-muted hover:bg-elevated hover:text-ink", danger: "bg-bad-soft text-bad hover:bg-bad hover:text-bg", link: "h-auto! px-0! text-accent underline-offset-4 hover:underline" },
-    size: { sm: "h-9 px-3 text-sm", md: "h-11 px-4 text-[15px]", lg: "h-12 px-6 text-base", icon: "size-11", "icon-md": "size-10", "icon-sm": "size-9" },
+    variant: { primary: "sun-fill font-bold hover:brightness-95", secondary: "border border-transparent bg-elevated text-ink hover:bg-line", solid: "bg-solid text-on-solid hover:bg-accent hover:text-bg", ghost: "text-muted hover:bg-elevated hover:text-ink", danger: "bg-bad-soft text-bad hover:bg-bad hover:text-bg", link: "h-auto! px-0! text-accent underline-offset-4 hover:underline" },
+    size: { sm: "h-9 px-4 text-sm", md: "h-11 px-5 text-[15px]", lg: "h-12 px-7 text-base", icon: "size-11", "icon-md": "size-10", "icon-sm": "size-9" },
   }, defaultVariants: { variant: "primary", size: "md" } },
 );
 export type ButtonProps = ComponentProps<"button"> & VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean };
@@ -50,8 +50,8 @@ export const Checkbox = (p: ComponentProps<typeof RCheckbox.Root>) => (
   </RCheckbox.Root>
 );
 
-export const Card = ({ className, ...p }: ComponentProps<"div">) => <div className={cn("rounded-lg border bg-card shadow-card", className)} {...p} />;
-const badge = cva("inline-flex items-center gap-1 whitespace-nowrap rounded-sm px-1.5 py-0.5 text-xs font-medium [&_svg]:size-3", { variants: { tone: { neutral: "bg-elevated text-muted", accent: "bg-accent-soft text-accent", gold: "gold-fill font-semibold", ok: "bg-ok-soft text-ok", bad: "bg-bad-soft text-bad", warn: "bg-warn-soft text-warn", info: "bg-info-soft text-info", lacquer: "bg-lacquer/85 text-champagne" } }, defaultVariants: { tone: "neutral" } });
+export const Card = ({ className, ...p }: ComponentProps<"div">) => <div className={cn("rounded-xl border bg-card shadow-card", className)} {...p} />;
+const badge = cva("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold [&_svg]:size-3", { variants: { tone: { neutral: "bg-elevated text-muted", accent: "bg-accent-soft text-accent", sun: "sun-fill font-semibold", ok: "bg-ok-soft text-ok", bad: "bg-bad-soft text-bad", warn: "bg-warn-soft text-warn", info: "bg-info-soft text-info", night: "bg-night/85 text-white" } }, defaultVariants: { tone: "neutral" } });
 export type Tone = NonNullable<VariantProps<typeof badge>["tone"]>;
 export const Badge = ({ className, tone, ...p }: ComponentProps<"span"> & { tone?: Tone }) => <span className={cn(badge({ tone }), className)} {...p} />;
 export const Skeleton = ({ className, ...p }: ComponentProps<"div">) => <div aria-hidden className={cn("animate-pulse-soft rounded-md bg-elevated", className)} {...p} />;
@@ -74,8 +74,8 @@ export const TabsList = ({ items, label }: { items: { value: string; label: Reac
 /** Single-choice pills, exposed as radio buttons to assistive technology. */
 export function Segmented<T extends string>({ value, onChange, items, label, size = "md" }: { value: T; onChange: (v: T) => void; items: { value: T; label: ReactNode; disabled?: boolean }[]; label: string; size?: "sm" | "md" }) {
   const name = useId();
-  return <div role="radiogroup" aria-label={label} className="scroll-none inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md border bg-elevated p-0.5">{items.map((i) => (
-    <label key={i.value} className={cn("cursor-pointer whitespace-nowrap rounded-[5px] font-medium text-muted transition-colors has-checked:bg-card has-checked:text-accent has-checked:shadow-card has-focus-visible:outline-2 has-focus-visible:outline-accent has-disabled:cursor-not-allowed has-disabled:opacity-45", size === "sm" ? "px-2.5 py-1.5 text-[13px]" : "px-3.5 py-2 text-sm")}>
+  return <div role="radiogroup" aria-label={label} className="scroll-none inline-flex max-w-full gap-0.5 overflow-x-auto rounded-full border bg-elevated p-0.5">{items.map((i) => (
+    <label key={i.value} className={cn("cursor-pointer whitespace-nowrap rounded-full font-semibold text-muted transition-colors has-checked:bg-card has-checked:text-accent has-checked:shadow-card has-focus-visible:outline-2 has-focus-visible:outline-accent has-disabled:cursor-not-allowed has-disabled:opacity-45", size === "sm" ? "px-2.5 py-1.5 text-[13px]" : "px-3.5 py-2 text-sm")}>
       <input type="radio" className="sr-only" name={name} checked={value === i.value} disabled={i.disabled} onChange={() => onChange(i.value)} />{i.label}</label>))}</div>;
 }
 
@@ -104,7 +104,7 @@ export function DialogContent({ title, description, children, className, side, c
   );
 }
 export const Menu = RMenu.Root; export const MenuTrigger = RMenu.Trigger;
-export const MenuContent = ({ className, ...p }: ComponentProps<typeof RMenu.Content>) => <RMenu.Portal><RMenu.Content align="end" sideOffset={8} collisionPadding={12} {...p} className={cn("z-50 min-w-48 animate-fade rounded-lg border bg-card p-1 shadow-pop", className)} /></RMenu.Portal>;
+export const MenuContent = ({ className, ...p }: ComponentProps<typeof RMenu.Content>) => <RMenu.Portal><RMenu.Content align="end" sideOffset={8} collisionPadding={12} {...p} className={cn("z-50 min-w-48 animate-fade rounded-lg border bg-card p-1.5 shadow-pop", className)} /></RMenu.Portal>;
 export const MenuItem = ({ className, ...p }: ComponentProps<typeof RMenu.Item>) => <RMenu.Item {...p} className={cn("flex min-h-10 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm outline-none data-disabled:opacity-50 data-highlighted:bg-elevated data-highlighted:text-accent [&_svg]:size-4 [&_svg]:text-muted", className)} />;
 export const MenuCheck = ({ children, ...p }: ComponentProps<typeof RMenu.CheckboxItem>) => <RMenu.CheckboxItem {...p} onSelect={(e) => e.preventDefault()} className="flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm outline-none data-highlighted:bg-elevated"><span className="grid size-4 place-items-center rounded-sm border border-line-strong"><RMenu.ItemIndicator><Check className="size-3 text-accent" strokeWidth={3} /></RMenu.ItemIndicator></span>{children}</RMenu.CheckboxItem>;
 export const MenuLabel = (p: ComponentProps<typeof RMenu.Label>) => <RMenu.Label {...p} className={cn("px-2.5 py-2 text-xs text-muted", p.className)} />;

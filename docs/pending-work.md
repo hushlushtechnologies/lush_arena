@@ -1,6 +1,6 @@
 # Pending work
 
-> **Now: decide about the public website in the real application (N2) and a new name for RAIDEN (N1).** The design and the characters are approved. The plan is in [next-generation-plan.md](next-generation-plan.md). The two-player test is postponed, the owner's decision of 26 December 2026.
+> **Now: look at the website, the player area and the portal in the new look, then decide about GitHub (B1), the demo link (C2) and a new name for RAIDEN (N1).** The two-player test is postponed, the owner's decision of 26 December 2026.
 
 LUSH ARENA, state on 28 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
@@ -10,16 +10,16 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 
 | ID | Work | State |
 | --- | --- | --- |
-| N1 | A new name for RAIDEN | Concept A and the six characters are approved. **The name waits for the owner** |
-| N2 | Public website in the real application (2C) | Ready to start. **Needs the owner's yes** |
+| N1 | A new name for RAIDEN | **Waits for the owner.** The name now stands on the website, so it must change before the site is public |
+| N2 | Public website in the real application (2C) | Done on 28 December 2026. Waits for the owner's review |
 | N3 | Characters as movable models (2D) | Done for the website, with idle, wave, walk and cheer. Open: more movements, files for Unity, a check on real phones. An artist is optional for film quality |
-| N4 | LUX with fixed rules in website and portal (2E) | Planned |
+| N4 | LUX with fixed rules in website and portal (2E) | Done on the website. Open: in the player area |
 | N5 | LUX in conversation (2E) | Blocked: needs an AI service and a yes to the cost |
-| N6 | Player portal: lobby, game pages, profile (2F) | Planned |
-| N7 | New look for the six games, same rules (2G) | Planned |
+| N6 | Player area: lobby, game pages, profile (2F) | The new look is on every page. Open: a lobby with your own character, trophy room, game worlds as background |
+| N7 | New look for the six games, same rules (2G) | New colours and pieces are in all six. Open: a place, characters who react and a win scene for each game |
 | N8 | LUSH HUNT and LUSH ESCAPE (2H) | Blocked: Unity is not installed, rules are open |
-| N9 | Admin portal in Arabic, characters and artwork management (2I) | Planned |
-| N10 | Artwork for the 13 games that have only a cover | A 3D icon for each and a full picture for HUNT, ESCAPE and CLASH exist. The rest with N2 |
+| N9 | Admin portal in Arabic, characters and artwork management (2I) | The new look is in all 42 modules. Arabic and artwork management are open |
+| N10 | Artwork for the 13 games that have only a cover | Each has a 3D toy, HUNT, ESCAPE and CLASH have a full world. Open: worlds for the other ten |
 | N11 | Sound, voice, videos and trailers | Not started |
 | N12 | Trademark check of names and looks, and of Block Battle | Blocked: needs a lawyer |
 
@@ -37,7 +37,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 
 | ID | Work | Why |
 | --- | --- | --- |
-| B1 | Put the project in a private GitHub repository | Git is set up on this PC (done 25 December 2026), but there is no copy anywhere else |
+| B1 | Put the project in a private GitHub repository | Checked and ready, there is no copy anywhere else. **The owner creates the empty repository**, steps in [deployment.md](deployment.md) |
 | B2 | Require two-step sign-in for all staff | It is optional today |
 | B3 | Test a full match between two accounts on Supabase | Only tested on the demo copy so far |
 | B4 | Let players download their own data | They can close an account but not export it |
@@ -53,7 +53,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | ID | Work | Needs |
 | --- | --- | --- |
 | C1 | Real email for sign-up codes (**on hold, the owner's decision**) | An email provider account and a verified domain |
-| C2 | Put the site, portal and API online | A domain and hosting, with the API in or near Ireland |
+| C2 | Put the site, portal and API online. First as a protected demo | Four small things and the owner's yes to the costs, see [deployment.md](deployment.md). For real players also a domain |
 | C3 | Keep open matches alive when the API restarts, and allow more than one API | Hosting choice from C2. A restart cancels open matches today. |
 | C4 | Legal answers to eight questions, listed in [regulatory-register.md](regulatory-register.md) | A lawyer |
 | C5 | Final terms, privacy policy and other legal pages | C4. The current ones are drafts and say so. |

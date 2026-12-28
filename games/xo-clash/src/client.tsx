@@ -4,11 +4,11 @@ import { useEffect, useId } from "react";
 import { winningLine, xoClash, type Cell, type XoState } from "./logic";
 
 export { winningLine } from "./logic";
-/** X is a pair of gold bars and O an ivory ring, so the marks differ by shape and not only by tone. The darker copy below each gives it the thickness it has on the cover. */
+/** X is a pair of golden bars and O a pink ring, so the marks differ by shape and not only by colour. The darker copy below each makes it a thick toy, as on the cover. */
 function Mark({ kind, grad }: { kind: 1 | 2; grad: string }) {
   return (
     <svg viewBox="0 0 100 104" className="size-full p-[15%]" aria-hidden>
-      {([["#6b4306", "#b9ab8c", 5], [`url(#${grad})`, "#fbf5e6", 0]] as const).map(([x, o, y]) => <g key={y} transform={`translate(0 ${y})`}>{kind === 1
+      {([["#a86a00", "#a01c58", 5], [`url(#${grad})`, "#ff6ba6", 0]] as const).map(([x, o, y]) => <g key={y} transform={`translate(0 ${y})`}>{kind === 1
         ? <g stroke={x} strokeWidth="21" strokeLinecap="round" className="[&>*]:animate-[xo-draw_.28s_ease-out_both] [&>*:last-child]:[animation-delay:.12s]"><path pathLength={1} strokeDasharray={1} d="M16 16 84 84" /><path pathLength={1} strokeDasharray={1} d="M84 16 16 84" /></g>
         : <circle pathLength={1} strokeDasharray={1} cx="50" cy="50" r="36" fill="none" stroke={o} strokeWidth="20" transform="rotate(-90 50 50)" className="animate-[xo-draw_.36s_ease-out_both]" />}</g>)}
     </svg>
@@ -23,12 +23,12 @@ export function XoBoard({ board, line, canPlay, onPick, label, cellLabel, classN
   return (
     <div dir="ltr" role="group" aria-label={label} onKeyDown={gridKeys(3)} className={`relative mx-auto aspect-square w-full select-none ${className}`}>
       <svg viewBox="0 0 300 300" className="pointer-events-none absolute inset-0 size-full" aria-hidden>
-        <defs><linearGradient id={g} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stopColor="#F5D98B" /><stop offset=".5" stopColor="#E0B53C" /><stop offset="1" stopColor="#B8860B" /></linearGradient></defs>
+        <defs><linearGradient id={g} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100"><stop offset="0" stopColor="#ffec7a" /><stop offset=".45" stopColor="#ffd21f" /><stop offset="1" stopColor="#ffbe0b" /></linearGradient></defs>
       </svg>
       <div className="grid size-full grid-cols-3 grid-rows-3 gap-2 md:gap-2.5">
         {board.map((m, i) => (
           <button key={i} type="button" data-cell disabled={false} aria-disabled={!canPlay || m !== 0} aria-label={cellLabel(i, m as Cell)} onClick={() => canPlay && m === 0 && onPick(i)}
-            className={`group relative rounded-lg bg-black/30 outline-none transition-[background-color,opacity] focus-visible:ring-3 focus-visible:ring-champagne ${canPlay && m === 0 ? "cursor-pointer hover:bg-white/20" : "cursor-default"} ${line ? (line.includes(i) ? "bg-white/20" : "opacity-45") : ""}`}>
+            className={`group relative rounded-xl bg-white/12 shadow-[inset_0_-5px_0_#0000002e] outline-none transition-[background-color,opacity] focus-visible:ring-3 focus-visible:ring-sun ${canPlay && m === 0 ? "cursor-pointer hover:bg-white/24" : "cursor-default"} ${line ? (line.includes(i) ? "bg-white/30" : "opacity-45") : ""}`}>
             {m !== 0 && <Mark kind={m as 1 | 2} grad={g} />}
           </button>
         ))}

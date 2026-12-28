@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **Public website in the application (phase 2C), waiting for review.** Home page with live 3D characters, library and introduction pages for all 19 games, characters, about, and LUX with fixed answers, in English and Arabic. Signed out it shows Sign in and Join, signed in only Enter the Arena.
+- **One look for everything (2F, 2G, 2I in part).** Player area, six games and admin portal use the colours, type and characters of concept A. Light is the new default, dark and system stay. Rules, scoring, roles and records did not change.
+- **New addresses.** The lobby is at `/lobby`, its games at `/lobby/games`. `/` and `/games` belong to the public website.
+- Play on the website remembers the game through sign-in, registration and the email code. Only addresses inside the site are accepted.
+- The public pages load 174 instead of 276 KB of program, because the player area's parts and the animation library are no longer in the first load. Headlines no longer jump while the font loads.
+- `npm run status` shows which applications run. `start.cmd` opens the website when all of them are ready.
+- Prepared for a host: `vercel.json` for website and portal (Dublin), search engines are told to stay away unless `SITE_PUBLIC=true`, the API takes its port from the host, and sample accounts never load in production. Plan: [deployment.md](deployment.md).
+- Fonts are now Archivo and Alexandria. The black and gold pictures and three font packages were removed.
 - **Next generation, phase 2D, characters for the website.** The owner approved the characters. All six are now movable 3D models. In concept A they breathe, blink, look at the pointer, wave, walk and cheer, and can be turned by hand. PIXEL has an own puzzle and a better coat. Only previews. The application did not change.
 - **Next generation, phase 2B, approved.** The owner chose concept A. It has new colours, lettering and shapes, six new characters made in Blender, live 3D in the first screen, a button that stops permanent motion, and introduction pages in the same look for all 19 games. Only previews. The application did not change.
 - **Next generation, phase 2A.** Study of Aristocrat Gaming and 1win, plan, character bible, and three concepts for a public website with six original characters and a LUX that answers by fixed rules. Only previews in `design/v0.2.0/public-website` and documents. The application did not change.

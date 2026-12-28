@@ -21,6 +21,7 @@
     "dev:admin": "npm run dev -w @lush/admin",
     "build": "npm run build -w @lush/web && npm run build -w @lush/admin",
     "start": "concurrently -k -n api,web,admin -c yellow,cyan,magenta \"npm run start -w @lush/api\" \"npm run start -w @lush/web -- -H localhost\" \"npm run start -w @lush/admin -- -H localhost\"",
+    "status": "node tests/tools/open-when-ready.mjs --status",
     "db:reset": "npm run db:reset -w @lush/api",
     "supabase:check": "npm run -s supabase:check -w @lush/api",
     "admin:grant": "npm run -s admin:grant -w @lush/api --",

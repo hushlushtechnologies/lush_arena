@@ -19,7 +19,7 @@ Besides pictures it has produced one `.glb` file, LUX. `.blend` files and the ot
 Blender is free and becomes the main tool for characters and for models used in Unity.
 
 1. Done: Blender is installed, the six characters exist as scenes and as movable models for the website.
-2. Next: `.fbx` files for Unity, when Unity is installed. LUX takes the place of LUSH Bot.
+2. Next: `.fbx` files for Unity, when Unity is installed. LUX has taken the place of LUSH Bot.
 3. Repeated work (cameras, lights, sizes, file names, export) runs from Python scripts in the project, so every picture can be made again.
 4. People are made by a 3D artist, or bought as models with a commercial licence and adapted. That is your decision, see below.
 

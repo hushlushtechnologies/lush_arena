@@ -21,8 +21,14 @@ export function Login() {
   const login = (email: string, password: string) => run(async () => { const r = await api<{ challenge?: string }>("/auth/login", { body: { email, password } }); if (r.challenge) setChallenge(r.challenge); else await done(); });
   const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const f = new FormData(e.currentTarget); if (challenge) void run(async () => { await api("/auth/login/2fa", { body: { challenge, code: String(f.get("code")) } }); await done(); }); else void login(String(f.get("email")), String(f.get("password"))); };
   return (
-    <main className="grid min-h-dvh place-items-center p-4">
-      <div className="w-full max-w-sm"><div className="mb-6 flex items-center gap-3"><LogoMark className="size-9" /><div><h1 className="text-xl">Admin portal</h1><p className="text-[13px] text-muted">LUSH ARENA</p></div></div><div className={cn(PANEL, "p-5")}>
+    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <div className="relative isolate m-3 hidden overflow-hidden rounded-xl bg-violet text-white lg:block" aria-hidden>
+        <span className="absolute -end-40 -top-40 -z-10 size-[640px] rounded-full bg-[#8a45ff]" /><span className="absolute -bottom-64 -start-40 -z-10 size-[560px] rounded-full bg-[#150f26]" />
+        <p className="p-10 font-display text-[clamp(40px,4.6vw,78px)] font-extrabold uppercase leading-[.92] [font-stretch:74%]">Behind<br />the arena</p>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/lux-wave.webp" width={440} height={390} alt="" className="absolute bottom-6 end-[6%] w-[62%] max-w-[560px]" />
+      </div>
+      <div className="m-auto w-full max-w-sm p-4"><div className="mb-6 flex items-center gap-3"><LogoMark className="size-11" /><div><h1 className="text-[28px]">Admin portal</h1><p className="text-[13px] text-muted">LUSH ARENA</p></div></div><div className={cn(PANEL, "p-5")}>
         <form className="space-y-4" onSubmit={submit}>
           {challenge ? <Field label="6-digit code" hint="From your authenticator app"><Input key="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required autoFocus /></Field>
             : <><Field label="Email"><Input name="email" type="email" autoComplete="username" required /></Field><Field label="Password"><Input name="password" type="password" autoComplete="current-password" required /></Field></>}

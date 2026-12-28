@@ -10,6 +10,7 @@ import { Controller } from "react-hook-form";
 import { Link, useRouter } from "@/i18n/routing";
 import { api, useAct, useErrorText, useGet, useMe } from "@/lib/api";
 import { useZodForm } from "@/lib/form";
+import { safeNext, withNext } from "@/lib/links";
 
 export function PasswordInput(p: ComponentProps<typeof Input>) {
   const t = useTranslations("auth");
@@ -17,8 +18,6 @@ export function PasswordInput(p: ComponentProps<typeof Input>) {
   return <span className="relative block"><Input {...p} type={show ? "text" : "password"} className="pe-12" /><button type="button" aria-pressed={show} aria-label={t("showPassword")} onClick={() => setShow(!show)} className="absolute end-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-md text-muted hover:text-ink">{show ? <EyeOff className="size-4.5" /> : <Eye className="size-4.5" />}</button></span>;
 }
 export const Problem = ({ children }: { children: ReactNode }) => (children ? <p role="alert" className="rounded-md border border-bad/40 bg-bad-soft px-3 py-2.5 text-sm">{children}</p> : null);
-/** Only same-site paths are accepted, so a crafted link cannot send someone elsewhere after sign-in. */
-const safeNext = (v: string | null) => (v && /^\/(?![/\\])/.test(v) ? v : "/");
 interface Options { providers: { google: boolean; apple: boolean; phone: boolean }; localTools: boolean; minAge: number; registrationOpen: boolean; regions: { code: string; name: string; available: boolean }[] }
 
 function OtherWays() {
@@ -53,7 +52,7 @@ export function LoginForm() {
       <Field label={t("password")} error={f.err("password")}><PasswordInput {...f.register("password")} autoComplete="current-password" dir="ltr" required /></Field>
       <Problem>{f.failureText ?? demoError}</Problem>
       <Button type="submit" loading={f.busy} className="w-full">{t("signIn")}</Button>
-      <div className="flex justify-between text-sm"><Link href="/forgot" className="py-1 text-accent hover:underline">{t("forgot")}</Link><Link href="/register" className="py-1 text-accent hover:underline">{t("create")}</Link></div>
+      <div className="flex justify-between text-sm"><Link href="/forgot" className="py-1 text-accent hover:underline">{t("forgot")}</Link><Link href={withNext("/register", q.get("next"))} className="py-1 text-accent hover:underline">{t("create")}</Link></div>
     </form>
     <DemoAccounts onPick={(email, password) => { setDemoError(null); login({ email, password }).catch((e) => setDemoError(text(e))); }} /><OtherWays />
   </>;
@@ -62,6 +61,7 @@ export function RegisterForm() {
   const t = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
+  const next = useSearchParams().get("next");
   const qc = useQueryClient();
   const o = useGet<Options>("/auth/options");
   const f = useZodForm(registerSchema, { email: "", password: "", username: "", displayName: "", country: "AE", dateOfBirth: "", acceptTerms: false as unknown as true, acceptPrivacy: false as unknown as true, marketing: false, locale });
@@ -70,28 +70,31 @@ export function RegisterForm() {
   const consent = (name: "acceptTerms" | "acceptPrivacy" | "marketing", label: ReactNode) => (
     <div><label className="flex items-start gap-3 text-sm"><Controller control={f.control} name={name} render={({ field }) => <Checkbox className="mt-0.5" checked={Boolean(field.value)} onCheckedChange={(v) => field.onChange(v === true)} onBlur={field.onBlur} ref={field.ref} aria-invalid={f.err(name) ? true : undefined} />} /><span>{label}</span></label>{f.err(name) && <p role="alert" className="ms-8 mt-1 text-[13px] text-bad">{f.err(name)}</p>}</div>);
   return <>
-    <form noValidate className="space-y-4" onSubmit={f.submit(async (d) => { await api("/auth/register", { body: d }); await qc.invalidateQueries(); router.replace("/verify"); router.refresh(); })}>
+    <form noValidate className="space-y-4" onSubmit={f.submit(async (d) => { await api("/auth/register", { body: d }); await qc.invalidateQueries(); router.replace(withNext("/verify", next)); router.refresh(); })}>
       <Field label={t("email")} error={f.err("email")}><Input {...f.register("email")} type="email" autoComplete="email" autoCapitalize="none" spellCheck={false} dir="ltr" required /></Field>
       <div className="grid gap-4 sm:grid-cols-2"><Field label={t("displayName")} error={f.err("displayName")} hint={t("displayNameHint")}><Input {...f.register("displayName")} autoComplete="nickname" required /></Field><Field label={t("username")} error={f.err("username")} hint={t("usernameHint")}><Input {...f.register("username")} autoComplete="off" autoCapitalize="none" spellCheck={false} dir="ltr" required /></Field></div>
       <Field label={t("password")} error={f.err("password")} hint={t("passwordHint")}><PasswordInput {...f.register("password")} autoComplete="new-password" dir="ltr" required /></Field>
       <div className="grid gap-4 sm:grid-cols-2"><Field label={t("country")} error={f.err("country")}><Select {...f.register("country")} autoComplete="country" required>{o.data?.regions.map((r) => <option key={r.code} value={r.code} disabled={!r.available}>{r.name}{r.available ? "" : ` (${t("unavailable")})`}</option>)}</Select></Field><Field label={t("birth")} error={f.err("dateOfBirth")} hint={t("birthHint", { age: o.data?.minAge ?? 18 })}><Input {...f.register("dateOfBirth")} type="date" autoComplete="bday" required /></Field></div>
       <div className="space-y-3 pt-1">{consent("acceptTerms", t.rich("terms", { a: (x) => <Link href="/legal/terms" target="_blank" className="text-accent underline underline-offset-4">{x}</Link> }))}{consent("acceptPrivacy", t.rich("privacy", { a: (x) => <Link href="/legal/privacy" target="_blank" className="text-accent underline underline-offset-4">{x}</Link> }))}{consent("marketing", t("marketing"))}</div>
       <Problem>{f.failureText}</Problem><Button type="submit" loading={f.busy} className="w-full">{t("create")}</Button>
-      <p className="text-center text-sm text-muted">{t("haveAccount")} <Link href="/login" className="text-accent underline underline-offset-4">{t("signIn")}</Link></p>
+      <p className="text-center text-sm text-muted">{t("haveAccount")} <Link href={withNext("/login", next)} className="text-accent underline underline-offset-4">{t("signIn")}</Link></p>
     </form><OtherWays />
   </>;
 }
 const MailHint = ({ email }: { email?: string }) => { const t = useTranslations("auth"); const o = useGet<Options>("/auth/options").data; return o?.localTools ? <p className="flex items-start gap-2 rounded-md bg-accent-soft p-3 text-sm"><Mail className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden /><span>{t("localMail")} <Link href={`/mailbox${email ? `?email=${encodeURIComponent(email)}` : ""}`} target="_blank" className="font-medium text-accent underline underline-offset-4">{t("openMailbox")}</Link></span></p> : null; };
+/** Shows the page the player came for, or the lobby. */
+const useGoal = () => { const to = safeNext(useSearchParams().get("next")); return to === "/" ? "/lobby" : to; };
 export function VerifyForm() {
   const t = useTranslations("auth");
+  const goal = useGoal();
   const me = useMe();
   const router = useRouter();
   const f = useZodForm(codeSchema, { code: "" });
   const qc = useQueryClient();
   const again = useAct(() => api("/auth/verify/resend", { body: {} }), { done: t("resent") });
   if (!me) return <Problem>{t("signInFirst")} <Link href="/login?next=/verify" className="underline underline-offset-4">{t("signIn")}</Link></Problem>;
-  if (me.emailVerified) return <div className="space-y-4"><p>{t("alreadyVerified")}</p><Button asChild><Link href="/games">{t("startPlaying")}</Link></Button></div>;
-  return <form noValidate className="space-y-4" onSubmit={f.submit(async (d) => { await api("/auth/verify", { body: d }); await qc.invalidateQueries(); router.replace("/"); })}><p className="text-sm text-muted">{t.rich("verifyHint", { email: () => <bdi className="font-medium text-ink">{me.email}</bdi> })}</p><MailHint email={me.email} /><Field label={t("code")} error={f.err("code")}><Input {...f.register("code")} inputMode="numeric" autoComplete="one-time-code" maxLength={6} dir="ltr" className="font-display text-xl tracking-[0.3em]" /></Field><Problem>{f.failureText}</Problem><Button type="submit" loading={f.busy} className="w-full">{t("confirm")}</Button><div className="flex justify-between"><Button variant="ghost" size="sm" loading={again.isPending} onClick={() => again.mutate()}>{t("resend")}</Button><Button asChild variant="ghost" size="sm"><Link href="/">{t("later")}</Link></Button></div></form>;
+  if (me.emailVerified) return <div className="space-y-4"><p>{t("alreadyVerified")}</p><Button asChild><Link href={goal}>{t("startPlaying")}</Link></Button></div>;
+  return <form noValidate className="space-y-4" onSubmit={f.submit(async (d) => { await api("/auth/verify", { body: d }); await qc.invalidateQueries(); router.replace(goal); })}><p className="text-sm text-muted">{t.rich("verifyHint", { email: () => <bdi className="font-medium text-ink">{me.email}</bdi> })}</p><MailHint email={me.email} /><Field label={t("code")} error={f.err("code")}><Input {...f.register("code")} inputMode="numeric" autoComplete="one-time-code" maxLength={6} dir="ltr" className="font-display text-xl tracking-[0.3em]" /></Field><Problem>{f.failureText}</Problem><Button type="submit" loading={f.busy} className="w-full">{t("confirm")}</Button><div className="flex justify-between"><Button variant="ghost" size="sm" loading={again.isPending} onClick={() => again.mutate()}>{t("resend")}</Button><Button asChild variant="ghost" size="sm"><Link href={goal}>{t("later")}</Link></Button></div></form>;
 }
 export function ForgotForm() {
   const t = useTranslations("auth");

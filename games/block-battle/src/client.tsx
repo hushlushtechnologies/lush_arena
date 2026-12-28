@@ -1,12 +1,12 @@
 "use client";
 import { send, sound, useKeys, type GameClient, type ViewProps } from "@lush/game-sdk/client";
-import { INK, PhaserHost, popText, type Frame, type Phaser } from "@lush/game-sdk/phaser";
+import { fontFamily, INK, PhaserHost, popText, type Frame, type Phaser } from "@lush/game-sdk/phaser";
 import { ArrowDown, ArrowLeft, ArrowRight, ChevronsDown, RotateCw } from "lucide-react";
 import { blockBattle, COLS, DOWN, DROP, dropY, LEFT, RIGHT, ROTATE, ROWS, SHARDS, type BlockState } from "./logic";
 
 const C = 28, X = 14, Y = 14, W = X * 2 + COLS * C + 96, H = Y * 2 + ROWS * C;
 /** Ten clear colours, one per shard. The shapes tell them apart, so nothing depends on seeing the colour. */
-const TONES = [0xe0b53c, 0xf7ecd2, 0xe8823a, 0xe5484d, 0x2fae7b, 0x4d8df6, 0xffd98a, 0xa06bf0, 0xe56a9f, 0x62d2dc];
+const TONES = [0xffd21f, 0xf4efff, 0xff8a3c, 0xf5475b, 0x3ecb7a, 0x4d8df6, 0xffb3d1, 0x9d6bff, 0xff5f9e, 0x55d6ee];
 const KEYS: Record<string, number> = { ArrowLeft: LEFT, ArrowRight: RIGHT, ArrowUp: ROTATE, x: ROTATE, X: ROTATE, ArrowDown: DOWN, " ": DROP };
 
 function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
@@ -15,18 +15,18 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
   const build = (scene: Phaser.Scene): Frame => {
     const bg = scene.add.graphics();
     const g = scene.add.graphics();
-    const text = (y: number, size: number, color = "#ffffff") => scene.add.text(X * 2 + COLS * C + 8, y, "", { fontFamily: '"Inter Variable", sans-serif', fontSize: `${size}px`, color, resolution: 2 });
+    const text = (y: number, size: number, color = "#ffffff") => scene.add.text(X * 2 + COLS * C + 8, y, "", { fontFamily: fontFamily(), fontSize: `${size}px`, fontStyle: size > 20 ? "800" : "500", color, resolution: 2 });
     text(16, 13).setText(t("block.next"));
     text(130, 13).setText(t("block.level"));
     const level = text(146, 26);
-    bg.fillStyle(0x03222d, 0.88).fillRect(X, Y, COLS * C, ROWS * C);
-    for (let c = 0; c <= COLS; c++) bg.lineStyle(c % COLS ? 1 : 2, INK.ivory, c % COLS ? 0.07 : 0.7).lineBetween(X + c * C, Y, X + c * C, Y + ROWS * C);
-    for (let r = 0; r <= ROWS; r++) bg.lineStyle(r % ROWS ? 1 : 2, INK.ivory, r % ROWS ? 0.07 : 0.7).lineBetween(X, Y + r * C, X + COLS * C, Y + r * C);
+    bg.fillStyle(INK.night, 0.9).fillRect(X, Y, COLS * C, ROWS * C);
+    for (let c = 0; c <= COLS; c++) bg.lineStyle(c % COLS ? 1 : 2, INK.pale, c % COLS ? 0.08 : 0.8).lineBetween(X + c * C, Y, X + c * C, Y + ROWS * C);
+    for (let r = 0; r <= ROWS; r++) bg.lineStyle(r % ROWS ? 1 : 2, INK.pale, r % ROWS ? 0.08 : 0.8).lineBetween(X, Y + r * C, X + COLS * C, Y + r * C);
     const gem = (x: number, y: number, kind: number, size = C) => {
       const k = size - 2;
-      g.fillStyle(TONES[kind]!).fillRoundedRect(x + 1, y + 1, k, k, 4);
-      g.fillStyle(INK.black, 0.28).fillRoundedRect(x + 1, y + 1 + k * 0.76, k, k * 0.24, { tl: 0, tr: 0, bl: 4, br: 4 });
-      g.fillStyle(INK.white, 0.4).fillRoundedRect(x + 4, y + 3, k - 6, 4, 2);
+      g.fillStyle(TONES[kind]!).fillRoundedRect(x + 1, y + 1, k, k, 6);
+      g.fillStyle(INK.night, 0.26).fillRoundedRect(x + 1, y + 1 + k * 0.78, k, k * 0.22, { tl: 0, tr: 0, bl: 6, br: 6 });
+      g.fillStyle(INK.white, 0.5).fillRoundedRect(x + 5, y + 4, k * 0.42, 4, 2);
     };
     // Touch: drag sideways to move, tap to rotate, flick down to drop.
     let from: { x: number; y: number; cx: number; moved: boolean; at: number } | null = null;
@@ -60,7 +60,7 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
         sound.play("good");
       }
       flash = Math.max(0, flash - dt / 260);
-      if (flash && !reducedMotion) rows.forEach((r) => g.fillStyle(INK.champagne, flash * 0.8).fillRect(X, Y + r * C, COLS * C, C));
+      if (flash && !reducedMotion) rows.forEach((r) => g.fillStyle(INK.sun, flash * 0.8).fillRect(X, Y + r * C, COLS * C, C));
     };
   };
   return (
@@ -68,7 +68,7 @@ function View({ runner, t, live, reducedMotion }: ViewProps<BlockState>) {
       <PhaserHost width={W} height={H} build={build} label={t("block.board")} />
       <div dir="ltr" className="grid grid-cols-5 gap-1.5 px-3 pb-3">
         {([[LEFT, ArrowLeft, "left"], [ROTATE, RotateCw, "rotate"], [DROP, ChevronsDown, "drop"], [DOWN, ArrowDown, "down"], [RIGHT, ArrowRight, "right"]] as const).map(([a, I, k]) => (
-          <button key={k} type="button" aria-label={t(`block.${k}`)} disabled={!live} onClick={() => act(a)} className="grid h-12 touch-manipulation place-items-center rounded-md bg-black/40 text-white hover:bg-black/60 active:bg-black/75 disabled:opacity-60"><I className="size-5" /></button>
+          <button key={k} type="button" aria-label={t(`block.${k}`)} disabled={!live} onClick={() => act(a)} className="grid h-12 touch-manipulation place-items-center rounded-lg bg-white/14 text-white hover:bg-white/24 active:bg-white/34 disabled:opacity-60"><I className="size-5" /></button>
         ))}
       </div>
     </div>

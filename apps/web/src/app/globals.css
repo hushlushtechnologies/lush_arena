@@ -3,3 +3,10 @@
 @source "../../../../packages/ui/src";
 @source "../../../../packages/game-sdk/src";
 @source "../../../../games";
+
+/* The ground of a game tile: its own colour, lighter where the light falls. The colour comes in as --c. */
+@utility tile-ground { background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 62%, #fff), var(--c) 72%); }
+/* The same colour for a wide box: the light falls on the picture and not on the words. */
+@utility scene-ground { background: radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--c) 66%, #fff), var(--c) 46%); @media (width >= 48rem) { background: radial-gradient(circle at 80% 42%, color-mix(in srgb, var(--c) 62%, #fff), var(--c) 40%); &:dir(rtl) { background: radial-gradient(circle at 20% 42%, color-mix(in srgb, var(--c) 62%, #fff), var(--c) 40%); } } }
+/* Round corners with the upper far one cut off, as on the website. Browsers that can't cut it keep it round. */
+@utility cut-tile { border-radius: 22px; corner-shape: round bevel round round; &:dir(rtl) { corner-shape: bevel round round round; } }

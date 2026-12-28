@@ -1,5 +1,40 @@
 # Testing report
 
+## One look for website, player area, games and portal, 28 December 2026
+Checked in Edge on this PC with a throwaway copy. Phone and tablet sizes were simulated. The real data was only opened for reading, signed out.
+
+| Check | Result |
+| --- | --- |
+| Type checks, all packages | Clean |
+| Unit and integration tests | 83 passed, 1 skipped (needs a separate PostgreSQL server) |
+| Browser tests in Edge | 41 of 41 passed, 16 of them new |
+| Accessibility scan (WCAG 2.2 A and AA) and sideways scrolling at 360 px, light and dark: 14 website pages, 24 player pages, 5 signed-out pages, all 42 modules of the portal | 0 violations, no sideways scrolling |
+| Headers of website and lobby at 15 widths from 360 to 768 px, both languages, visitor and player | Everything fits |
+| Six games played to the end while signed in | All finished and "Checked by the server" |
+| Six games on a phone size in Arabic, as a guest | Start, field and controls are right |
+| Two players: private room with rematch, quick match with a reload in the middle | Work |
+| Website, player area, portal and API opened at the same moment, three times | All answered |
+| Production build of website and portal | Works |
+
+**First screen of the website, 1440 px, production build on this PC**
+
+| | Measured | Limit |
+| --- | --- | --- |
+| Pictures | 445 KB | 600 KB |
+| Program, compressed | 174 KB (276 before) | 200 KB |
+| Layout movement | 0.000 | 0.1 |
+| Largest picture visible | 1.0 s | 2.5 s |
+
+**Found and fixed:**
+- Headlines jumped while the font loaded, up to 0.13. A stand-in font of the same width now holds the lines.
+- The website loaded the menus, messages and data layer of the player area.
+- In Arabic the player header was 5 px too wide at 390 px, and the website header at 430 px.
+- A page could fail with "did not load" when the API closed a quiet connection at the moment of a request. The API now keeps connections longer than the sites do, and a broken read is repeated once.
+- One hidden picture was fetched on every website page.
+- Sample accounts with published passwords could have loaded on an online host. They now never do.
+
+**Not tested:** real phones, Safari, Firefox, a real screen reader, a phone network, a match between two players on Supabase, and anything on Vercel or another host.
+
 ## Phase 2D, live characters of concept A, 28 December 2026
 Checked in Edge on this PC. Phone and tablet sizes were simulated. Previews only, so the tests of the running application were not repeated.
 

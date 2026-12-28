@@ -9,14 +9,16 @@ import type { Game } from "@lush/types";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { api, useAct, useGet, useMe } from "@/lib/api";
 import { useFmt } from "@/lib/format";
-import { worldOf } from "@/lib/art";
+import { lookOf, onGame } from "@/lib/art";
+import { inLobby } from "@/lib/links";
 import { getSocket } from "@/lib/socket";
+import { CoverArt } from "./art";
 import { BotState } from "./bot";
-import { CoverArt, CoverThumb } from "./cover";
+import { CoverThumb } from "./cover";
 
 type Item = [key: Parameters<ReturnType<typeof useTranslations<"nav">>>[0], href: string, icon: LucideIcon];
 const GROUPS: { key: "play" | "you" | "more"; items: Item[] }[] = [
-  { key: "play", items: [["home", "/", Home], ["allGames", "/games", Gamepad2], ["multiplayer", "/multiplayer", Swords], ["tournaments", "/tournaments", Trophy], ["leaderboards", "/leaderboards", Medal], ["membership", "/membership", Crown]] },
+  { key: "play", items: [["home", "/lobby", Home], ["allGames", "/lobby/games", Gamepad2], ["multiplayer", "/multiplayer", Swords], ["tournaments", "/tournaments", Trophy], ["leaderboards", "/leaderboards", Medal], ["membership", "/membership", Crown]] },
   { key: "you", items: [["favourites", "/favourites", Heart], ["recent", "/recent", Clock], ["achievements", "/achievements", Award], ["friends", "/friends", Users], ["wallet", "/wallet", Gem]] },
   { key: "more", items: [["help", "/help", HelpCircle], ["settings", "/settings", Settings]] },
 ];
@@ -25,7 +27,7 @@ export type Promo = Pick<Game, "slug" | "name" | "artwork">;
 const WIDE = "max-wide:sr-only";
 function useCurrent() {
   const path = usePathname();
-  return (href: string) => path === href || (href !== "/" && path.startsWith(`${href}/`));
+  return (href: string) => path === href || (href !== "/lobby" && path.startsWith(`${href}/`));
 }
 function NavList({ rail, drawer, onGo, promo }: { rail?: boolean; drawer?: boolean; onGo?: () => void; promo?: Promo | null }) {
   const t = useTranslations("nav");
@@ -36,15 +38,15 @@ function NavList({ rail, drawer, onGo, promo }: { rail?: boolean; drawer?: boole
   const inRow = drawer ? "px-3" : rail ? "justify-center" : "wide:px-3 max-wide:justify-center";
   return <div className="flex flex-col gap-3">{GROUPS.map((g) => {
     if (g.key === "you" && !me) return !promo ? null : (
-      <Link key="promo" href={`/games/${promo.slug}`} onClick={onGo} className={cn("group relative block h-[236px] shrink-0 overflow-hidden rounded-xl text-white", !drawer && (rail ? "hidden" : "max-wide:hidden"))} style={{ background: worldOf(promo.artwork) }}>
-        <span className="absolute inset-0 transition-[scale] duration-250 group-hover:scale-105"><CoverArt artwork={promo.artwork} className="object-bottom rtl:-scale-x-100" /></span>
-        <span className="absolute start-3.5 top-3 font-display text-[21px] font-bold leading-tight tracking-[-.02em] rtl:tracking-normal">{promo.name}</span><span className="absolute bottom-2 start-2 rounded-sm bg-black/75 px-2 py-0.5 text-[11px] font-semibold leading-4">{c("soon")}</span>
+      <Link key="promo" href={`/lobby/games/${promo.slug}`} onClick={onGo} className={cn("group relative block h-[236px] shrink-0 overflow-hidden rounded-xl", onGame(promo.artwork).text, !drawer && (rail ? "hidden" : "max-wide:hidden"))}>
+        <span className="absolute inset-x-0 bottom-0 top-9 origin-bottom transition-[scale] duration-250 group-hover:scale-105"><CoverArt artwork={promo.artwork} sizes="230px" /></span><span aria-hidden className="absolute inset-x-0 top-0 h-20" style={{ background: `linear-gradient(${lookOf(promo.artwork).c} 46%, transparent)` }} />
+        <span className="absolute start-3.5 top-3 font-display text-[24px] font-extrabold uppercase leading-none [font-stretch:78%] rtl:text-[19px] rtl:leading-snug">{promo.name}</span><span className="absolute bottom-2.5 start-2.5 rounded-full bg-night px-2.5 py-1 text-[11px] font-semibold leading-3.5 text-white">{c("soon")}</span>
       </Link>);
     return <div key={g.key}>
       {g.key === "you" && <p className={cn("px-3 pb-1 pt-1.5 text-xs text-muted", label)}>{t("groups.you")}</p>}
       <ul className="grid gap-0.5">{g.items.map(([k, href, I]) => {
         const on = is(href);
-        const a = <Link href={href} onClick={onGo} aria-current={on ? "page" : undefined} className={cn("flex h-[42px] items-center gap-3 rounded-md text-sm font-medium transition-colors", inRow, on ? "bg-elevated font-semibold text-ink" : "text-muted hover:bg-elevated hover:text-ink")}><I className={cn("size-5 shrink-0", on && "text-accent")} strokeWidth={on ? 2.25 : 2} aria-hidden /><span className={cn("truncate", label)}>{t(k)}</span></Link>;
+        const a = <Link href={href} onClick={onGo} aria-current={on ? "page" : undefined} className={cn("flex h-[42px] items-center gap-3 rounded-lg text-sm font-medium transition-colors", inRow, on ? "bg-elevated font-semibold text-ink" : "text-muted hover:bg-elevated hover:text-ink")}><I className={cn("size-5 shrink-0", on && "text-accent")} strokeWidth={on ? 2.25 : 2} aria-hidden /><span className={cn("truncate", label)}>{t(k)}</span></Link>;
         return <li key={k}>{drawer ? a : <Tip label={t(k)} side="right" className={rail ? "" : "wide:hidden"}>{a}</Tip>}</li>;
       })}</ul>
     </div>;
@@ -61,13 +63,13 @@ function SearchDialog({ open, onOpen }: { open: boolean; onOpen: (v: boolean) =>
   const go = (href: string) => { onOpen(false); setQ(""); router.push(href); };
   return (
     <Dialog open={open} onOpenChange={onOpen}><DialogContent title={t("title")} closeLabel={t("close")} className="sm:top-24! sm:translate-y-0!">
-      <form role="search" onSubmit={(e) => { e.preventDefault(); go(`/games${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`); }}>
+      <form role="search" onSubmit={(e) => { e.preventDefault(); go(`/lobby/games${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`); }}>
         <label className="relative block"><span className="sr-only">{t("label")}</span><Search className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
           <input autoFocus type="search" name="q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("placeholder")} autoComplete="off" enterKeyHint="search" className="h-12 w-full rounded-md border border-field bg-bg ps-10 pe-3 text-base" /></label>
       </form>
       <div className="mt-4 min-h-40" aria-live="polite">
         {r.isPending ? <div className="space-y-2"><Skeleton className="h-14" /><Skeleton className="h-14" /></div> : r.isError ? <p className="py-8 text-center text-sm text-bad">{t("failed")}</p> : r.data.items.length === 0 ? <p className="py-8 text-center text-sm text-muted">{t("none", { q: term })}</p>
-          : <ul className="space-y-1">{r.data.items.map((g) => <li key={g.id}><button type="button" onClick={() => go(`/games/${g.slug}`)} className="flex w-full items-center gap-3 rounded-md p-1.5 text-start hover:bg-elevated"><CoverThumb artwork={g.artwork} /><span className="min-w-0 flex-1"><span className="block truncate font-medium">{g.name}</span><span className="block truncate text-[13px] text-muted">{g.categoryName}</span></span>{!g.playable && <Badge>{t("soon")}</Badge>}</button></li>)}</ul>}
+          : <ul className="space-y-1">{r.data.items.map((g) => <li key={g.id}><button type="button" onClick={() => go(`/lobby/games/${g.slug}`)} className="flex w-full items-center gap-3 rounded-md p-1.5 text-start hover:bg-elevated"><CoverThumb artwork={g.artwork} /><span className="min-w-0 flex-1"><span className="block truncate font-medium">{g.name}</span><span className="block truncate text-[13px] text-muted">{g.categoryName}</span></span>{!g.playable && <Badge>{t("soon")}</Badge>}</button></li>)}</ul>}
       </div>
     </DialogContent></Dialog>
   );
@@ -97,7 +99,7 @@ function NotificationsMenu() {
       <MenuContent className="w-[min(92vw,22rem)]">
         <MenuLabel className="flex items-center justify-between font-display text-sm font-semibold text-ink">{t("title")}</MenuLabel>
         <div className="max-h-80 overflow-y-auto">{list.isPending ? <Skeleton className="m-2 h-14" /> : !list.data?.items.length ? <p className="px-3 py-8 text-center text-sm text-muted">{t("empty")}</p> : list.data.items.slice(0, 6).map((n) => (
-          <MenuItem key={n.id} className="items-start py-2.5" onSelect={() => { if (!n.readAt) read.mutate(n.id); router.push(n.link ?? "/notifications"); }}><span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.readAt ? "bg-line-strong" : "bg-accent")} /><span className="min-w-0"><span className="line-clamp-2 font-medium">{n.title}</span><span className="text-xs text-muted">{f.ago(n.createdAt)}</span></span></MenuItem>))}</div>
+          <MenuItem key={n.id} className="items-start py-2.5" onSelect={() => { if (!n.readAt) read.mutate(n.id); router.push(inLobby(n.link, "/notifications")); }}><span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.readAt ? "bg-line-strong" : "bg-accent")} /><span className="min-w-0"><span className="line-clamp-2 font-medium">{n.title}</span><span className="text-xs text-muted">{f.ago(n.createdAt)}</span></span></MenuItem>))}</div>
         <MenuSeparator /><MenuItem onSelect={() => router.push("/notifications")}>{t("all")}</MenuItem>{me.unread > 0 && <MenuItem onSelect={(e) => { e.preventDefault(); read.mutate(undefined); }}>{t("markAll")}</MenuItem>}
       </MenuContent>
     </Menu>
@@ -130,7 +132,7 @@ function Live() {
       void qc.invalidateQueries({ queryKey: ["/auth/me"] });
       void qc.invalidateQueries({ queryKey: ["/account/notifications"] });
       const title = document.documentElement.lang === "ar" && n.titleAr ? n.titleAr : n.title;
-      if (title) toast(title, n.link ? { action: { label: t("view"), onClick: () => router.push(n.link!) } } : undefined);
+      if (title) toast(title, n.link ? { action: { label: t("view"), onClick: () => router.push(inLobby(n.link)) } } : undefined);
     };
     s.on("notification", note);
     s.disconnect().connect();
@@ -165,23 +167,23 @@ export function Shell({ children, promo }: { children: ReactNode; promo?: Promo 
   const theme = { title: t("theme"), light: t("light"), dark: t("dark"), system: t("system") };
   return (
     <div className="flex min-h-dvh">
-      <a href="#main" className="gold-fill fixed start-3 top-3 z-[70] -translate-y-20 rounded-md px-4 py-2 font-medium focus:translate-y-0">{t("skip")}</a>
+      <a href="#main" className="sun-fill fixed start-3 top-3 z-[70] -translate-y-20 rounded-md px-4 py-2 font-medium focus:translate-y-0">{t("skip")}</a>
       <Live />
       <aside className={cn("scroll-none sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col overflow-y-auto bg-sidebar px-3 pb-4 md:flex", !rail && "wide:w-[232px]")}>
         <div className={cn("flex h-16 shrink-0 items-center justify-center", !rail && "wide:justify-between wide:ps-1")}>
-          <Link href="/" aria-label={t("homeLink")} className={cn("flex rounded-md", rail && "wide:hidden")}><LogoMark className="size-8 wide:hidden" /><Logo className="max-wide:hidden" /></Link>
+          <Link href="/lobby" aria-label={t("homeLink")} className={cn("flex rounded-md", rail && "wide:hidden")}><LogoMark className="size-8 wide:hidden" /><Logo className="max-wide:hidden" /></Link>
           <Button variant="ghost" size="icon-sm" onClick={toggle} aria-expanded={!rail} aria-label={rail ? t("expand") : t("collapse")} className="max-wide:hidden"><PanelLeft className="size-5! rtl:-scale-x-100" /></Button>
         </div>
         <nav aria-label={t("main")} className="pt-3"><NavList rail={rail} promo={promo} /></nav>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-40 flex h-14 items-center gap-1 bg-sidebar px-3 md:h-16 md:gap-2 md:px-6">
-          <Link href="/" aria-label={t("homeLink")} className="me-auto flex rounded-md md:hidden"><Logo className="gap-2 [&>span]:text-[14px] [&>svg]:size-7.5 max-[22.4rem]:[&>span]:hidden rtl:max-[23.7rem]:[&>span]:hidden" /></Link>
-          <button type="button" onClick={() => setSearch(true)} aria-keyshortcuts="Control+K" className="me-auto hidden h-10 w-[min(380px,40vw)] items-center gap-2.5 rounded-md bg-elevated px-3.5 text-sm text-muted transition-colors hover:text-ink md:flex"><Search className="size-5" aria-hidden />{t("search")}</button>
+          <Link href="/lobby" aria-label={t("homeLink")} className="me-auto flex rounded-md md:hidden"><Logo className="gap-2 [&>span]:text-[14px] [&>svg]:size-7.5 max-[22.4rem]:[&>span]:hidden rtl:max-[25.6rem]:[&>span]:hidden" /></Link>
+          <button type="button" onClick={() => setSearch(true)} aria-keyshortcuts="Control+K" className="me-auto hidden h-10 w-[min(380px,40vw)] items-center gap-2.5 rounded-full bg-elevated px-4 text-sm text-muted transition-colors hover:text-ink md:flex"><Search className="size-5" aria-hidden />{t("search")}</button>
           <Button variant="ghost" size="icon-md" className="md:hidden" onClick={() => setSearch(true)} aria-label={t("search")}><Search className="size-5!" /></Button>
           <span className="contents max-md:hidden"><Suspense fallback={<span className="size-10" />}><LanguageMenu /></Suspense><ThemeMenu labels={theme} /></span>
-          {me && <><Tip label={t("pointsHint")}><Link href="/wallet" className="inline-flex h-10 items-center gap-1.5 rounded-md bg-elevated px-3 text-sm tabular transition-colors hover:bg-line md:px-3.5"><Gem className="size-4 text-accent" aria-hidden /><b className="font-semibold">{f.num(me.points)}</b><span className="text-muted max-md:sr-only">{t("points")}</span></Link></Tip>
-            {me.plan !== "free" && <Link href="/membership" className="gold-fill grid h-6.5 place-items-center rounded-sm px-2.5 font-display text-xs font-semibold max-md:hidden">{me.planName}</Link>}<NotificationsMenu /></>}
+          {me && <><Tip label={t("pointsHint")}><Link href="/wallet" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-elevated px-3 text-sm tabular transition-colors hover:bg-line md:px-3.5"><Gem className="size-4 text-accent" aria-hidden /><b className="font-semibold">{f.num(me.points)}</b><span className="text-muted max-md:sr-only">{t("points")}</span></Link></Tip>
+            {me.plan !== "free" && <Link href="/membership" className="sun-fill grid h-7 place-items-center rounded-full px-3 font-display text-xs font-semibold max-md:hidden">{me.planName}</Link>}<NotificationsMenu /></>}
           <AccountMenu />
         </header>
         <Notices />
@@ -202,7 +204,7 @@ function BottomNav({ onMenu }: { onMenu: () => void }) {
   return (
     <nav aria-label={t("quick")} className="fixed inset-x-0 bottom-0 z-40 border-t bg-sidebar pb-[env(safe-area-inset-bottom)] md:hidden"><ul className="grid grid-cols-[repeat(5,minmax(auto,1fr))]">
       <li><button type="button" onClick={onMenu} aria-haspopup="dialog" className={cn(item, "text-muted")}><MenuIcon className="size-5" aria-hidden />{t("menuTitle")}</button></li>
-      {([["home", "/", Home], ["allGames", "/games", Gamepad2], ["tournaments", "/tournaments", Trophy], ["profile", me ? `/player/${me.username}` : "/login", User]] as const).map(([k, h, I]) => { const on = is(h); return <li key={k}><Link href={h} aria-current={on ? "page" : undefined} className={cn(item, on ? "font-semibold text-accent" : "text-muted")}><I className="size-5" strokeWidth={on ? 2.5 : 2} aria-hidden /><span className="whitespace-nowrap">{t(k)}</span></Link></li>; })}
+      {([["home", "/lobby", Home], ["allGames", "/lobby/games", Gamepad2], ["tournaments", "/tournaments", Trophy], ["profile", me ? `/player/${me.username}` : "/login", User]] as const).map(([k, h, I]) => { const on = is(h); return <li key={k}><Link href={h} aria-current={on ? "page" : undefined} className={cn(item, on ? "font-semibold text-accent" : "text-muted")}><I className="size-5" strokeWidth={on ? 2.5 : 2} aria-hidden /><span className="whitespace-nowrap">{t(k)}</span></Link></li>; })}
     </ul></nav>
   );
 }
@@ -225,4 +227,4 @@ export function NeedsAccount({ children, title }: { children: ReactNode; title?:
   if (me) return children;
   return <BotState pose="wave" title={title ?? t("needAccount")} action={<><Button asChild size="sm"><Link href={`/login?next=${encodeURIComponent(path)}`}>{t("signIn")}</Link></Button><Button asChild variant="secondary" size="sm"><Link href="/register">{t("join")}</Link></Button></>}>{t("needAccountBody")}</BotState>;
 }
-export const PageHead = ({ title, lead, actions }: { title: ReactNode; lead?: ReactNode; actions?: ReactNode }) => <div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div className="min-w-0"><h1 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)]">{title}</h1>{lead && <p className="mt-2 max-w-[62ch] text-muted">{lead}</p>}</div>{actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}</div>;
+export const PageHead = ({ title, lead, actions }: { title: ReactNode; lead?: ReactNode; actions?: ReactNode }) => <div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div className="min-w-0"><h1 className="text-[clamp(2.1rem,1.5rem+2.2vw,3.5rem)] uppercase leading-[.95] rtl:text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] rtl:leading-snug">{title}</h1>{lead && <p className="mt-2 max-w-[62ch] text-muted">{lead}</p>}</div>{actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}</div>;

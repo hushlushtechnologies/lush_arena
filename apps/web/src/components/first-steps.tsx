@@ -21,7 +21,7 @@ export function FirstSteps({ steps }: { steps: Step[] }) {
       <div className="min-w-0 flex-1 pb-4 md:pb-5">
         <h2 id="steps" className="pe-10 text-lg">{t("title")}</h2><p className="mb-3 pe-10 text-sm text-muted">{t("lead", { done, total: steps.length })}</p>
         <ol className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">{steps.map((s) => {
-          const body = <><span className={cn("grid size-7 shrink-0 place-items-center rounded-full", s.done ? "bg-ok-soft text-ok" : s.id === next ? "gold-fill" : "bg-card text-muted")}>{s.done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />}</span><span className="min-w-0"><span className={cn("block text-sm font-medium", s.done && "text-muted")}>{t(s.id)}</span><span className="block text-[13px] text-muted">{s.done ? t("done") : t(`${s.id}Hint`)}</span></span></>;
+          const body = <><span className={cn("grid size-7 shrink-0 place-items-center rounded-full", s.done ? "bg-ok-soft text-ok" : s.id === next ? "sun-fill" : "bg-card text-muted")}>{s.done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />}</span><span className="min-w-0"><span className={cn("block text-sm font-medium", s.done && "text-muted")}>{t(s.id)}</span><span className="block text-[13px] text-muted">{s.done ? t("done") : t(`${s.id}Hint`)}</span></span></>;
           const box = "flex h-full items-center gap-3 rounded-lg bg-elevated p-3";
           return <li key={s.id}>{s.done ? <span className={box}>{body}</span> : <Link href={s.href} className={cn(box, "transition-colors hover:bg-line")}>{body}</Link>}</li>;
         })}</ol>

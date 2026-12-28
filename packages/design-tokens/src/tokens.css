@@ -1,79 +1,89 @@
 /* LUSH ARENA design tokens, version 0.2.0. Every colour in the product comes from here.
-   Three surface levels (bg, card, elevated) do the work that borders did in 0.1.0. */
+   Ice lavender, violet and near-black, with one yellow that means "play". The public website, the player area and the admin portal share them. */
 :root {
-  --lush-black: #080808;
-  --lush-gold: #d4af37;
-  --lush-champagne: #f5d98b;
-  --lush-deep-gold: #996515;
-  --lush-white: #faf9f6;
-  --lush-charcoal: #181818;
-  --gold-gradient: linear-gradient(135deg, #996515 0%, #d4af37 35%, #f5d98b 65%, #b8860b 100%);
+  --lush-ink: #150f26;
+  --lush-violet: #6a1bf0;
+  --lush-sun: #ffe23f;
+  --lush-pink: #ff4fa3;
+  --lush-ice: #e6e9f8;
+
+  /* The one filled colour for the main action, and the text on it */
+  --sun-fill: #ffe23f;
+  --on-sun: #150f26;
+  /* Strong quiet buttons: ink on light pages, white on dark ones */
+  --solid: #150f26;
+  --on-solid: #ffffff;
+
+  --mark-1: #6a1bf0;
+  --mark-2: #9a5bff;
 
   /* Light theme */
-  --bg: #faf9f6;
+  --bg: #eef0fb;
   --sidebar: #ffffff;
   --card: #ffffff;
-  --elevated: #f2efe8;
-  --line: #e5e1d8;
-  --line-strong: #cfc8b8;
-  --text: #181818;
-  --muted: #606060;
-  --field: #8c8474;
-  --tile-line: #e5e1d8; /* outline of quiet tiles: needed on ivory, invisible on black */
-  --accent: #8a5a11; /* Deep Gold, one step darker, so text passes 4.5:1 on tinted surfaces */
-  --accent-soft: #99651514;
-  --accent-line: #99651555;
-  --on-gold: #080808;
-  --ok: #15803d;
-  --bad: #c62828;
-  --warn: #8a4e00;
-  --info: #1d5fd1;
-  --ok-soft: #22c55e1f;
-  --bad-soft: #ef44441a;
-  --warn-soft: #f59e0b26;
+  --elevated: #e8eaf8;
+  --line: #d9dcef;
+  --line-strong: #b9bddb;
+  --text: #150f26;
+  --muted: #544e6b;
+  --field: #7d789a;
+  --tile-line: #d9dcef; /* outline of quiet tiles: needed on ice, invisible on night */
+  --accent: #6a1bf0;
+  --accent-soft: #6a1bf014;
+  --accent-line: #6a1bf055;
+  --ok: #0f6b35;
+  --bad: #bf1f2e;
+  --warn: #824a00;
+  --info: #1b55c0;
+  --ok-soft: #22c55e24;
+  --bad-soft: #ef444418;
+  --warn-soft: #f5a50b2b;
   --info-soft: #3b82f61a;
-  --shadow-card: 0 1px 2px #1818180d, 0 8px 24px -16px #18181826;
-  --shadow-pop: 0 12px 40px -12px #18181840;
-  --scrim: #18181880;
+  --shadow-card: 0 1px 2px #150f260a, 0 14px 34px -22px #3b1a8040;
+  --shadow-pop: 0 18px 50px -14px #2a126659;
+  --scrim: #150f2699;
   /* Chart series: validated for colour-vision deficiency on the card surface */
-  --chart-1: #996515;
-  --chart-2: #3b62c9;
-  --chart-3: #c0508f;
-  --chart-4: #17805a;
-  --chart-grid: #e5e1d8;
+  --chart-1: #6a1bf0;
+  --chart-2: #c47d00;
+  --chart-3: #a81266;
+  --chart-4: #0d9a76;
+  --chart-grid: #d9dcef;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #080808;
-  --sidebar: #101010;
-  --card: #141414;
-  --elevated: #202020;
-  --line: #2b2b2b;
-  --line-strong: #474747;
-  --text: #f5f5f5;
-  --muted: #a3a3a3;
-  --field: #707070;
+  --mark-1: #9a5bff;
+  --mark-2: #c9a8ff;
+  --solid: #f4f2ff;
+  --on-solid: #150f26;
+  --bg: #120c22;
+  --sidebar: #181030;
+  --card: #1c1433;
+  --elevated: #2a1f4b;
+  --line: #372b5e;
+  --line-strong: #54458a;
+  --text: #f4f2ff;
+  --muted: #b5acd0;
+  --field: #8579ab;
   --tile-line: transparent;
-  --accent: #d4af37;
-  --accent-soft: #d4af371a;
-  --accent-line: #d4af3759;
-  --on-gold: #080808;
+  --accent: #b795ff;
+  --accent-soft: #b795ff1f;
+  --accent-line: #b795ff59;
   --ok: #4ade80;
-  --bad: #f87171;
-  --warn: #fbbf24;
-  --info: #7cb0ff;
+  --bad: #ff8a8a;
+  --warn: #ffc53d;
+  --info: #8ab8ff;
   --ok-soft: #22c55e24;
   --bad-soft: #ef444426;
   --warn-soft: #f59e0b24;
   --info-soft: #3b82f626;
-  --shadow-card: 0 1px 0 #ffffff08 inset, 0 12px 32px -20px #000;
-  --shadow-pop: 0 20px 60px -16px #000;
-  --scrim: #000000b3;
-  --chart-1: #b8860b;
-  --chart-2: #5b8fe8;
-  --chart-3: #c04f7c;
-  --chart-4: #35b39a;
-  --chart-grid: #262626;
+  --shadow-card: 0 1px 0 #ffffff0a inset, 0 14px 34px -20px #05020d;
+  --shadow-pop: 0 22px 60px -16px #05020d;
+  --scrim: #0a0616c7;
+  --chart-1: #8f63f5;
+  --chart-2: #d08a1c;
+  --chart-3: #b83578;
+  --chart-4: #2bb58e;
+  --chart-grid: #2f2450;
   color-scheme: dark;
 }

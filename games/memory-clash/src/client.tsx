@@ -26,7 +26,7 @@ function View({ runner, t, live }: ViewProps<MemoryState>) {
   useEffect(() => { if (s.pairs || s.misses) sound.play(s.streak ? "good" : "bad"); /* one sound per resolved pair */ }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="mx-auto p-4" style={{ width: `min(100%, calc((var(--play, 66dvh) - 24px) * ${(s.cols / s.rows).toFixed(3)}), ${s.cols * 128}px)` }}>
-      <svg width="0" height="0" className="absolute" aria-hidden><defs><pattern id={pattern} width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h14v14H0Z" fill="#073b2b" /><path d="M0 7h14M7 0v14" stroke="#f5d98b" strokeOpacity=".22" /></pattern></defs></svg>
+      <svg width="0" height="0" className="absolute" aria-hidden><defs><pattern id={pattern} width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h14v14H0Z" fill="#7a2bf2" /><circle cx="7" cy="7" r="2.1" fill="#fff" fillOpacity=".28" /></pattern></defs></svg>
       <div dir="ltr" role="group" aria-label={t("memory.board")} onKeyDown={gridKeys(s.cols)} className="grid gap-2 [perspective:900px]" style={{ gridTemplateColumns: `repeat(${s.cols}, 1fr)` }}>
         {s.deck.map((d, i) => {
           const up = s.matched[i] || s.open.includes(i);
@@ -34,9 +34,9 @@ function View({ runner, t, live }: ViewProps<MemoryState>) {
           return (
             <button key={i} type="button" data-cell aria-label={up ? t("memory.up", { n: i + 1, face: t(`memory.faces.${glyph.id}`) }) : t("memory.down", { n: i + 1 })} aria-disabled={!live || up}
               onClick={() => { if (live && !up) { sound.play("tap"); send(runner, i); } }}
-              className={`relative aspect-square rounded-md outline-none transition-transform duration-300 [transform-style:preserve-3d] focus-visible:ring-3 focus-visible:ring-champagne ${up ? "[transform:rotateY(180deg)]" : "cursor-pointer hover:-translate-y-0.5"}`}>
-              <span className="absolute inset-0 overflow-hidden rounded-md border-[3px] border-[#fbf5e6] shadow-[0_3px_0_#00000059] [backface-visibility:hidden] md:border-4"><svg className="size-full" aria-hidden><rect width="100%" height="100%" fill={`url(#${pattern})`} /></svg></span>
-              <span className={`absolute inset-0 grid place-items-center rounded-md border-[3px] shadow-[0_3px_0_#00000059] [backface-visibility:hidden] md:border-4 [transform:rotateY(180deg)] ${s.matched[i] ? "border-[#f5d98b] bg-[#e0b53c] text-[#0a3a2a]" : "border-[#e0b53c] bg-[#fbf5e6] text-[#07694a]"}`}>
+              className={`relative aspect-square rounded-lg outline-none transition-transform duration-300 [transform-style:preserve-3d] focus-visible:ring-3 focus-visible:ring-sun ${up ? "[transform:rotateY(180deg)]" : "cursor-pointer hover:-translate-y-0.5"}`}>
+              <span className="absolute inset-0 overflow-hidden rounded-lg border-[3px] border-white shadow-[0_4px_0_#0d0820] [backface-visibility:hidden] md:border-4"><svg className="size-full" aria-hidden><rect width="100%" height="100%" fill={`url(#${pattern})`} /></svg><svg viewBox="0 0 48 48" className="absolute inset-0 m-auto w-[46%]" fill="none" stroke="#ffdf3a" strokeWidth="4" strokeLinecap="round" aria-hidden><path d="M17.500 42.200A20 20 0 1 1 30.500 42.200" /><path d="M24 16.500 30 24l-6 13-6-13Z" fill="#ffdf3a" stroke="none" /></svg></span>
+              <span className={`absolute inset-0 grid place-items-center rounded-lg border-[3px] shadow-[0_4px_0_#0d0820] [backface-visibility:hidden] md:border-4 [transform:rotateY(180deg)] ${s.matched[i] ? "border-[#fff3a8] bg-[#ffdf3a] text-[#150f26]" : "border-[#b79bff] bg-white text-[#6a1bf0]"}`}>
                 {up && <svg viewBox="0 0 48 48" className="w-[62%]" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden>{glyph.art}</svg>}
               </span>
             </button>

@@ -1,5 +1,7 @@
 # Game art direction
 
+> **Older look.** Since 28 December 2026 the application uses the colours, toys, worlds and characters of concept A. Current files: [asset-list.md](asset-list.md), current rules: [design-system.md](design-system.md). This page stays for the ideas behind each game. "In the site" below means the earlier pictures.
+
 **Idea: polished toys on a coloured stage.** Each game is a few solid objects with soft edges, made of the same materials: gold, ivory, black lacquer and one strong colour. Gold appears in every picture, so different colours still look like one family.
 
 ## Rules

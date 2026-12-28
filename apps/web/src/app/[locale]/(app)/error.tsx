@@ -8,5 +8,5 @@ export default function PageError({ error, reset }: { error: Error; reset: () =>
   const t = useTranslations("errorPage");
   const router = useRouter();
   useEffect(() => { console.error(error); }, [error]);
-  return <BotState alert pose="oops" heading="h1" title={t("title")} action={<><Button onClick={() => { router.refresh(); reset(); }}>{t("retry")}</Button><Button asChild variant="secondary"><Link href="/">{t("home")}</Link></Button></>}>{t("body")}</BotState>;
+  return <BotState alert pose="oops" heading="h1" title={t("title")} action={<><Button onClick={() => { router.refresh(); reset(); }}>{t("retry")}</Button><Button asChild variant="secondary"><Link href="/lobby">{t("home")}</Link></Button></>}>{t("body")}</BotState>;
 }

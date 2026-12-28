@@ -27,8 +27,8 @@ export function FavouriteButton({ game, labelled, className }: { game: Pick<Game
     void qc.invalidateQueries({ queryKey: ["/auth/me"] });
   };
   return labelled
-    ? <Button variant="secondary" onClick={flip} aria-pressed={on} className={className}><Heart className={on ? "fill-accent text-accent" : ""} />{on ? t("saved") : t("save")}</Button>
-    : <button type="button" onClick={flip} aria-pressed={on} aria-label={t("favourite", { name: game.name })} className={cn("grid size-10 place-items-center rounded-md bg-lacquer/70 text-champagne backdrop-blur-sm hover:bg-lacquer", className)}><Heart className={cn("size-[18px]", on && "fill-current")} /></button>;
+    ? <Button variant="secondary" onClick={flip} aria-pressed={on} className={className}><Heart className={on ? "fill-current" : ""} />{on ? t("saved") : t("save")}</Button>
+    : <button type="button" onClick={flip} aria-pressed={on} aria-label={t("favourite", { name: game.name })} className={cn("grid size-10 place-items-center rounded-md bg-night/70 text-sun backdrop-blur-sm hover:bg-night", className)}><Heart className={cn("size-[18px]", on && "fill-current")} /></button>;
 }
 export const GameMeta = ({ game, className }: { game: Game; className?: string }) => {
   const t = useTranslations("games");

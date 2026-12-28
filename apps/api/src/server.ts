@@ -3,6 +3,7 @@ import { NestFactory } from "@nestjs/core";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import helmet from "helmet";
+import type { Server } from "node:http";
 import { AppModule } from "./app.module";
 import { config } from "./config";
 import { Db } from "./db/database";
@@ -11,6 +12,10 @@ export async function createApp() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: ["error", "warn", "log"], abortOnError: false });
   app.set("trust proxy", "loopback");
   app.disable("x-powered-by");
+  // The sites reuse their connections. Node closes a quiet one after 5 seconds, sometimes at the very moment a request arrives on it. A minute is longer than any site or host waits.
+  const http = app.getHttpServer() as Server;
+  http.keepAliveTimeout = 65_000;
+  http.headersTimeout = 70_000;
   app.useBodyParser("json", { limit: "400kb" });
   app.use(helmet({ contentSecurityPolicy: config.production ? undefined : false }));
   const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle("LUSH ARENA API").setVersion("0.1.0").setDescription("Free-play entertainment platform. Virtual points have no monetary value. Real-time events are described in docs/api.md.").addCookieAuth("la_session").build());

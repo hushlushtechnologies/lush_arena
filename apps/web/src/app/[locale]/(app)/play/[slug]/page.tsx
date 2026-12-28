@@ -15,6 +15,6 @@ export default async function PlayPage({ params, searchParams }: P) {
   const { game } = await get<{ game: Game }>(`/games/${slug}`);
   const wanted = Number(level);
   const start = (wanted === 1 || wanted === 2 || wanted === 3 ? wanted : { easy: 1, medium: 2, hard: 3 }[game.difficulty]) as Difficulty;
-  if (!game.playable) return <BotState pose="sleep" heading="h1" title={t("notOpen", { name: game.name })} action={<Button asChild size="sm"><Link href="/games?available=1">{t("seeOpen")}</Link></Button>}>{t("notOpenHint")}</BotState>;
+  if (!game.playable) return <BotState pose="sleep" heading="h1" title={t("notOpen", { name: game.name })} action={<Button asChild size="sm"><Link href="/lobby/games?available=1">{t("seeOpen")}</Link></Button>}>{t("notOpenHint")}</BotState>;
   return <div className="mx-auto max-w-[1160px]"><Solo game={game} level={start} /><p className="mt-3 text-center text-sm text-muted max-md:px-3">{t(`controls.${game.id}` as never)}</p></div>;
 }

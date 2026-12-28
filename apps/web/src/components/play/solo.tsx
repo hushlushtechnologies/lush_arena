@@ -11,8 +11,8 @@ import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { api, useErrorText, useMe, type ApiFailure } from "@/lib/api";
 import { useFmt } from "@/lib/format";
 import { iconOf } from "@/lib/icons";
+import { CoverArt } from "../art";
 import { BotFailure } from "../bot";
-import { CoverArt } from "../cover";
 import { useGameClient } from "./clients";
 import { Clock, Countdown, Marks, MatchScreen, Offline, ResultCard, Steps, useFullScreen, useGo, type Side } from "./match";
 import { gameStats, Stage, type Live } from "./stage";
@@ -56,18 +56,18 @@ export function Solo({ game, level }: { game: Game; level: Difficulty }) {
     } catch (e) { await settle; set({ k: "done", ...round, result: null, error: text(e), retry: (e as ApiFailure).code === "offline" }); }
   };
   const levelName = g((["easy", "medium", "hard"] as const)[difficulty - 1]!);
-  const frame = { game, screen, sub: xo || phase.k !== "idle" ? levelName : undefined, status: me ? <Offline /> : undefined, leave: { ask: phase.k === "playing" ? { title: t("askSolo.title"), body: t("askSolo.body"), action: t("askSolo.action") } : null, onLeave: (to?: string) => (to ? go(to) : router.push(`/games/${game.slug}`)) } };
+  const frame = { game, screen, sub: xo || phase.k !== "idle" ? levelName : undefined, status: me ? <Offline /> : undefined, leave: { ask: phase.k === "playing" ? { title: t("askSolo.title"), body: t("askSolo.body"), action: t("askSolo.action") } : null, onLeave: (to?: string) => (to ? go(to) : router.push(`/lobby/games/${game.slug}`)) } };
   if (failed) return <MatchScreen {...frame} plain><BotFailure bare heading="h2" className="text-white [&_p]:text-white/85" title={t("loadFailed")} message={t("loadFailedHint")} retry={retry} retryLabel={t("retry")} /></MatchScreen>;
   const levels = <Segmented label={t("level")} value={String(difficulty)} onChange={(v) => setDifficulty(Number(v) as Difficulty)} items={[{ value: "1", label: g("easy") }, { value: "2", label: g("medium") }, { value: "3", label: g("hard") }]} />;
   if (phase.k === "idle") return (
     <MatchScreen {...frame} plain>
-      <div className="relative isolate grid size-full content-center overflow-hidden md:content-center">
-        <div className="absolute inset-x-0 top-0 -z-10 h-56 [mask-image:linear-gradient(#000_55%,transparent)] md:inset-y-0 md:start-auto md:end-0 md:h-full md:w-[min(56%,520px)] md:[mask-image:linear-gradient(to_right,transparent,#0000001a_12%,#00000066_28%,#000_55%)] md:rtl:[mask-image:linear-gradient(to_left,transparent,#0000001a_12%,#00000066_28%,#000_55%)]"><CoverArt artwork={game.artwork} eager className="object-[50%_88%]" /></div>
-        <div className="p-4 pb-6 pt-52 md:max-w-[58%] md:p-9">
-          <h2 className="text-2xl md:text-[28px]">{t("ready")}</h2><p className="mt-1.5 max-w-[44ch] text-[15px] font-medium">{game.short}</p>
-          <Steps text={game.instructions} className="mt-5 max-w-[52ch] [&_span:first-child]:bg-black/45 [&_span:first-child]:text-champagne" />
+      <div className="grid size-full items-center gap-x-6 p-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:p-8">
+        <div className="cut-tile relative h-44 overflow-hidden md:order-2 md:aspect-square md:h-auto md:max-h-full md:w-full md:max-w-[440px] md:justify-self-end"><CoverArt artwork={game.artwork} eager sizes="(max-width: 700px) 150px, 440px" className="max-md:[&>img:last-child]:w-auto max-md:[&>img:last-child]:h-[92%]" /></div>
+        <div className="py-5 md:order-1 md:py-0">
+          <h2 className="text-[34px] uppercase leading-none md:text-[52px] rtl:text-[28px] rtl:leading-snug md:rtl:text-[38px]">{t("ready")}</h2><p className="mt-2.5 max-w-[44ch] text-[15px] font-medium">{game.short}</p>
+          <Steps text={game.instructions} className="mt-5 max-w-[52ch] [&_span:first-child]:bg-white/12 [&_span:first-child]:text-sun" />
           <div className="mt-6">{levels}</div>
-          {phase.error && <p role="alert" className="mt-4 max-w-[46ch] rounded-md bg-black/70 px-3 py-2 text-sm">{phase.error}</p>}
+          {phase.error && <p role="alert" className="mt-4 max-w-[46ch] rounded-md bg-black/50 px-3 py-2 text-sm">{phase.error}</p>}
           <Button size="lg" className="mt-4 w-full max-w-60" loading={busy || !client} onClick={start}><Play className="fill-current" />{t("start")}</Button>
           {!me && <p className="mt-3 text-sm">{t("guest")} <Link href={`/login?next=${encodeURIComponent(path)}`} className="font-medium underline underline-offset-4">{t("guestCta")}</Link></p>}
         </div>
@@ -88,10 +88,10 @@ export function Solo({ game, level }: { game: Game; level: Difficulty }) {
               title={outcome ? t(outcome === "win" ? "youWon" : outcome === "draw" ? "draw" : "youLost") : r?.personalBest ? t("personalBest") : t("finished")}
               value={f.num(r?.score ?? phase.runner.score)} valueLabel={r ? t("result") : done.error ? t(done.retry ? "result" : "notSaved") : t("practiceScore")}
               actions={<>{done.retry ? <Button autoFocus onClick={() => void submit(round, phase.runner.log, 0)}><RotateCcw />{t("sendAgain")}</Button> : <Button autoFocus loading={busy} onClick={start}><RotateCcw />{t("again")}</Button>}{done.retry ? <Button variant="secondary" loading={busy} onClick={start}>{t("again")}</Button> : game.modes.includes("multiplayer") && <Link href={`/multiplayer?game=${game.id}`} className={cn(buttonVariants({ variant: "secondary" }))}><Swords />{t("withOthers")}</Link>}</>}>
-              {r && <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted max-md:justify-center"><span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-4 text-ok" aria-hidden />{t("verified")}</span>{r.pointsEarned > 0 && <Badge tone="gold"><Gem />{t("pointsEarned", { n: r.pointsEarned })}</Badge>}{outcome && r.personalBest && <Badge tone="gold">{t("personalBest")}</Badge>}{!r.personalBest && r.previousBest > 0 && <span>{t("bestSoFar", { n: f.num(r.previousBest) })}</span>}</p>}
+              {r && <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-muted max-md:justify-center"><span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-4 text-ok" aria-hidden />{t("verified")}</span>{r.pointsEarned > 0 && <Badge tone="sun"><Gem />{t("pointsEarned", { n: r.pointsEarned })}</Badge>}{outcome && r.personalBest && <Badge tone="sun">{t("personalBest")}</Badge>}{!r.personalBest && r.previousBest > 0 && <span>{t("bestSoFar", { n: f.num(r.previousBest) })}</span>}</p>}
               {done.error && <p role="alert" className="mt-3 text-sm text-bad">{done.retry ? <>{t("notSent")} {t("notSentHint")}</> : done.error}</p>}
               {!xo && <dl className="mt-4 grid grid-cols-3 gap-x-3 gap-y-2.5 rounded-lg bg-elevated px-4 py-3 text-start">{gameStats(stats).slice(0, 6).map(([k, v]) => <div key={k} className="flex flex-col-reverse justify-end"><dt className="text-xs text-muted">{t(`stats.${k}` as never)}</dt><dd className="font-display text-lg font-semibold tabular">{f.num(v)}</dd></div>)}</dl>}
-              {r && r.achievements.length > 0 && <ul className="mt-3 space-y-2">{r.achievements.map((a) => { const I = iconOf(a.icon); return <li key={a.id} className="flex items-center gap-3 rounded-lg bg-elevated px-3 py-2 text-start"><span className="gold-fill grid size-9 shrink-0 place-items-center rounded-md"><I className="size-5" strokeWidth={1.75} aria-hidden /></span><span><span className="block text-xs text-muted">{t("unlocked")}</span><span className="font-medium">{a.name}</span></span></li>; })}</ul>}
+              {r && r.achievements.length > 0 && <ul className="mt-3 space-y-2">{r.achievements.map((a) => { const I = iconOf(a.icon); return <li key={a.id} className="flex items-center gap-3 rounded-lg bg-elevated px-3 py-2 text-start"><span className="sun-fill grid size-9 shrink-0 place-items-center rounded-md"><I className="size-5" strokeWidth={1.75} aria-hidden /></span><span><span className="block text-xs text-muted">{t("unlocked")}</span><span className="font-medium">{a.name}</span></span></li>; })}</ul>}
               <div className="mt-4">{levels}</div>
               {!me && <p className="mt-3 text-sm text-muted">{t("guestDone")} <Link href="/register" className="font-medium text-accent underline underline-offset-4">{t("guestJoin")}</Link></p>}
             </ResultCard>)}>

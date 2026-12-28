@@ -8,7 +8,7 @@ import { CoverRail, GameCover } from "./cover";
 import { Rail } from "./games";
 
 const isIn = (g: CoverGame, c: string) => c === "all" || (c === "multiplayer" ? g.modes.includes("multiplayer") : c === "practice" ? g.modes.includes("solo") : g.category === c || g.alsoIn.includes(c));
-const hrefOf = (c: string, open: boolean) => { const q = new URLSearchParams(c === "all" ? {} : c === "multiplayer" ? { mode: "multiplayer" } : c === "practice" ? { mode: "solo" } : { category: c }); if (open) q.set("available", "1"); return `/games${q.size ? `?${q}` : ""}`; };
+const hrefOf = (c: string, open: boolean) => { const q = new URLSearchParams(c === "all" ? {} : c === "multiplayer" ? { mode: "multiplayer" } : c === "practice" ? { mode: "solo" } : { category: c }); if (open) q.set("available", "1"); return `/lobby/games${q.size ? `?${q}` : ""}`; };
 
 /** Category bar and the two rows it filters. The choice lives in the address, so Back returns to the same view. */
 export function Lobby({ games, categories }: { games: CoverGame[]; categories: Category[] }) {

@@ -1,6 +1,6 @@
 # Public website: requirements
 
-**State: proposed. Nothing of this is in the running application.** Three concepts can be opened in a browser, see [the preview folder](../design/v0.2.0/public-website/README.md). Building starts after you choose one.
+**State: built on 28 December 2026** in the application, from concept A. It runs on this PC only. The last section says what was checked.
 
 ## Purpose
 A visitor should understand in ten seconds that this is a game studio with its own characters, find a game, and want to play it. Browsing needs no account.
@@ -13,7 +13,7 @@ A visitor should understand in ten seconds that this is a game studio with its o
 - No text inside pictures.
 
 ## One application or two?
-**Suggestion: one application, with a separate area for the public site.** It lives in the existing player site as its own route group with its own frame, header, footer and styles.
+**Decided: one application, with a separate area for the public site.** It lives in the existing player site as its own route group with its own frame, header, footer and styles.
 
 | | Own area in the player site (suggested) | Separate application |
 | --- | --- | --- |
@@ -25,18 +25,18 @@ A visitor should understand in ten seconds that this is a game studio with its o
 
 ## Addresses
 
-| Address | Today | Proposed |
+| Address | Before | Now |
 | --- | --- | --- |
-| `/` | Portal home for everyone | Public home page. Signed-in players go to the lobby |
+| `/` | Portal home for everyone | Public home page, also for signed-in players. Their button is Enter the Arena |
 | `/games`, `/games/[game]` | Portal catalogue and details | Public library and introduction pages, also for search engines |
 | `/characters`, `/about` | – | New public pages |
 | `/lobby`, `/lobby/games`, `/lobby/games/[game]` | – | Portal home, catalogue and details, moved from the addresses above |
 | All other addresses | Portal, sign-in, legal | Unchanged |
 
-Three pages move. Their tests and links move with them. This changes the structure, so it needs your yes.
+Three pages moved, and their tests and links with them. An old link such as `/games/xo-clash` now opens the public introduction of that game.
 
 ## Header
-Logo, then Home, Games, LUSH Originals, Characters, How to play, Membership and About. On the right: language, Sign in, Enter the Arena. It gets lower while scrolling and stays visible. Below 1100 px the links are in a drawer that can be closed with the Escape key, a button or a tap outside.
+Logo and the pages, then language. **Signed out: Sign in and Join. Signed in: only Enter the Arena.** The header stays visible while scrolling. On small screens the links are in a menu that closes with the Escape key, a button or a tap outside.
 
 ## Home page: all 14 sections
 
@@ -73,7 +73,7 @@ Logo, then Home, Games, LUSH Originals, Characters, How to play, Membership and 
 1. Signed in: the game opens.
 2. Not signed in: the sign-in page opens and remembers the game. After sign-in or registration the player lands in that game.
 
-**Your decision.** Guests can practise today without an account. Your new text sends them to sign-in. My suggestion is to do both: the sign-in page opens, with "Practise as a guest" as a quiet third choice. It keeps a working feature and the shortest way to a first round.
+Guests can still practise without an account. "Practise as a guest" is the quiet third choice on the sign-in page.
 
 ## Limits for speed
 
@@ -89,8 +89,11 @@ Logo, then Home, Games, LUSH Originals, Characters, How to play, Membership and 
 Weak devices, "save data" and "reduce motion" get a still picture instead of 3D.
 
 ## Finished when
-- All 14 sections and 19 introduction pages work in both languages from 360 to 1920 px.
-- Keyboard and screen-reader checks pass, and the automatic accessibility scan is clean (WCAG 2.2 AA).
-- The limits above are measured, not assumed.
-- Play brings a new player to the game they chose.
-- All tests that exist today still pass.
+
+| Point | State |
+| --- | --- |
+| All sections and 19 introduction pages work in both languages from 360 to 1920 px | Done |
+| Keyboard works, automatic accessibility scan is clean (WCAG 2.2 AA) | Done in Edge. A real screen reader was not tried |
+| The limits above are measured | Done: pictures 445 KB, program 174 KB, layout movement 0.000, largest picture after 1.0 s on this PC. Not measured on a phone network |
+| Play brings a new player to the game they chose | Done, with a browser test |
+| All earlier tests pass | See [testing-report.md](testing-report.md) |

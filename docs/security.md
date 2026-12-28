@@ -25,13 +25,14 @@
 | Uploaded models and pictures | Type and size are checked on the server. SVG files are not accepted |
 | Unity | Gets a short-lived match ticket, never a session or a Supabase key |
 
-None of these is built yet.
+Only the return to a game is built, with a browser test that tries crafted addresses. The others are planned.
 
 ## Before going live
 1. Serve over HTTPS and set `NODE_ENV=production`. This removes the local mailbox, demo sign-in and API explorer, and makes cookies Secure.
-2. Start from an empty database with `SEED_DEMO_DATA=false`.
+2. Start from an empty database. Sample accounts with published passwords can't load when `NODE_ENV=production`, whatever `SEED_DEMO_DATA` says.
 3. Require two-step sign-in for staff. It is available but not enforced.
 4. Put keys in the host's secret store. The repository contains none.
 5. Move the in-memory rate limiter to a shared store if there is more than one API process.
 6. When an email provider is connected, stop keeping message bodies in `email_outbox`: they contain codes.
-7. Commission an outside penetration test.
+7. Pass on the visitor's real address behind a proxy, protected by a secret, so limits count people and not the proxy. See [deployment.md](deployment.md).
+8. Commission an outside penetration test.

@@ -12,7 +12,9 @@ export async function get<T>(path: string, params: Record<string, string | undef
   const q = new URLSearchParams({ locale });
   for (const [k, v] of Object.entries(params)) if (v) q.set(k, v);
   const session = jar.get("la_session");
-  const r = await fetch(`${API_URL}${path}?${q}`, { cache: "no-store", headers: session ? { cookie: `la_session=${session.value}` } : {} });
+  const ask = () => fetch(`${API_URL}${path}?${q}`, { cache: "no-store", headers: session ? { cookie: `la_session=${session.value}` } : {} });
+  // Reading changes nothing, so a connection that broke is tried once more. An answer from the API, also a bad one, is never repeated.
+  const r = await ask().catch(async () => { await new Promise((go) => setTimeout(go, 150)); return ask(); });
   if (r.status === 404) notFound();
   if (!r.ok) throw new Error(`API ${r.status} on ${path}`);
   const text = await r.text();

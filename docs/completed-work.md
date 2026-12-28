@@ -1,18 +1,32 @@
 # Completed work
 
-LUSH ARENA by Hush Lush Technologies. State on 26 December 2026, version 0.1.0 plus the Supabase connection and the new home page of 0.2.0.
+LUSH ARENA by Hush Lush Technologies. State on 28 December 2026, version 0.2.0 in work.
 
 This file says what exists today. What is left is in [pending-work.md](pending-work.md). Both can be read without the code.
 
 ## In short
-- A free-play gaming site in English and Arabic, with six playable games, solo and against other people.
+- A public website in English and Arabic with six original characters, live 3D and an introduction page for all 19 games.
+- A free-play gaming area behind it, with six playable games, solo and against other people.
 - An admin portal with 42 modules and 13 staff roles.
 - Accounts and data are stored in a real Supabase project in Ireland.
-- It runs on one PC. It is not online yet, and outside players can't join yet.
+- Website, player area and admin portal have one look and run at the same time with one command.
+- It runs on one PC. It is not online yet, and outside players can't join yet. The plan for GitHub and a demo link is in [deployment.md](deployment.md).
 
 **No real money.** There are no deposits, wagers, cash prizes or payouts, and no switch to turn them on. Points are virtual: they can't be bought, sent, sold or redeemed.
 
-## Player site
+## Public website (new on 28 December 2026)
+
+| Area | What works |
+| --- | --- |
+| Home page | Walk past the hero with live 3D, playable games, the three LUSH Originals as worlds, characters that turn and move, how it works, playing together, plans, coming games, questions |
+| Games | All 19 games with search and categories. Each has an introduction page. The six playable ones show a picture of a real round, the other 13 say Coming soon and have no Play button |
+| Characters, About | Own pages |
+| LUX | Suggests games for a mood. Fixed rules from the real game list, no AI service |
+| Way in | Signed out: Sign in and Join. Signed in: Enter the Arena. Play remembers the game through sign-in and registration. Guests can practise |
+| Calm mode | One button stops all permanent movement. Devices that ask for less motion get still pictures |
+| Search engines | Told to stay away until the owner opens the site (`SITE_PUBLIC=true`) |
+
+## Player area
 
 | Area | What works |
 | --- | --- |
@@ -27,7 +41,7 @@ This file says what exists today. What is left is in [pending-work.md](pending-w
 | Social | Friends, requests, groups, block, report |
 | Help | FAQs, support tickets, conversation with staff |
 | Play limits | Daily limit, breaks, self-exclusion |
-| Look and language | English, Arabic (right to left), light, dark (default) and system themes |
+| Look and language | English, Arabic (right to left), light (default), dark and system themes |
 
 ## Games
 
@@ -81,7 +95,9 @@ The full list is in [security.md](security.md).
 - Interface audit and comparison: [ui-ux-audit.md](ui-ux-audit.md). Plan: [redesign-plan.md](redesign-plan.md).
 - Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. Direction C was chosen on 25 December 2026.
 
-## New in 0.2.0 so far (phases 2C to 2F)
+## New in 0.2.0, first part (phases 2C to 2F)
+The functions below are in use. Their black and gold look, the pictures and LUSH Bot were replaced on 28 December 2026.
+
 Built and tested on this PC. **Phase 2F, the admin portal, is also checked with the real Super Admin account and waits for the owner's review.**
 
 | Part | What is there |
@@ -138,13 +154,27 @@ The owner approved the characters. Still a preview: **the running application wa
 | PIXEL | An own puzzle with twelve sides, a corrected coat, new pictures from all sides |
 | Checks | See [testing-report.md](testing-report.md) |
 
-## Tests, 26 December 2026
+## Next generation, phases 2C, 2F and 2G, the look (28 December 2026)
+The approved look is now in the running application. Accounts, records, rules, scores and permissions did not change.
+
+| Part | What is there |
+| --- | --- |
+| Public website | See above. It replaces the previews |
+| Player area | Lobby at `/lobby`, all other pages at their old addresses, new colours, type, covers and characters |
+| Six games | New colours and pieces on the field. The rules in `logic.ts` were not touched |
+| Admin portal | All 42 modules in the new colours and type. Functions, roles and reasons as before. Still in English only |
+| One start | `start.cmd` or `npm run dev` starts everything, `npm run status` shows what runs |
+| Ready for a host | Region Dublin for Vercel, search engines blocked, sample accounts can never load online |
+
+**Not part of this step:** the larger ideas of the plan for lobby, profile and match scenes (points 13 and 14 of [next-generation-plan.md](next-generation-plan.md)), and the portal in Arabic.
+
+## Tests, 28 December 2026
 
 | Test | Result |
 | --- | --- |
 | Type checks in every package | Clean |
-| Unit and integration tests | 86 passed, 1 skipped (it needs a separate PostgreSQL server) |
-| Browser tests in Microsoft Edge, including accessibility in both themes | 25 of 25 passed |
+| Unit and integration tests | 83 passed, 1 skipped (needs a separate PostgreSQL server) |
+| Browser tests in Microsoft Edge, including accessibility in both themes | 41 of 41 passed |
 | `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
 
 **Not tested:** a match between two players on Supabase, changes made in the portal on the live data, real phones, Safari, Firefox, screen readers, and many players at once.
@@ -157,7 +187,7 @@ The owner approved the characters. Still a preview: **the running application wa
 | API and live rooms | NestJS 12, Socket.IO 4 |
 | Database and accounts | Supabase (PostgreSQL). The demo copy uses an embedded PostgreSQL. |
 | Games | One package each: rules shared by browser and server, screen separate |
-| Size | 26 player pages, 109 API operations, 64 tables, 6 database migrations |
+| Size | 5 kinds of website pages with 19 game introductions, 26 player pages, 109 API operations, 64 tables, 6 database migrations |
 
 ## Decisions already made
 
@@ -176,6 +206,7 @@ Double-click `start.cmd`, or run `npm run dev`.
 
 | Open | Address |
 | --- | --- |
-| Player site | http://localhost:3000 |
+| Website | http://localhost:3000 |
+| Player area | http://localhost:3000/lobby |
 | Admin portal | http://localhost:3001 |
 | Local mailbox, where sign-up codes arrive | http://localhost:3000/mailbox |

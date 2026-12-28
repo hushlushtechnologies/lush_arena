@@ -1,6 +1,6 @@
 # LUSH ARENA V0.2.0, next generation: plan
 
-26 to 28 December 2026. Phase 2A: audit, study of the reference sites, creative direction. **Nothing in the running application was changed for it.** The next phase starts after you have chosen a direction.
+26 to 28 December 2026. Written in phase 2A as a plan. **Since 28 December the look of concept A is in the running application:** public website, player area, six games and admin portal. What is built is in [completed-work.md](completed-work.md), what is open in [pending-work.md](pending-work.md).
 
 The numbers follow the 25 points of your prompt. The phase letters are the new ones, see point 22.
 
@@ -132,13 +132,13 @@ The letters are new. In older documents 2A to 2J meant something else.
 | --- | --- | --- |
 | **2A** | Audit and study | This document. **Done** |
 | 2B | Creative direction | **Done.** Concept A and the characters are approved. Open: a name for RAIDEN |
-| 2C | Public website | All pages in the real application |
+| 2C | Public website | **Built.** Waits for your review |
 | 2D | Characters | **Website models done,** with four movements. More movements with the games that need them |
-| 2E | LUX as companion | Fixed rules in website and portal |
-| 2F | Player portal | New lobby, game pages, profile |
-| 2G | Six games | New look, same rules |
+| 2E | LUX as companion | Fixed rules on the website are **done**. Open: player area |
+| 2F | Player area | **New look done.** Open: the larger ideas of point 14 |
+| 2G | Six games | **New colours and pieces done.** Open: places and reacting characters of point 13 |
 | 2H | HUNT, ESCAPE, CLASH | Unity test, then one game after the other |
-| 2I | Admin portal | Arabic, artwork management |
+| 2I | Admin portal | **New look done.** Open: Arabic, artwork management |
 | 2J | Tests and going online | Your separate yes |
 
 2D and 2H can run beside the others. Nothing goes online before 2J.
@@ -179,8 +179,8 @@ My own working time, roughly. Your reviews, artists, lawyers and testers come on
 | 1 | Which concept: A, B, C or a mix? | **Answered: A, redrawn** |
 | 2 | Are the six new characters approved as a direction? | **Answered: yes, 28 December 2026** |
 | 3 | A new name for RAIDEN? | RAYAN or KASHIF |
-| 4 | May guests still practise without an account? | Yes, as a quiet option on the sign-in page |
-| 5 | Public site inside the player application, with new addresses? | Yes |
+| 4 | May guests still practise without an account? | **Done as suggested:** a quiet option on the sign-in page |
+| 5 | Public site inside the player application, with new addresses? | **Answered: yes, built** |
 | 6 | Install Blender? | **Answered: yes, done** |
 | 7 | An artist for the four human characters? | Yes, after LUX is done |
 | 8 | Install Unity and create an account? | Later, before phase 2H |
@@ -189,4 +189,4 @@ My own working time, roughly. Your reviews, artists, lawyers and testers come on
 | 11 | AI service for LUX? | Decide after phase 2E |
 | 12 | Lawyer for names, looks and Block Battle? | Yes, before anything is public |
 
-Only number 2 to 5 are needed now.
+Only number 3 is needed now.

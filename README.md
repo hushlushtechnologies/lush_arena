@@ -8,7 +8,7 @@ There is no real money here: no deposits, wagers, prizes or payouts. Points are 
 
 You need [Node.js 22 or later](https://nodejs.org). Nothing else: no Docker, database or account.
 
-**Windows:** double-click `start.cmd`. It installs what is missing, starts everything and opens the site.
+**Windows:** double-click `start.cmd`. It installs what is missing, starts all three applications and opens the website when they are ready.
 
 **Any system:**
 
@@ -19,11 +19,14 @@ npm run dev
 
 | Open | Address |
 | --- | --- |
-| Player site | http://localhost:3000 |
-| Arabic | http://localhost:3000/ar |
+| Website | http://localhost:3000 |
+| Website in Arabic | http://localhost:3000/ar |
+| Player area (the lobby) | http://localhost:3000/lobby |
 | Admin portal | http://localhost:3001 |
 | API explorer | http://localhost:4000/docs |
 | Local mailbox (sign-up codes arrive here) | http://localhost:3000/mailbox |
+
+The website and the player area are one application, so one sign-in is enough. The admin portal has its own sign-in for staff. All of them run at the same time. Check it in a second window with `npm run status`.
 
 The first start takes about a minute. Press Ctrl+C in the window to stop.
 
@@ -41,7 +44,8 @@ In development all three servers answer only on this computer, because the local
 
 | Command | Does |
 | --- | --- |
-| `npm run dev` | Starts the API, player site and admin portal |
+| `npm run dev` | Starts the API, the website with the player area, and the admin portal together |
+| `npm run status` | Shows which of them are running |
 | `npm run db:reset` | Deletes the local database. Stop the app first; fresh demo data loads on the next start. |
 | `npm run supabase:check` | Tests the Supabase connection from end to end |
 | `npm run admin:grant -- email` | Makes the first Super Admin in a new project |
@@ -54,7 +58,7 @@ In development all three servers answer only on this computer, because the local
 ## Where things are
 
 ```
-apps/web        player site (Next.js)
+apps/web        website and player area (Next.js): (site), (app) and (auth)
 apps/admin      staff portal (Next.js)
 apps/api        REST, realtime rooms, sign-in (NestJS)
 games/*         one package per game: rules in logic.ts, screen in client.tsx
@@ -64,7 +68,7 @@ tests           integration and browser tests, screenshot tools
 docs            requirements, design, API, database, security, roadmap
 ```
 
-Start with [what is done](docs/completed-work.md) and [what is pending](docs/pending-work.md). Then see [the known limits](docs/known-issues.md), [the roadmap](docs/roadmap.md) and [the regulatory questions](docs/regulatory-register.md).
+Start with [what is done](docs/completed-work.md) and [what is pending](docs/pending-work.md). Then see [how to go online](docs/deployment.md), [the known limits](docs/known-issues.md), [the roadmap](docs/roadmap.md) and [the regulatory questions](docs/regulatory-register.md).
 
 ## If something goes wrong
 

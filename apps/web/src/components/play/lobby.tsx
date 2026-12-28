@@ -6,10 +6,11 @@ import { useEffect, useState } from "react";
 import type { Game, RoomState } from "@lush/types";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { ApiFailure, useErrorText, useGet, useMe } from "@/lib/api";
-import { worldOf } from "@/lib/art";
+import { onGame } from "@/lib/art";
 import { emit, getSocket } from "@/lib/socket";
+import { Scene } from "../art";
 import { Bot, BotState } from "../bot";
-import { CoverArt, CoverFace, CoverThumb, useModeLine } from "../cover";
+import { CoverFace, CoverThumb, useModeLine } from "../cover";
 import { Panel, PanelHead } from "../panel";
 
 export function Lobby({ games, initial }: { games: Game[]; initial?: string }) {
@@ -33,7 +34,7 @@ export function Lobby({ games, initial }: { games: Game[]; initial?: string }) {
   const caps = game ? Array.from({ length: game.maxPlayers - 1 }, (_, i) => String(i + 2)) : ["2"];
   const plus = me?.entitlements.includes("private_rooms") ?? false;
   const elite = me?.entitlements.includes("custom_rooms") ?? false;
-  const searching = seconds !== null;
+  const searching = seconds !== null, on = onGame(game?.artwork ?? "");
   useEffect(() => { if (!caps.includes(capacity)) setCapacity("2"); }, [gameId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!searching) return;
@@ -52,26 +53,26 @@ export function Lobby({ games, initial }: { games: Game[]; initial?: string }) {
     try { const r = await emit<{ matched: boolean; code?: string }>("queue:join", { gameId }); if (r.matched && r.code) router.push(`/room/${r.code}`); } catch (e) { setSeconds(null); fail("match")(e); }
   };
   const create = async () => { if (!gate()) return; setError(null); setBusy(true); try { const r = await emit<{ code: string }>("room:create", { gameId, visibility, capacity: Number(capacity), difficulty: Number(difficulty) }); router.push(`/room/${r.code}`); } catch (e) { fail("create")(e); } finally { setBusy(false); } };
-  const problem = (at: string, bright?: boolean) => error?.at === at && <p role="alert" className={cn("mt-3 text-sm", bright ? "rounded-md bg-black/70 px-3 py-2 text-white" : "text-bad")}>{text(error.e)} {error.e.code === "verifyEmail" && <Link href="/verify" className="font-medium underline underline-offset-4">{t("verifyNow")}</Link>}{(error.e.code === "needsPlus" || error.e.code === "needsElite") && <Link href="/membership" className="font-medium underline underline-offset-4">{t("seePlans")}</Link>}</p>;
+  const problem = (at: string, bright?: boolean) => error?.at === at && <p role="alert" className={cn("mt-3 text-sm", bright ? "rounded-md bg-night px-3 py-2 text-white" : "text-bad")}>{text(error.e)} {error.e.code === "verifyEmail" && <Link href="/verify" className="font-medium underline underline-offset-4">{t("verifyNow")}</Link>}{(error.e.code === "needsPlus" || error.e.code === "needsElite") && <Link href="/membership" className="font-medium underline underline-offset-4">{t("seePlans")}</Link>}</p>;
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:gap-6.5">
       <fieldset className="min-w-0"><legend className="mb-3 font-display text-[19px] font-semibold">{t("choose")}</legend>
         <div className="grid grid-cols-3 gap-x-2 gap-y-3 md:gap-x-2.5 lg:grid-cols-6">{games.map((x) => (
-          <label key={x.id} className={cn("group relative block cursor-pointer rounded-lg", searching && "cursor-not-allowed opacity-70")}><input type="radio" name="game" className="peer sr-only" checked={gameId === x.id} disabled={searching} onChange={() => setGame(x.id)} />
+          <label key={x.id} className={cn("group relative block cursor-pointer rounded-xl", searching && "cursor-not-allowed opacity-70")}><input type="radio" name="game" className="peer sr-only" checked={gameId === x.id} disabled={searching} onChange={() => setGame(x.id)} />
             <CoverFace game={x} eager className="peer-checked:shadow-[0_0_0_2px_var(--bg),0_0_0_5px_var(--accent)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-8 peer-focus-visible:outline-accent" />
-            <span aria-hidden className="gold-fill absolute bottom-8 end-2 hidden size-6 place-items-center rounded-full peer-checked:grid"><Check className="size-4" strokeWidth={3} /></span>
-            <span className="mt-2 block truncate text-xs leading-4 text-muted max-md:text-[11px]">{mode(x)}</span></label>))}</div>
+            <span aria-hidden className="absolute start-2 top-2 hidden size-7 place-items-center rounded-full bg-violet text-white peer-checked:grid"><Check className="size-4" strokeWidth={3} /></span>
+            <span className="block truncate text-xs leading-4 text-muted max-md:text-[11px]">{mode(x)}</span></label>))}</div>
       </fieldset>
       <div className="grid items-start gap-2 md:gap-3 lg:grid-cols-[minmax(0,1fr)_348px]">
         <div className="grid min-w-0 gap-2 md:gap-3">
-          <section aria-labelledby="quick" className="relative isolate flex min-h-[230px] items-center overflow-hidden rounded-xl text-white" style={{ background: worldOf(game?.artwork ?? "") }}>
-            {game && !searching && <div key={game.id} className="absolute inset-y-0 end-0 -z-10 w-[min(52%,380px)] animate-fade [mask-image:linear-gradient(to_right,transparent,#0000001a_12%,#00000066_28%,#000_60%)] rtl:[mask-image:linear-gradient(to_left,transparent,#0000001a_12%,#00000066_28%,#000_60%)]"><CoverArt artwork={game.artwork} eager className="object-[50%_85%]" /></div>}
+          <section aria-labelledby="quick" className={cn("relative isolate flex min-h-[250px] items-end overflow-hidden rounded-xl md:items-center", searching ? "bg-violet text-white" : on.text)}>
+            {game && !searching && <Scene key={game.id} artwork={game.artwork} className="animate-fade" />}
             {searching && <Bot pose="search" eager className="absolute bottom-0 end-4 -z-10 w-32 md:end-12 md:w-44" />}
-            <div className="max-w-[66%] p-5 md:max-w-[58%] md:p-8">
+            <div className={cn("p-5 md:max-w-[56%] md:p-8", searching ? "max-w-[66%]" : "max-md:pt-60")}>
               {searching
                 ? <div role="status"><h2 id="quick" className="flex items-center gap-2.5 text-xl md:text-2xl"><Loader2 className="size-5 shrink-0 animate-spin" aria-hidden />{t("searching", { game: game?.name ?? "" })}</h2><p className="mt-2 text-sm"><span className="font-display text-lg font-semibold tabular">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span></p><p className="mt-1 text-sm">{seconds > 20 ? t("quiet") : t("searchingHint")}</p></div>
-                : <><h2 id="quick" className="text-xl md:text-2xl">{t("quickFor", { game: game?.name ?? "" })}</h2><p className="mt-2 max-w-[40ch] text-sm font-medium">{t("quickHint")}</p></>}
-              <div className="mt-5">{searching ? <Button variant="secondary" className="bg-black/40 text-white hover:bg-black/65" onClick={() => setSeconds(null)}><X />{t("stop")}</Button> : <Button size="lg" onClick={find} disabled={!game}><Swords />{t("find")}</Button>}</div>
+                : <><h2 id="quick" className="text-[28px] uppercase leading-none md:text-[38px] rtl:text-2xl rtl:leading-snug">{t("quickFor", { game: game?.name ?? "" })}</h2><p className="mt-2 max-w-[40ch] text-sm font-medium">{t("quickHint")}</p></>}
+              <div className="mt-5">{searching ? <Button variant="secondary" className="bg-white/18 text-white hover:bg-white/30" onClick={() => setSeconds(null)}><X />{t("stop")}</Button> : <Button size="lg" {...on.play} onClick={find} disabled={!game}><Swords />{t("find")}</Button>}</div>
               {problem("match", true)}
             </div>
           </section>
