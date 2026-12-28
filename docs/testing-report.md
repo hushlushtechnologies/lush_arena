@@ -5,7 +5,7 @@ Checked in Edge on this PC. Phone and tablet sizes were simulated. Previews only
 
 | Check | Result |
 | --- | --- |
-| Overview, concepts and three game pages, English and Arabic, at 320, 360, 390, 768, 1024, 1440 and 1920 px (98 views) | No sideways scrolling, no cut text, no missing pictures, no browser errors |
+| Overview, concepts and three game pages, English and Arabic, at 320, 360, 390, 768, 1024, 1440 and 1920 px (98 views). The redrawn pages also in an almost square window, 808 × 900 | No sideways scrolling, no cut text, no missing pictures, no browser errors |
 | Accessibility scan (WCAG 2.2 A and AA) at 390 and 1440 px | One message: the hint "Scroll to walk in" while it fades out. It is decoration and hidden from screen readers |
 | Introduction pages of all 19 games, both languages, 360 and 1440 px (76 views) | All open. Six offer Play, 13 say Coming soon |
 | Text on pictures and colours, measured | Enough contrast. Outlined words are read by their dark or white outline |
@@ -17,7 +17,7 @@ Checked in Edge on this PC. Phone and tablet sizes were simulated. Previews only
 
 **Loaded at the start:** 548 KB of pictures on a computer and 346 KB on a phone, both under the goal of 600 KB. Before, it was 1.3 MB and 0.7 MB. Scripts are 715 KB before compression, most of it Three.js, which loads after the page is visible.
 
-**Found and fixed:** sideways scrolling from the big word in the footer, the character standing over the text in Arabic, grey specks on the edges of the 3D toys, a cropped team on tablets.
+**Found and fixed:** sideways scrolling from the big word in the footer, the character standing over the text in Arabic, grey specks on the edges of the 3D toys, a cropped team on tablets, the hero covering the text in almost square windows.
 
 **Not tested:** real phones, Safari, Firefox, screen readers, slow connections, weak graphics cards.
 
