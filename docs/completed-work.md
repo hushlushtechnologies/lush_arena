@@ -1,6 +1,6 @@
 # Completed work
 
-LUSH ARENA by Hush Lush Technologies. State on 28 December 2026, version 0.2.0 in work.
+LUSH ARENA by Hush Lush Technologies. State on 29 December 2026, version 0.2.0 in work.
 
 This file says what exists today. What is left is in [pending-work.md](pending-work.md). Both can be read without the code.
 
@@ -10,7 +10,7 @@ This file says what exists today. What is left is in [pending-work.md](pending-w
 - An admin portal with 42 modules and 13 staff roles.
 - Accounts and data are stored in a real Supabase project in Ireland.
 - Website, player area and admin portal have one look and run at the same time with one command.
-- It runs on one PC. It is not online yet, and outside players can't join yet. The plan for GitHub and a demo link is in [deployment.md](deployment.md).
+- It runs on one PC. It is not online yet, and outside players can't join yet. Everything the demo link needs from the code is built. The next steps are the owner's: [deployment.md](deployment.md).
 
 **No real money.** There are no deposits, wagers, cash prizes or payouts, and no switch to turn them on. Points are virtual: they can't be bought, sent, sold or redeemed.
 
@@ -168,13 +168,26 @@ The approved look is now in the running application. Accounts, records, rules, s
 
 **Not part of this step:** the larger ideas of the plan for lobby, profile and match scenes (points 13 and 14 of [next-generation-plan.md](next-generation-plan.md)), and the portal in Arabic.
 
-## Tests, 28 December 2026
+## Ready for a demo link (29 December 2026)
+
+| Part | What is there |
+| --- | --- |
+| Live rooms on another address | A ticket that works once opens the live connection. Sign-in and cookies did not change ([ADR 6](adr/0006-live-ticket.md)) |
+| Real address of visitors | Website and portal pass it on with a shared secret. Online the API answers only them |
+| Demo accounts | `npm run demo:accounts` makes them without email. The owner types the passwords. It refuses to touch a project with real accounts |
+| Two-step sign-in for staff | Required online. The portal shows a QR code at the first sign-in. A Super Admin can reset a lost phone, with a reason |
+| Rehearsal | `npm run test:online` plays the product on this PC as it runs online |
+
+**Not part of this step:** nothing was uploaded, no account was created and nothing was paid.
+
+## Tests, 29 December 2026
 
 | Test | Result |
 | --- | --- |
 | Type checks in every package | Clean |
-| Unit and integration tests | 83 passed, 1 skipped (needs a separate PostgreSQL server) |
+| Unit and integration tests | 107 passed, 1 skipped (needs a separate PostgreSQL server) |
 | Browser tests in Microsoft Edge, including accessibility in both themes | 41 of 41 passed |
+| The same product in online mode, on this PC | 5 of 5 passed |
 | `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
 
 **Not tested:** a match between two players on Supabase, changes made in the portal on the live data, real phones, Safari, Firefox, screen readers, and many players at once.

@@ -9,10 +9,11 @@ REST over HTTP on port 4000, plus a Socket.IO connection on the same port. Inter
 - Sessions are HttpOnly cookies: `la_session` for players, `la_admin` for staff. A player session never opens an admin route.
 - Every request that changes something needs the `x-lush-client` header, and its `Origin` must be the web or admin address. This blocks cross-site request forgery.
 - Errors look like `{ "code": "tooMany", "message": "…", "fields": { } }`. The code is stable; the text is not.
+- Online, the API answers only the two websites, which send the shared `VISITOR_SECRET` and the visitor's address. Everyone else gets the code `direct`. Only `/content/status` is open, for the host.
 - Limits: 900 requests a minute for each address, with tighter limits on sign-in, codes, chat and reports.
 - Scores are never accepted from a client. It sends its inputs, and the server replays them.
 
-## Endpoints (109)
+## Endpoints (110)
 
 ### Authentication
 
@@ -32,6 +33,7 @@ REST over HTTP on port 4000, plus a Socket.IO connection on the same port. Inter
 | POST | `/auth/2fa/begin` |
 | POST | `/auth/2fa/enable` |
 | POST | `/auth/2fa/disable` |
+| POST | `/auth/live-ticket` |
 | GET | `/auth/sessions` |
 | DELETE | `/auth/sessions/{id}` |
 | GET | `/auth/activity` |
@@ -154,6 +156,8 @@ REST over HTTP on port 4000, plus a Socket.IO connection on the same port. Inter
 | GET | `/admin/health` |
 
 ## Realtime events
+
+The connection opens with a ticket from `POST /auth/live-ticket`, sent as `auth: { ticket }`. It works once and for 20 seconds, so every reconnection asks for a new one. Cookies are not read here. See [ADR 6](adr/0006-live-ticket.md).
 
 | Client sends | Purpose |
 | --- | --- |

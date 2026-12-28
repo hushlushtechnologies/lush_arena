@@ -4,6 +4,7 @@
 | --- | --- |
 | `npm run typecheck` | Every package in strict mode |
 | `npm test` | Game rules, replay, translations, the API on an in-memory database, rooms over real sockets, and crash recovery |
+| `npm run test:online` | The product as it runs online, on ports 3200, 3201 and 4200: production mode, accounts from the demo command, the secret between websites and API, and a live server that never gets the sign-in cookie |
 | `npm run test:e2e` | Builds both sites, starts them on ports 3100, 3101 and 4100 with a throwaway database, and drives them in Microsoft Edge |
 
 The browser tests cover the public website (header signed out and in, Play through sign-in, practice as a guest, all 19 introductions, library, LUX, characters, phone menu, pause button, limits for pictures and program size), the lobby (categories, row arrows, phone bar), the headers at 15 widths, registration, email code, password reset, solo play with server checking, a two-player private match with chat and rematch, quick match with a reload in the middle, signing in to the portal, admin filtering, editing, points, export and audit, the module finder, record history, unsaved changes, verified results that can't be edited, role limits, and an accessibility scan of the player pages and all 42 admin modules with a 360-pixel overflow check in both themes.

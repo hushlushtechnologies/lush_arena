@@ -2,7 +2,7 @@
 
 > **Now: look at the website, the player area and the portal in the new look, then decide about GitHub (B1), the demo link (C2) and a new name for RAIDEN (N1).** The two-player test is postponed, the owner's decision of 26 December 2026.
 
-LUSH ARENA, state on 28 December 2026. What already exists is in [completed-work.md](completed-work.md).
+LUSH ARENA, state on 29 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
 Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, because groups C and D depend on outside accounts, legal answers and your decisions.
 
@@ -38,7 +38,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | ID | Work | Why |
 | --- | --- | --- |
 | B1 | Put the project in a private GitHub repository | Checked and ready, there is no copy anywhere else. **The owner creates the empty repository**, steps in [deployment.md](deployment.md) |
-| B2 | Require two-step sign-in for all staff | It is optional today |
+| B2 | Require two-step sign-in for all staff | **Done on 29 December 2026.** Always on online, optional on this computer |
 | B3 | Test a full match between two accounts on Supabase | Only tested on the demo copy so far |
 | B4 | Let players download their own data | They can close an account but not export it |
 | B5 | Return a real "not found" status for missing pages | Search engines are told the page exists |
@@ -53,7 +53,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | ID | Work | Needs |
 | --- | --- | --- |
 | C1 | Real email for sign-up codes (**on hold, the owner's decision**) | An email provider account and a verified domain |
-| C2 | Put the site, portal and API online. First as a protected demo | Four small things and the owner's yes to the costs, see [deployment.md](deployment.md). For real players also a domain |
+| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. **Needs the owner:** GitHub repository, second Supabase project, server host, Vercel and the yes to the costs. Steps in [deployment.md](deployment.md). For real players also a domain |
 | C3 | Keep open matches alive when the API restarts, and allow more than one API | Hosting choice from C2. A restart cancels open matches today. |
 | C4 | Legal answers to eight questions, listed in [regulatory-register.md](regulatory-register.md) | A lawyer |
 | C5 | Final terms, privacy policy and other legal pages | C4. The current ones are drafts and say so. |
@@ -108,7 +108,7 @@ These letters belong to the older plan. The next generation uses new ones, see [
 | 5 | Which new game comes first? | LUSH CLASH |
 
 ## Suggested order
-1. **Protect what exists:** A1, B1, B2.
+1. **Protect what exists:** A1, B1. (B2 is done.)
 2. **Prove it works for two people:** B3.
 3. **Prepare a private test:** C1, C2, C4, C5, C6, C7, B4, B5. Real people need final terms, even in a small test.
 4. **Private test with a few invited people:** C8, C9, C10, C11.

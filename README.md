@@ -49,8 +49,12 @@ In development all three servers answer only on this computer, because the local
 | `npm run db:reset` | Deletes the local database. Stop the app first; fresh demo data loads on the next start. |
 | `npm run supabase:check` | Tests the Supabase connection from end to end |
 | `npm run admin:grant -- email` | Makes the first Super Admin in a new project |
+| `npm run admin:reset-two-step -- email` | For the only Super Admin with a lost phone |
+| `npm run demo:accounts` | Makes accounts for an online demo. Uses `.env.demo`, never your real project |
+| `npm run secret` | Prints a new random secret for `VISITOR_SECRET` |
 | `npm test` | Unit and integration tests |
 | `npm run test:e2e` | Browser tests on their own copy, using Microsoft Edge |
+| `npm run test:online` | Browser tests in the way it runs online, on this computer |
 | `npm run typecheck` | Checks types everywhere |
 | `npm run build`, `npm start` | Production build, then runs it |
 | `npm run docs:api` | Rewrites the API, database and permissions documents from the code |

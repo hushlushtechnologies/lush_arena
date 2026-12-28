@@ -7,8 +7,10 @@ import { ApiError, badRequest, cookies, forbidden, limit, PERMISSION, PUBLIC, ty
 import { config } from "../config";
 import { Db } from "../db/database";
 import { Audit, Mailer, Notifier, Points, Settings } from "../services/core";
-import { checkTotp, newTotpSecret, sha256, token } from "./crypto";
+import { checkTotp, newTotpSecret, sha256, token, totpStep } from "./crypto";
 import { Identity, type CodeKind } from "./identity";
+import { addProfile } from "./profile";
+import { LiveTickets } from "./tickets";
 
 export type Audience = "web" | "admin";
 export const COOKIE = { web: "la_session", admin: "la_admin" } as const;
@@ -22,16 +24,28 @@ interface Client { ip: string; ua: string }
 @Injectable()
 export class AuthService {
   private readonly log = new Logger("Auth");
+  private readonly tickets = new LiveTickets();
+  /** The last authenticator code each person signed in with. In memory, like the limits: a code is dead after 90 seconds anyway. */
+  private readonly spent = new Map<string, number>();
   constructor(@Inject(Db) private readonly db: Db, @Inject(Identity) private readonly identity: Identity, @Inject(Mailer) private readonly mail: Mailer, @Inject(Audit) private readonly audit: Audit,
     @Inject(Points) private readonly points: Points, @Inject(Settings) private readonly settings: Settings, @Inject(Notifier) private readonly notify: Notifier) {}
 
   async resolve(cookieHeader: string | undefined, audience: Audience): Promise<SessionUser | null> {
     const raw = cookies(cookieHeader)[COOKIE[audience]];
-    if (!raw) return null;
+    return raw ? this.session("token_hash", sha256(raw), audience) : null;
+  }
+  /** Who a live connection belongs to now. Asked again before anything that matters, because the session may have ended since. */
+  live(sessionId: string | null) { return sessionId ? this.session("id", sessionId, "web") : Promise.resolve(null); }
+  liveTicket(u: SessionUser | undefined, ip: string) { limit(`ticket:${ip}`, 240, 60_000); return this.tickets.issue(u?.sessionId ?? null); }
+  takeTicket(raw: unknown) { return this.tickets.take(raw); }
+
+  private async session(by: "token_hash" | "id", value: string, audience: Audience): Promise<SessionUser | null> {
     const s = await this.db.one(`select s.id as sid, u.id, u.email, u.email_confirmed_at, p.username, p.display_name, p.status, s.last_seen_at,
-      array(select ur.role_id from user_roles ur where ur.user_id = u.id) as roles, array(select distinct rp.permission_id from user_roles ur join role_permissions rp on rp.role_id = ur.role_id where ur.user_id = u.id) as permissions from app_auth.sessions s
-      join auth.users u on u.id = s.user_id join profiles p on p.id = u.id where s.token_hash = $1 and s.audience = $2 and s.revoked_at is null and s.expires_at > now()`, [sha256(raw), audience]);
+      array(select ur.role_id from user_roles ur where ur.user_id = u.id) as roles, array(select distinct rp.permission_id from user_roles ur join role_permissions rp on rp.role_id = ur.role_id where ur.user_id = u.id) as permissions,
+      exists (select 1 from app_auth.totp t where t.user_id = u.id and t.enabled_at is not null) as two_step from app_auth.sessions s
+      join auth.users u on u.id = s.user_id join profiles p on p.id = u.id where s.${by} = $1 and s.audience = $2 and s.revoked_at is null and s.expires_at > now()`, [value, audience]);
     if (!s || s.status !== "active") return null;
+    if (audience === "admin" && config.staffTwoStep && !s.two_step) return null; // also ends a portal session from before the rule, or from before a reset
     if (Date.now() - new Date(s.last_seen_at).getTime() > 60_000) {
       await this.db.run("update app_auth.sessions set last_seen_at = now() where id = $1", [s.sid]);
       await this.db.run("update profiles set last_seen_at = now() where id = $1", [s.id]);
@@ -63,13 +77,7 @@ export class AuthService {
     const remote = this.identity.remote ? await this.identity.create(d.email, d.password, c.ip) : null;
     const id = await this.db.tx(async () => {
       const u = { id: remote ?? (await this.identity.create(d.email, d.password, c.ip)) };
-      await this.db.run("insert into profiles (id, username, display_name, country) values ($1,$2,$3,$4)", [u.id, d.username, d.displayName, d.country]);
-      await this.db.run("insert into profile_private (user_id, date_of_birth, terms_version, terms_accepted_at, privacy_accepted_at, marketing_consent) values ($1,$2,$3,now(),now(),$4)", [u.id, d.dateOfBirth, terms, d.marketing]);
-      await this.db.run("insert into user_preferences (user_id, locale) values ($1,$2)", [u.id, d.locale]);
-      await this.db.run("insert into points_accounts (user_id) values ($1)", [u.id]);
-      await this.db.run("insert into account_verifications (user_id) values ($1)", [u.id]);
-      const welcome = await this.settings.get("points_welcome", 100);
-      if (welcome > 0) await this.points.move(u.id, welcome, "welcome", "Welcome points");
+      await addProfile(this.db, this.points, { ...d, id: u.id, terms, welcome: await this.settings.get("points_welcome", 100) });
       return u.id;
     }).catch(async (e) => { // and if the profile then fails, that account is taken away again
       if (remote) await this.identity.remove(remote).catch((x) => this.log.error(`Account ${remote} was left without a profile: ${x?.message}`));
@@ -80,7 +88,7 @@ export class AuthService {
     await this.sendCode(id, "verify_email").catch((e) => this.log.error(`First code not sent, the player can ask again: ${e?.message}`)); // the account exists by now, so a mail problem must not look like a failed sign-up
   }
 
-  async login(emailAddr: string, pw: string, audience: Audience, res: Response, c: Client): Promise<{ challenge?: string }> {
+  async login(emailAddr: string, pw: string, audience: Audience, res: Response, c: Client): Promise<{ challenge?: string; setup?: { secret: string; uri: string } }> {
     limit(`login:${c.ip}`, 30, 900_000);
     const u = await this.db.one("select u.id, u.email, p.status, t.enabled_at from auth.users u join profiles p on p.id = u.id left join app_auth.totp t on t.user_id = u.id where lower(u.email) = $1", [emailAddr]);
     if (u) {
@@ -92,10 +100,11 @@ export class AuthService {
     if (u.status === "suspended") throw forbidden("suspended", "This account is suspended. Contact support.");
     if (u.status !== "active") throw forbidden("closed", "This account is closed.");
     if (audience === "admin" && !(await this.db.one("select 1 as x from user_roles where user_id = $1", [u.id]))) throw forbidden("notStaff", "This account does not have staff access.");
-    if (u.enabled_at) {
+    const first = audience === "admin" && config.staffTwoStep && !u.enabled_at; // the password was right, now this person connects an authenticator app
+    if (u.enabled_at || first) {
       const challenge = token();
       await this.db.run("insert into app_auth.one_time_codes (user_id, kind, code_hash, expires_at) values ($1,'login_2fa',$2, now() + interval '5 minutes')", [u.id, sha256(challenge)]);
-      return { challenge };
+      return first ? { challenge, setup: await this.newSecret(u.id, u.email) } : { challenge };
     }
     await this.finishLogin(u.id, audience, res, c);
     return {};
@@ -103,9 +112,16 @@ export class AuthService {
   async loginSecondStep(challenge: string, code: string, audience: Audience, res: Response, c: Client) {
     const row = await this.db.one("update app_auth.one_time_codes set attempts = attempts + 1 where kind = 'login_2fa' and code_hash = $1 and used_at is null and expires_at > now() and attempts < 5 returning id, user_id", [sha256(challenge)]);
     if (!row) throw new ApiError(401, "codeExpired", "This sign-in expired. Start again.");
-    const t = await this.db.one("select secret from app_auth.totp where user_id = $1", [row.user_id]);
-    if (!t || !checkTotp(t.secret, code)) { await this.audit.security(row.user_id, "2fa_failed", "warning", c.ip, c.ua); throw badRequest("badCode", "That code is not right."); }
+    limit(`2fa:${row.user_id}`, 10, 900_000); // a new sign-in gives five new tries, so the person is counted as well
+    const t = await this.db.one("select t.secret, t.enabled_at, exists (select 1 from user_roles r where r.user_id = t.user_id) as staff from app_auth.totp t where t.user_id = $1", [row.user_id]);
+    if (audience === "admin" && !t?.staff) throw forbidden("notStaff", "This account does not have staff access.");
+    if (!t || (!t.enabled_at && audience !== "admin")) throw new ApiError(401, "codeExpired", "This sign-in expired. Start again.");
+    const step = totpStep(t.secret, code);
+    if (step === null) { await this.audit.security(row.user_id, "2fa_failed", "warning", c.ip, c.ua); throw badRequest("badCode", "That code is not right."); }
+    if (step <= (this.spent.get(row.user_id) ?? 0)) throw badRequest("codeUsed", "This code was used already. Wait for the next one in your app.");
+    this.spent.set(row.user_id, step);
     await this.db.run("update app_auth.one_time_codes set used_at = now() where id = $1", [row.id]);
+    if (!t.enabled_at) { await this.db.run("update app_auth.totp set enabled_at = now() where user_id = $1", [row.user_id]); await this.audit.security(row.user_id, "2fa_enabled", "info", c.ip, c.ua, "admin"); }
     await this.finishLogin(row.user_id, audience, res, c);
   }
   private async finishLogin(id: string, audience: Audience, res: Response, c: Client) {
@@ -151,9 +167,12 @@ export class AuthService {
   async beginTotp(u: SessionUser) {
     const has = await this.db.one("select enabled_at from app_auth.totp where user_id = $1", [u.id]);
     if (has?.enabled_at) throw badRequest("already2fa", "Two-step sign-in is already on.");
+    return this.newSecret(u.id, u.email);
+  }
+  private async newSecret(userId: string, email: string) {
     const secret = newTotpSecret();
-    await this.db.run("insert into app_auth.totp (user_id, secret) values ($1,$2) on conflict (user_id) do update set secret = excluded.secret, enabled_at = null", [u.id, secret]);
-    return { secret, uri: `otpauth://totp/LUSH%20ARENA:${encodeURIComponent(u.email)}?secret=${secret}&issuer=LUSH%20ARENA` };
+    await this.db.run("insert into app_auth.totp (user_id, secret) values ($1,$2) on conflict (user_id) do update set secret = excluded.secret, enabled_at = null where app_auth.totp.enabled_at is null", [userId, secret]); // never replaces one that is in use
+    return { secret, uri: `otpauth://totp/LUSH%20ARENA:${encodeURIComponent(email)}?secret=${secret}&issuer=LUSH%20ARENA` };
   }
   async enableTotp(u: SessionUser, code: string, c: Client) {
     const t = await this.db.one("select secret from app_auth.totp where user_id = $1 and enabled_at is null", [u.id]);
@@ -161,7 +180,7 @@ export class AuthService {
     await this.db.run("update app_auth.totp set enabled_at = now() where user_id = $1", [u.id]);
     await this.audit.security(u.id, "2fa_enabled", "info", c.ip, c.ua);
   }
-  async disableTotp(u: SessionUser, pw: string, c: Client) { await this.confirm(u, pw, c.ip); await this.db.run("delete from app_auth.totp where user_id = $1", [u.id]); await this.audit.security(u.id, "2fa_disabled", "warning", c.ip, c.ua); }
+  async disableTotp(u: SessionUser, pw: string, c: Client) { if (config.staffTwoStep && u.roles.length) throw forbidden("staffTwoStep", "Staff accounts keep two-step sign-in on."); await this.confirm(u, pw, c.ip); await this.db.run("delete from app_auth.totp where user_id = $1", [u.id]); await this.audit.security(u.id, "2fa_disabled", "warning", c.ip, c.ua); }
   sessions(u: SessionUser) { return this.db.many(`select id, audience, user_agent as "userAgent", ip, created_at as "createdAt", last_seen_at as "lastSeenAt", id = $2::uuid as current from app_auth.sessions where user_id = $1 and revoked_at is null and expires_at > now() order by last_seen_at desc`, [u.id, u.sessionId]); }
   revoke(u: SessionUser, id: string) { return this.db.run("update app_auth.sessions set revoked_at = now() where id = $1 and user_id = $2", [id, u.id]); }
   async deleteAccount(u: SessionUser, pw: string, res: Response) {

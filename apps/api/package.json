@@ -7,6 +7,8 @@
     "openapi": "tsx src/docs.ts",
     "supabase:check": "tsx src/setup/check.ts",
     "admin:grant": "tsx src/setup/grant-admin.ts",
+    "admin:reset-two-step": "tsx src/setup/reset-two-step.ts",
+    "demo:accounts": "tsx src/setup/demo-accounts.ts",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {

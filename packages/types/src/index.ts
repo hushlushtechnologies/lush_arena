@@ -12,7 +12,7 @@ export interface Game {
 export interface Category { id: string; name: string; icon: string; count: number }
 export interface Me {
   id: string; email: string; emailVerified: boolean; username: string; displayName: string; avatar: string; country: string; createdAt: string; isDemo: boolean;
-  plan: PlanId; planName: string; entitlements: string[]; points: number; unread: number; roles: string[]; permissions: string[]; twoFactor: boolean; favourites: string[];
+  plan: PlanId; planName: string; entitlements: string[]; points: number; unread: number; roles: string[]; permissions: string[]; twoFactor: boolean; /** Staff cannot switch it off where it is required. */ twoFactorLocked: boolean; favourites: string[];
   accent: string | null; badge: string | null; ageVerification: "pending" | "approved" | "rejected" | "none";
   preferences: { locale: Locale; privacy: Privacy; notifications: Record<string, boolean> };
 }

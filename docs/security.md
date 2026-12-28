@@ -6,6 +6,10 @@
 | Stolen sessions | Random tokens stored only as hashes, HttpOnly cookies, a device list, sign out everywhere |
 | Account guessing | Sign-in and reset give the same answer whether or not an email exists |
 | Cross-site requests | Same-site cookies, a required header and an allowed-origin check |
+| Stolen staff password | Online, staff also need a code from an authenticator app. A code works once, and guesses are counted for each person. Resetting it is recorded and ends every session |
+| Live connection used by another website | A ticket that works once and for 20 seconds, only from our own address. Cookies are not accepted there |
+| Invented visitor addresses | Online the API answers only the two websites, which prove themselves with a secret. Whatever a visitor writes into those headers is dropped |
+| Answers stored on the way | Every answer of the API says that nobody may keep a copy |
 | Staff overreach | A separate portal and cookie, permission checks on every route, reasons, an append-only audit log |
 | Fake scores | Server replay and clock check; results can't be edited |
 | Spreadsheet injection | Exported cells that start like a formula are escaped |
@@ -30,9 +34,9 @@ Only the return to a game is built, with a browser test that tries crafted addre
 ## Before going live
 1. Serve over HTTPS and set `NODE_ENV=production`. This removes the local mailbox, demo sign-in and API explorer, and makes cookies Secure.
 2. Start from an empty database. Sample accounts with published passwords can't load when `NODE_ENV=production`, whatever `SEED_DEMO_DATA` says.
-3. Require two-step sign-in for staff. It is available but not enforced.
+3. Two-step sign-in for staff is on by itself with `NODE_ENV=production`. Let every member of staff connect their app soon after they get a role: until then, whoever knows the password could connect a phone.
 4. Put keys in the host's secret store. The repository contains none.
 5. Move the in-memory rate limiter to a shared store if there is more than one API process.
 6. When an email provider is connected, stop keeping message bodies in `email_outbox`: they contain codes.
-7. Pass on the visitor's real address behind a proxy, protected by a secret, so limits count people and not the proxy. See [deployment.md](deployment.md).
+7. Set the same `VISITOR_SECRET` for API, website and portal. Without it limits count the host and not people. The API writes a warning at the start if it is missing. See [deployment.md](deployment.md).
 8. Commission an outside penetration test.

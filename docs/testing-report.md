@@ -1,5 +1,39 @@
 # Testing report
 
+## Ready for a demo link, 29 December 2026
+Checked in Edge on this PC with throwaway databases. The real data was only opened for reading, signed out. In the online rehearsal all programs run in production mode, and the live server has another address than the website, so the sign-in cookie never reaches it.
+
+| Check | Result |
+| --- | --- |
+| Type checks, all packages | Clean |
+| Unit and integration tests | 107 passed, 1 skipped (needs a separate PostgreSQL server) |
+| Browser tests in Edge | 41 of 41 passed |
+| Online rehearsal | 5 of 5 passed |
+| Two players finish a match in online mode, also after a cut connection | Works, with a new ticket |
+| Guest | May watch a public room and is asked to sign in for the rest |
+
+**Attempts that must fail, and do**
+
+| Attempt | Result |
+| --- | --- |
+| Open a live connection without a ticket, with an old one, with one used before, or with only the sign-in cookie | Refused |
+| Open it from another website | Refused |
+| Keep playing after the session was ended on another device | Refused, and signing out closes the connection at once |
+| Call the API directly in online mode | "direct", except for the page that says it is alive |
+| Invent a visitor address, with or without a wrong secret | Ignored. The real address is in the security record |
+| Find the shared secret in any page, answer, header or file that a browser gets | Not there |
+| Open the portal with only a password in online mode | Not possible |
+| Use an authenticator code twice, or guess many | Refused |
+| Switch off two-step sign-in as staff, or reset your own in the portal | Refused |
+| Make demo accounts in a project with real accounts, or without `.env.demo` | Stops, nothing changed |
+
+**Found and fixed:**
+- The question part of the demo command stopped after the first account when answers arrived quickly.
+- The arrow key could have shown a password typed before. It can't any more.
+- After signing out on another device, an open page did not come back to the live connection until it was loaded again.
+
+**Not tested:** Vercel and the server host themselves, among them that Vercel passes the two private headers on to the API and never to a browser. This is the first check after the upload, step 11 in [deployment.md](deployment.md). Also not tested: a real authenticator app on a phone (the codes were calculated in the test), Safari, Firefox, real phones and screen readers.
+
 ## One look for website, player area, games and portal, 28 December 2026
 Checked in Edge on this PC with a throwaway copy. Phone and tablet sizes were simulated. The real data was only opened for reading, signed out.
 

@@ -47,6 +47,15 @@ describe("accounts kept by Supabase Auth", () => {
   const code = async (to: string) => (await srv.db.one("select subject from email_outbox where to_email = $1 order by created_at desc limit 1", [to]))!.subject.match(/\d{6}/)[0] as string;
   const signIn = (email: string, password: string) => new Client().post("/auth/login", { email, password });
 
+  it("asks Supabase for a confirmed account only in the demo command", async () => {
+    const { Identity } = await import("../../apps/api/src/auth/identity");
+    const auth = srv.app.get(Identity) as InstanceType<typeof Identity>;
+    for (const [email, confirmed] of [["plain@lush.test", undefined], ["demo@lush.test", true]] as const) {
+      const id = await auth.create(email, "correct horse 42", "", confirmed);
+      expect((await srv.db.one("select email_confirmed_at is not null as ok from auth.users where id = $1", [id]))!.ok).toBe(Boolean(confirmed));
+      await auth.remove(id);
+    }
+  });
   it("registers, signs in before confirming, confirms with a code and keeps the password", async () => {
     const c = new Client();
     expect((await c.post("/auth/register", register())).status).toBe(201);

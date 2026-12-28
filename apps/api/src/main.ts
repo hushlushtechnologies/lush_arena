@@ -4,7 +4,8 @@ try {
   const { createApp } = await import("./server");
   const { app } = await createApp();
   // Outside production the API also serves the local mailbox, which shows sign-in codes. Only this computer may reach it.
-  if (config.production) await app.listen(config.port); else await app.listen(config.port, "localhost");
+  if (config.host) await app.listen(config.port, config.host); else await app.listen(config.port);
+  if (config.production && !config.visitorSecret) console.warn("\n  VISITOR_SECRET is not set. All visitors seem to come from one address, so one person's failed sign-ins can block everybody. See docs/deployment.md.");
   console.log(`\n  LUSH ARENA API ready on http://localhost:${config.port}  (API docs: /docs)\n  Accounts and data: ${config.supabase ? `Supabase project ${new URL(config.supabase.url).hostname}` : "this computer, with demo data"}\n`);
 } catch (e: any) {
   if (e?.name === "SetupError" || /local database/i.test(String(e?.message))) console.error(`\n  ${e.message}\n`);

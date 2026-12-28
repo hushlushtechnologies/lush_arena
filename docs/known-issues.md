@@ -12,7 +12,7 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Age is declared by the player. A staff member can review it, but no identity service checks it.
 - A player can close their account, but there is no button to download their own data yet.
 - The admin portal is in English only.
-- Two-step sign-in is available to staff but not required.
+- Two-step sign-in is required for staff online. On this computer it is optional, and `STAFF_TWO_STEP=true` in `.env` turns the rule on. There are no printed backup codes: a lost phone needs a Super Admin or the command on the server.
 
 ## Website and characters
 - The name RAIDEN is used by several well-known games and must change before anything is published.
@@ -24,7 +24,7 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - The 18 social pictures still show the older black and gold look.
 
 ## Technical
-- Rooms are in one process's memory. Restarting the API cancels open matches.
+- Rooms, live tickets and limits are in one process's memory. Restarting the API cancels open matches.
 - Starting a second solo match on the same account ends the first, including in another tab. Until then, a solo match someone walked away from stays "In progress" in the portal.
 - Memory Clash and Reflex Battle seeds are on the player's device. See [ADR 4](adr/0004-replay-verification.md).
 - A page that doesn't exist shows the not-found screen but answers with status 200, because the layout streams first. The public website answers correctly with 404.

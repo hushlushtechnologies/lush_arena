@@ -98,6 +98,6 @@ Two colours in the brief are too weak for small text. Everything else passes.
 | Performance | Never measured on a production build | Measure before and after the home page is replaced |
 | Images | No picture pipeline exists | WebP and AVIF at fixed sizes, limits in [3d-asset-pipeline.md](3d-asset-pipeline.md) |
 | Dependencies | 4 newer major versions: TypeScript 7, helmet 9, jsdom 31, Node types 26 | No upgrade during the redesign |
-| Security | Two-step sign-in is optional for staff. The Super Admin had it off at the last check | Listed as A1 and B2 in [pending-work.md](pending-work.md) |
+| Security | Two-step sign-in is optional for staff. The Super Admin had it off at the last check | Since 29 December 2026 it is required online (B2). A1 in [pending-work.md](pending-work.md) is still open |
 | Technical debt | Open matches end when the API restarts. Missing pages answer with status 200 | C3 and B5 |
 | Code history | None before today | Git started. Baseline tag `v0.1.0-baseline` |

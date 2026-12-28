@@ -23,7 +23,10 @@ export function totp(secret: string, step: number) {
   const o = h[19]! & 15;
   return String((h.readUInt32BE(o) & 0x7fffffff) % 1_000_000).padStart(6, "0");
 }
-export function checkTotp(secret: string, code: string, now = Date.now()) {
+/** The 30-second step a code belongs to, or null when it is wrong. One step early or late is allowed for clocks that differ. */
+export function totpStep(secret: string, code: string, now = Date.now()) {
   const step = Math.floor(now / 30_000);
-  return [0, -1, 1].some((d) => timingSafeEqual(Buffer.from(totp(secret, step + d)), Buffer.from(code.padEnd(6).slice(0, 6))));
+  const d = [0, -1, 1].find((x) => timingSafeEqual(Buffer.from(totp(secret, step + x)), Buffer.from(code.padEnd(6).slice(0, 6))));
+  return d === undefined ? null : step + d;
 }
+export const checkTotp = (secret: string, code: string, now = Date.now()) => totpStep(secret, code, now) !== null;

@@ -1,6 +1,7 @@
-// npm run supabase:check  Proves the connection end to end with a throwaway account, which it deletes again.
+// npm run supabase:check [-- --demo]  Proves the connection end to end with a throwaway account, which it deletes again.
 import { randomBytes } from "node:crypto";
 import type { SupabaseIdentity } from "../auth/identity";
+import { chooseProject } from "./project";
 import type { Db } from "../db/database";
 
 const ok = (s: string) => console.log(`  OK    ${s}`);
@@ -10,6 +11,7 @@ const step = async <T>(name: string, fn: () => Promise<T>) => { try { const r = 
 const must = (v: unknown, why: string) => { if (!v) throw new Error(why); };
 console.log("\n  Checking Supabase\n");
 try {
+  chooseProject();
   const { config } = await import("../config");
   if (!config.supabase) throw new Error("No Supabase values found. Fill in the .env file first (docs/supabase-setup.md). If LUSH_DB=local is set there, remove it.");
   const { Db } = await import("../db/database");

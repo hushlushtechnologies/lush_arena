@@ -3,7 +3,8 @@ node_modules/
 dist/
 .data/
 .env
-.env.local
+.env.*
+!.env.example
 *.tsbuildinfo
 next-env.d.ts
 test-results/
@@ -11,6 +12,7 @@ playwright-report/
 coverage/
 
 .next-e2e/
+.next-online/
 test-results/
 playwright-report/
 

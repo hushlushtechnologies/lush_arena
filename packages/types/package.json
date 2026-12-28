@@ -1,2 +1,2 @@
-{ "name": "@lush/types", "version": "0.1.0", "private": true, "type": "module", "exports": { ".": "./src/index.ts" },
+{ "name": "@lush/types", "version": "0.1.0", "private": true, "type": "module", "exports": { ".": "./src/index.ts", "./visitor": "./src/visitor.ts" },
   "scripts": { "typecheck": "tsc -p tsconfig.json" } }

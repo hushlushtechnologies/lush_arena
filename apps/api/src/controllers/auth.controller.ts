@@ -23,7 +23,7 @@ export class MeService {
       from profiles p left join points_accounts a on a.user_id = p.id left join user_preferences pr on pr.user_id = p.id where p.id = $1`, [u.id]);
     return {
       id: u.id, email: u.email, emailVerified: u.emailVerified, username: u.username, displayName: u.displayName, avatar: p!.avatar, country: p!.country, createdAt: new Date(p!.created_at).toISOString(), isDemo: p!.is_demo,
-      plan: plan.id, planName: plan.name, entitlements: plan.entitlements, points: Number(p!.balance ?? 0), unread: p!.unread, roles: u.roles, permissions: [...u.permissions], twoFactor: p!.totp, favourites: p!.favourites,
+      plan: plan.id, planName: plan.name, entitlements: plan.entitlements, points: Number(p!.balance ?? 0), unread: p!.unread, roles: u.roles, permissions: [...u.permissions], twoFactor: p!.totp, twoFactorLocked: config.staffTwoStep && u.roles.length > 0, favourites: p!.favourites,
       accent: p!.accent && (p!.accent === "gold" || plan.entitlements.includes("accents")) ? p!.accent : null, badge: plan.entitlements.includes("elite_badge") ? "elite" : null, ageVerification: p!.age ?? "none",
       preferences: { locale: p!.locale ?? "en", privacy: p!.privacy, notifications: p!.notifications },
     };
@@ -52,6 +52,8 @@ export class AuthController {
   @HttpCode(200) @Post("2fa/begin") begin(@User() u: SessionUser) { return this.auth.beginTotp(u); }
   @HttpCode(200) @Post("2fa/enable") async enable(@User() u: SessionUser, @Body(zod(codeSchema)) d: any, @Ip() ip: string, @Headers("user-agent") ua = "") { await this.auth.enableTotp(u, d.code, { ip, ua }); return { ok: true }; }
   @HttpCode(200) @Post("2fa/disable") async disable(@User() u: SessionUser, @Body(zod(confirmPasswordSchema)) d: any, @Ip() ip: string, @Headers("user-agent") ua = "") { await this.auth.disableTotp(u, d.password, { ip, ua }); return { ok: true }; }
+  /** Opens one live connection (rooms, matches, notices). Guests get one too, for watching public rooms. */
+  @Public() @HttpCode(200) @Post("live-ticket") ticket(@User() u: SessionUser | undefined, @Ip() ip: string) { return { ticket: this.auth.liveTicket(u, ip) }; }
   @Get("sessions") sessions(@User() u: SessionUser) { return this.auth.sessions(u); }
   @Delete("sessions/:id") async revoke(@User() u: SessionUser, @Param("id") id: string) { await this.auth.revoke(u, id); return { ok: true }; }
   @Get("activity") activity(@User() u: SessionUser) { return this.db.many(`select kind, severity, ip, user_agent as "userAgent", created_at as "createdAt" from security_events where user_id = $1 order by created_at desc limit 30`, [u.id]); }

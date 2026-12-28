@@ -1,6 +1,7 @@
 import type { AdminAction, AdminColumn, AdminField, ColumnType, ModuleKey } from "@lush/types";
 import type { SessionUser } from "../common/http";
-import { badRequest } from "../common/http";
+import { resetTwoStep } from "../auth/two-step";
+import { badRequest, forbidden } from "../common/http";
 import type { Db } from "../db/database";
 import type { Audit, Notifier, Points, Settings } from "../services/core";
 
@@ -208,7 +209,16 @@ export const resources: Resource[] = [
   {
     key: "employees", title: "Employees", description: "Staff accounts and their roles.", from: "profiles p join auth.users u on u.id = p.id join lateral (select string_agg(r.name, ', ' order by r.position) as roles, max(x.granted_at) as granted_at from user_roles x join roles r on r.id = x.role_id where x.user_id = p.id having count(*) > 0) s on true left join app_auth.totp t on t.user_id = p.id", id: "p.id", sort: "username",
     columns: [c("username", "p.username", "Username"), c("display_name", "p.display_name", "Name"), c("email", "u.email", "Email"), c("roles", "s.roles", "Roles"), c("two_step", "t.enabled_at is not null", "Two-step sign-in", "boolean"), st("status", "p.status", "Status", "active", "suspended"), c("last_seen_at", "p.last_seen_at", "Last seen", "datetime"), c("granted_at", "s.granted_at", "Role granted", "datetime")], search: ["p.username", "p.display_name", "u.email"],
-    note: "Give someone access with the Grant role button. They sign in with their normal account.",
+    note: "Give someone access with the Grant role button. They sign in with their normal account. Online, the portal asks them to connect an authenticator app the first time.",
+    actions: [{ key: "reset_two_step", label: "Reset two-step sign-in", tone: "danger", permission: "manage", when: { column: "two_step", in: ["true"] }, needsReason: true,
+      confirm: "For a lost or new phone. Make sure it is really this person who asks. Every session ends, and at the next sign-in to the portal they connect a new authenticator app.",
+      run: async (x, id) => {
+        if (id === x.user.id) throw badRequest("self", "Another Super Admin has to do this for you.");
+        const roles = (await x.db.many("select role_id from user_roles where user_id = $1", [id])).map((r) => r.role_id);
+        if (roles.includes("super_admin") && !x.user.roles.includes("super_admin")) throw forbidden("superAdmin", "Only a Super Admin can do this for a Super Admin.");
+        await resetTwoStep(x.db, x.audit, x.notify, id);
+        x.bus.emit("signout", id);
+      } }],
   },
   {
     key: "expenses", title: "Expenses", description: "Operating costs used by profit and loss.", from: "expenses e", id: "e.id", sort: "-incurred_on", table: "expenses", create: true, edit: true, remove: true,

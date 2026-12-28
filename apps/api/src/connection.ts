@@ -41,6 +41,14 @@ export function readConnection(env: Record<string, string | undefined>, root: st
   return { databaseUrl: db!.href, ssl: hosted ? { ca: certificate(root, env.DATABASE_CA_FILE) } : null, supabase: { url: url.origin, secretKey: key } };
 }
 
+/** A short secret could be guessed, and guessing it would let anyone invent a visitor's address. */
+export function readSecret(raw: string | undefined) {
+  const v = raw?.trim();
+  if (!v) return null;
+  if (v.length < 32) throw new SetupError("VISITOR_SECRET is too short. Make one with: npm run secret\n  Enter the same value for the API, the website and the admin portal. Steps: docs/deployment.md");
+  return v;
+}
+
 function parse(raw: string, password?: string) {
   let s = raw;
   if (/\[YOUR-(DATABASE-)?PASSWORD\]/i.test(s)) {

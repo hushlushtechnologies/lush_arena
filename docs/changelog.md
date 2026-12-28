@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **Ready for a demo link.** The four parts that were missing are built. Nothing is online.
+- The live connection opens with a ticket that works once and for 20 seconds, instead of the sign-in cookie. Rooms now also work when website and API have different addresses. New: `POST /auth/live-ticket`. Other websites can't open a live connection.
+- With `VISITOR_SECRET` the API answers only the two websites and learns each visitor's own address. Limits and security records count people again. Nothing changes on this computer without it.
+- `npm run demo:accounts` makes accounts for a demo without email. `--demo` lets the setup commands use `.env.demo` and never the real project.
+- Online, staff need an authenticator app. The portal connects it at the first sign-in. A code works once, wrong codes are counted for each person, and staff can't switch it off. New action under Employees: reset two-step sign-in. For the only Super Admin: `npm run admin:reset-two-step`.
+- Setting up an authenticator again can no longer replace one that is in use.
+- All answers of the API are marked as private, so no host in between keeps a copy.
+- `npm run test:online` tests all of this in online mode on this computer.
 - **Public website in the application (phase 2C), waiting for review.** Home page with live 3D characters, library and introduction pages for all 19 games, characters, about, and LUX with fixed answers, in English and Arabic. Signed out it shows Sign in and Join, signed in only Enter the Arena.
 - **One look for everything (2F, 2G, 2I in part).** Player area, six games and admin portal use the colours, type and characters of concept A. Light is the new default, dark and system stay. Rules, scoring, roles and records did not change.
 - **New addresses.** The lobby is at `/lobby`, its games at `/lobby/games`. `/` and `/games` belong to the public website.

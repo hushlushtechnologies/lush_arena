@@ -12,13 +12,18 @@ import type { InputEvent } from "@lush/game-sdk";
 
 type Reply = { ok: true; data?: unknown } | { ok: false; code: string; message: string; extra?: unknown };
 
-@WebSocketGateway({ cors: { origin: [config.webOrigin], credentials: true }, maxHttpBufferSize: 400_000 })
+// No cookies here. A page that opens the connection must show a ticket, so another website cannot use someone's sign-in.
+@WebSocketGateway({ cors: { origin: [config.webOrigin] }, allowRequest: (r, answer) => answer(null, !r.headers.origin || r.headers.origin === config.webOrigin), maxHttpBufferSize: 400_000 })
 export class Gateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect {
   private readonly log = new Logger("Gateway");
   @WebSocketServer() io: Server;
   constructor(@Inject(Rooms) private readonly rooms: Rooms, @Inject(AuthService) private readonly auth: AuthService, @Inject(Bus) private readonly bus: Bus, @Inject(Presence) private readonly presence: Presence, @Inject(Db) private readonly db: Db, @Inject(Notifier) private readonly notify: Notifier) {}
   afterInit(io: Server) {
-    io.use(async (s, next) => { try { s.data.user = await this.auth.resolve(s.handshake.headers.cookie, "web"); next(); } catch (e) { next(e as Error); } });
+    io.use(async (s, next) => {
+      const t = this.auth.takeTicket(s.handshake.auth.ticket);
+      if (!t) return next(new Error("ticket"));
+      try { s.data.sessionId = t.sessionId; s.data.user = await this.auth.live(t.sessionId); next(); } catch (e) { this.log.error(e); next(new Error("server")); }
+    });
     this.bus.on("user", (m) => io.to(`user:${m.userId}`).emit(m.event, m.data));
     this.bus.on("room", (m) => io.to(`room:${m.code}`).emit(m.event, m.data));
     this.bus.on("signout", (id: string) => io.in(`user:${id}`).disconnectSockets(true));
@@ -39,7 +44,7 @@ export class Gateway implements OnGatewayInit, OnGatewayConnection, OnGatewayDis
     }
   }
   /** Sessions can change while a socket is open (email confirmed, roles, sign-out), so sensitive calls re-check. */
-  private async fresh(s: Socket) { const u = await this.auth.resolve(s.handshake.headers.cookie, "web"); s.data.user = u; if (!u) throw new ApiError(401, "signIn", "Sign in to play with others."); return u; }
+  private async fresh(s: Socket) { const u = await this.auth.live(s.data.sessionId); s.data.user = u; if (!u) throw new ApiError(401, "signIn", "Sign in to play with others."); return u; }
 
   @SubscribeMessage("room:create") create(@ConnectedSocket() s: Socket, @MessageBody() b: unknown) { return this.run(s, async () => ({ code: await this.rooms.create(await this.fresh(s), parse(roomCreateSchema, b)) })); }
   @SubscribeMessage("room:join") join(@ConnectedSocket() s: Socket, @MessageBody() b: { code?: string }) {

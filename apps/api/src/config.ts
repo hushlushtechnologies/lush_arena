@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readConnection } from "./connection";
+import { readConnection, readSecret } from "./connection";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const envFile = resolve(ROOT, ".env");
+const envFile = resolve(ROOT, process.env.LUSH_ENV_FILE ?? ".env"); // the setup commands read .env.demo when they are called with --demo
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const link = readConnection(process.env, ROOT);
@@ -19,14 +19,20 @@ export const config = {
   databaseSsl: link.ssl,
   /** Set when a Supabase project holds the accounts. Server only: the key never reaches a browser. */
   supabase: link.supabase,
-  dataDir: process.env.LUSH_DB === "memory" ? null : resolve(ROOT, "apps/api/.data/pg"), // "memory" is used by the tests
+  dataDir: process.env.LUSH_DB === "memory" ? null : resolve(ROOT, process.env.LUSH_DATA_DIR ?? "apps/api/.data/pg"), // both settings are used by the tests
   /** Demo accounts have published passwords, so they are never loaded into a real project or on an online host. */
   seedDemo: !production && !link.supabase && (process.env.SEED_DEMO_DATA ?? "true") === "true",
   /** The local mailbox and one-click demo sign-in exist only outside production. */
   localTools: !production,
+  /** Where the API listens. Outside production always this computer only, because of the local mailbox. */
+  host: production ? process.env.API_HOST : "localhost",
+  /** Shared with the two websites. Once it is set, the API answers only them and learns each visitor's address. */
+  visitorSecret: readSecret(process.env.VISITOR_SECRET),
+  /** Staff need an authenticator app to open the portal. Always online, there is no way to switch it off there. On this computer STAFF_TWO_STEP=true turns it on. */
+  staffTwoStep: production || process.env.STAFF_TWO_STEP === "true",
 };
 /** Shown in system health and used by the UI to disable what is not connected, instead of faking it. */
 export const integrations = {
   "Supabase database and sign-in": Boolean(link.supabase), "Google sign-in": false, "Apple sign-in": false, "SMS codes": false, "Resend email": Boolean(process.env.RESEND_API_KEY),
-  "Browser push": false, "Payment provider": false, "Sentry": Boolean(process.env.SENTRY_DSN), "PostHog": Boolean(process.env.POSTHOG_KEY),
+  "Visitor addresses from the websites": Boolean(config.visitorSecret), "Browser push": false, "Payment provider": false, "Sentry": Boolean(process.env.SENTRY_DSN), "PostHog": Boolean(process.env.POSTHOG_KEY),
 };

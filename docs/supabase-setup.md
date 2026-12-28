@@ -31,7 +31,7 @@ Run `npm run supabase:check`. The app can stay open. It creates the tables, trie
 1. Start the app and register on the player site.
 2. Open <http://localhost:3000/mailbox> for your code and enter it.
 3. Run `npm run admin:grant -- you@company.com`. The app can stay open. It works once, for the first admin only.
-4. Sign in to the portal, then turn on two-step sign-in on the player site under Settings, Security.
+4. Sign in to the portal, then turn on two-step sign-in on the player site under Settings, Security. Online the portal asks for it by itself.
 
 Register on the site, not with **Add user** in the dashboard. An account added there has no player profile, so it cannot sign in, and its email stays taken until you delete it.
 

@@ -444,6 +444,20 @@
         ]
       }
     },
+    "/auth/live-ticket": {
+      "post": {
+        "operationId": "AuthController_ticket",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Authentication"
+        ]
+      }
+    },
     "/auth/sessions": {
       "get": {
         "operationId": "AuthController_sessions",

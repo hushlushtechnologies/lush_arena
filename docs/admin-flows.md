@@ -1,6 +1,6 @@
 # Admin flows
 
-**Sign in.** Staff email and password, then a code if two-step sign-in is on. Sessions last 12 hours and are separate from the player site. The start page is the dashboard. A role that may not open it starts at its first module.
+**Sign in.** Staff email and password, then a code from an authenticator app. Online this is required: at the first sign-in the portal shows a QR code to connect the app. On this computer it is asked only from people who turned it on. A Super Admin can reset a lost phone under Employees, with a reason. Sessions last 12 hours and are separate from the player site. The start page is the dashboard. A role that may not open it starts at its first module.
 
 **Find a module.** The narrow bar at the side has the nine groups, and the line under the header has the modules of the open group. **Go to a module** (Ctrl K) lists everything you may open: type a few letters and press Enter. On phones and tablets the menu button opens the same list.
 

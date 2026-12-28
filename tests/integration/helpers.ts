@@ -24,10 +24,12 @@ export async function boot(prepare?: () => void, over: object = {}) {
   base = `http://localhost:${(app.getHttpServer().address() as { port: number }).port}`;
   return { app, db: app.get(Db) as InstanceType<typeof Db>, close: async () => { await app.close(); } };
 }
+export const address = () => base;
 export class Client {
   cookie = "";
+  constructor(/** Sent with every request, for example the headers a website adds. */ readonly headers: Record<string, string> = {}) {}
   async req(method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
-    const r = await fetch(base + path, { method, headers: { "content-type": "application/json", "x-lush-client": "test", cookie: this.cookie, ...headers }, body: body === undefined ? undefined : JSON.stringify(body) });
+    const r = await fetch(base + path, { method, headers: { "content-type": "application/json", "x-lush-client": "test", cookie: this.cookie, ...this.headers, ...headers }, body: body === undefined ? undefined : JSON.stringify(body) });
     for (const c of r.headers.getSetCookie()) this.cookie = c.split(";")[0]!;
     const text = await r.text();
     let data: any = text;
@@ -38,7 +40,9 @@ export class Client {
   post(p: string, b: unknown = {}) { return this.req("POST", p, b); }
   put(p: string, b: unknown = {}) { return this.req("PUT", p, b); }
   async login(email: string, admin = false) { const r = await this.post(`${admin ? "/admin" : ""}/auth/login`, { email, password: demoPassword }); if (r.status !== 200) throw new Error(JSON.stringify(r.data)); return this; }
-  socket() { return new Sock(io(base, { extraHeaders: { cookie: this.cookie }, transports: ["websocket"], forceNew: true })); }
+  async ticket() { return (await this.post("/auth/live-ticket")).data.ticket as string; }
+  /** Connects the way the website does: with a ticket, and without the cookie. */
+  socket() { return new Sock(io(base, { auth: (send) => { void this.ticket().then((ticket) => send({ ticket })); }, transports: ["websocket"], forceNew: true })); }
 }
 export class Sock {
   room: any = null;

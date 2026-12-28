@@ -1,6 +1,6 @@
 # GitHub, Vercel demo and deployment
 
-**State on 28 December 2026: nothing is online.** There is no GitHub repository and no Vercel project. This page is the plan. Each step says who does it, and nothing here starts without the owner's yes.
+**State on 29 December 2026: nothing is online.** There is no GitHub repository and no Vercel project. The four parts that the demo needs are built and tested on this computer. This page is the plan for the rest. Each step says who does it, and nothing here starts without the owner's yes.
 
 Prices and rules of other companies were read on their own pages on 28 December 2026. Check them again before paying.
 
@@ -12,7 +12,7 @@ Prices and rules of other companies were read on their own pages on 28 December 
 | Can everything run on Vercel? | No. The API keeps live rooms in its memory, so it needs one small server that is always on |
 | What does the demo link need? | A private GitHub repository, Vercel, one small server, and a separate demo database |
 | What does it cost? | About 27 US dollars a month: Vercel Pro 20 for one person, the small server about 7. The database depends on your Supabase plan |
-| What must be built first? | Four small things, listed under [Before the demo works](#before-the-demo-works) |
+| What must be built first? | Nothing more. The four parts are listed under [Built for the demo](#built-for-the-demo) |
 
 ```
 visitor -> website + player area   (Vercel, Dublin)  --/api-->  API and live rooms       ->  demo database
@@ -55,34 +55,38 @@ Vercel's terms allow its free Hobby plan "only … for your personal or non-comm
 | What people see | Website, sign-in, lobby, all games, rooms, portal | Website, characters, the 19 introductions. No accounts, no portal |
 | Parts | Vercel, a small server, a demo database | Only Vercel |
 | Cost a month | About 27 US dollars | 20 US dollars |
-| Still to build | The four things below | A fixed copy of the public game list, and a mode without Sign in and Play |
+| Still to build | Nothing | A fixed copy of the public game list, and a mode without Sign in and Play |
 
 Tried on 28 December 2026: without the API the website opens, but it says that the games can't be loaded, and introduction pages fail. So the showcase needs its small change too.
 
-### Before the demo works
-These are missing today. The first needs the owner's approval, because it touches how players are recognised.
+### Built for the demo
+Approved, built and tested on 29 December 2026.
 
-| # | What | Why | Proposal |
-| --- | --- | --- | --- |
-| 1 | A ticket for live rooms | A `vercel.app` address can't share its sign-in cookie with the API on another address. Rooms, live matches and chat would not connect. Everything else works | The website asks its own `/api` for a ticket that works once and for a few seconds, and the live connection shows it. Cookies and sign-in stay as they are. The other way is an own domain for both parts |
-| 2 | The visitor's real address | Behind Vercel all players seem to come from one address, so one person's failed sign-ins could block everybody | Vercel passes the address on with a secret that only the two sides know. Without that secret the API ignores it, so nobody can invent an address |
-| 3 | Demo accounts without email | Online there is no local mailbox, so sign-up codes can't arrive | A command that makes a few named demo accounts. The owner types the passwords. Registration is closed in the portal under Settings |
-| 4 | Two-step sign-in required for staff | The portal gets an address that anyone could find | Item B2 in [pending-work.md](pending-work.md) |
+| # | What | How it works now |
+| --- | --- | --- |
+| 1 | A ticket for live rooms | The website asks its own `/api` for a ticket that works once and for 20 seconds, and the live connection shows it. Cookies and sign-in stay as they were. Reasons: [ADR 6](adr/0006-live-ticket.md) |
+| 2 | The visitor's real address | Website and portal pass the address on with a secret that only they and the API know. Without it the API answers nobody online, so an address can't be invented. Limits and security records count people |
+| 3 | Demo accounts without email | `npm run demo:accounts`, steps under [Demo accounts](#demo-accounts) |
+| 4 | Two-step sign-in for staff | At the first sign-in online the portal shows a QR code for an authenticator app. After that it asks for a code every time |
+
+`npm run test:online` plays all of it on this computer in the way it runs online: production mode, two different addresses, a new secret and new passwords each time.
 
 ### Steps
 
 | Step | Who | What |
 | --- | --- | --- |
-| 1 | Owner | Approve the ticket (number 1 above), the costs, and the kind of protection below |
-| 2 | Developer | Build and test the four things on this computer |
+| 1 | Owner | Approve the costs and the kind of protection below |
+| 2 | Developer | Build and test the four parts on this computer. **Done** |
 | 3 | Owner | Create a second Supabase project in Ireland for the demo. The real project is never used for it. Follow [Connect Supabase](supabase-setup.md) |
 | 4 | Owner | Create the account at the server host and type the secrets there. Nobody sends them by chat |
-| 5 | Developer | Prepare the start of the API: `npm install`, then `npm run start -w @lush/api`. Database changes run by themselves at the start |
+| 5 | Developer | Prepare the start of the API: `npm install`, then `npm run start -w @lush/api`. Database changes run by themselves at the start. If the host asks for an address to check, give it `/content/status` |
 | 6 | Owner | In Vercel, import the repository **twice**: once with root directory `apps/web`, once with `apps/admin`. Vercel recognises Next.js by itself, and `vercel.json` in each folder chooses Dublin |
 | 7 | Both | Enter the settings from the table below, then deploy |
 | 8 | Owner | Switch on **Vercel Authentication for all deployments** in both projects before sharing anything |
 | 9 | Developer | Put the two final addresses into `WEB_ORIGIN` and `ADMIN_ORIGIN` of the API and start it again. Otherwise it refuses every change that comes from those addresses |
-| 10 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
+| 10 | Owner | Make the demo accounts on this computer, see [Demo accounts](#demo-accounts) |
+| 11 | Developer | Check that a wrong password shows your own address in the portal under Security monitoring, and that the API's own address answers "direct" to a browser |
+| 12 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
 
 After that every push to GitHub makes a new preview, and `main` makes the demo itself.
 
@@ -94,13 +98,18 @@ After that every push to GitHub makes a new preview, and `main` makes the demo i
 | API | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `DATABASE_PASSWORD` | From the **demo** project. Secrets: typed by the owner |
 | API | `WEB_ORIGIN`, `ADMIN_ORIGIN` | The two Vercel addresses |
 | API | `PORT` | Set by the host. The API reads it |
+| API, website and portal | `VISITOR_SECRET` | The same value in all three. Make it with `npm run secret` and type it yourself. Mark it as sensitive in Vercel |
 | Website | `API_URL` | The address of the API |
 | Website | `NEXT_PUBLIC_REALTIME_URL` | The address of the API |
 | Website | `SITE_PUBLIC` | Leave it out. Then search engines are told to stay away |
 | Portal | `API_URL` | The address of the API |
 | Portal | `NEXT_PUBLIC_WEB_URL` | The address of the website |
 
-The keys of Supabase go to the API only, never to Vercel.
+Enter every address with `https://` and without a slash at the end.
+
+The keys of Supabase go to the API only, never to Vercel. `VISITOR_SECRET` is not a Supabase key. Its name must never start with `NEXT_PUBLIC_`, because such settings are sent to browsers. Set it for the websites only on a host that writes the visitor's address itself, as Vercel does.
+
+Two rules are always on when `NODE_ENV=production` and have no switch: staff need an authenticator app, and nothing that the API answers may be stored on the way. New Vercel projects would otherwise be allowed to keep copies.
 
 ### Which server for the API
 None of the three has Dublin. The distance to the database costs a little time on every page.
@@ -122,6 +131,19 @@ Vercel can hold live connections now, but it can put players of one room on diff
 
 ### What the demo link will show
 Website in English and Arabic, sign-in with the demo accounts, the lobby, all six games, rooms with two players, and the portal for the staff accounts you create. **Not** included: open registration, emails, payments.
+
+### Demo accounts
+Online there is no local mailbox, so codes for a new account or a forgotten password can't arrive. The owner makes the accounts here instead:
+
+1. Copy `.env.example` to a new file `.env.demo` and fill in the four Supabase lines of the **demo** project. Git ignores this file.
+2. Run `npm run supabase:check -- --demo`. Every line should say OK.
+3. Run `npm run demo:accounts`. It asks for a username, a shown name, an email that does not have to exist, and a password. The password is not shown while you type and is saved nowhere in readable form.
+4. At the end choose the Super Admin, and let it close registration.
+5. Sign in to the portal with that account and connect an authenticator app. More staff are added there under Employees.
+
+The command stops without changing anything if `.env.demo` is missing or if the project holds a real account. Run it again to give an account a new password.
+
+**Lost phone:** another Super Admin resets it under Employees. If there is no other one, run `npm run admin:reset-two-step -- --demo name@example.com` on this computer.
 
 ## Part 3: later, real players
 

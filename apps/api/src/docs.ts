@@ -20,10 +20,12 @@ out("api.md", `# API\n\n${made}REST over HTTP on port 4000, plus a Socket.IO con
 - Sessions are HttpOnly cookies: \`la_session\` for players, \`la_admin\` for staff. A player session never opens an admin route.
 - Every request that changes something needs the \`x-lush-client\` header, and its \`Origin\` must be the web or admin address. This blocks cross-site request forgery.
 - Errors look like \`{ "code": "tooMany", "message": "…", "fields": { } }\`. The code is stable; the text is not.
+- Online, the API answers only the two websites, which send the shared \`VISITOR_SECRET\` and the visitor's address. Everyone else gets the code \`direct\`. Only \`/content/status\` is open, for the host.
 - Limits: 900 requests a minute for each address, with tighter limits on sign-in, codes, chat and reports.
 - Scores are never accepted from a client. It sends its inputs, and the server replays them.\n
 ## Endpoints (${ops.length})\n\n${tags.map((t) => `### ${t}\n\n| Method | Path |\n| --- | --- |\n${ops.filter((o) => o.tag === t).map((o) => `| ${o.method} | \`${o.path}\` |`).join("\n")}\n`).join("\n")}
 ## Realtime events\n
+The connection opens with a ticket from \`POST /auth/live-ticket\`, sent as \`auth: { ticket }\`. It works once and for 20 seconds, so every reconnection asks for a new one. Cookies are not read here. See [ADR 6](adr/0006-live-ticket.md).\n
 | Client sends | Purpose |\n| --- | --- |\n| \`room:create\`, \`room:join\`, \`room:watch\`, \`room:leave\` | Room membership. Joining again after a drop returns the held seat. |\n| \`room:ready\`, \`room:start\`, \`room:rematch\`, \`room:reopen\` | Lobby and rematch |\n| \`xo:move\` | One XO move, checked by the server |\n| \`game:progress\`, \`game:finish\` | Live score for display, then the input log that decides the result |\n| \`room:chat\`, \`room:react\`, \`room:invite\` | Social |\n| \`queue:join\`, \`queue:leave\` | Matchmaking |\n
 The server sends \`room:state\`, \`room:chat\`, \`room:reaction\`, \`game:scores\`, \`queue:matched\` and \`notification\`. Each client call is acknowledged with \`{ ok: true, data }\` or \`{ ok: false, code, message }\`.\n`);
 

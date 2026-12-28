@@ -14,7 +14,8 @@ export interface Account { id: string; email: string }
 export abstract class Identity {
   /** True when accounts are saved by another service, outside our transactions. */
   readonly remote: boolean = false;
-  abstract create(email: string, password: string, ip: string): Promise<string>;
+  /** `confirmed` is for the demo command only: there no email is sent, so no code could arrive. */
+  abstract create(email: string, password: string, ip: string, confirmed?: boolean): Promise<string>;
   /** Pass null when no account matched, so a wrong email takes as long as a wrong password where we control it. */
   abstract check(account: Account | null, password: string, ip: string): Promise<boolean>;
   abstract setPassword(id: string, password: string): Promise<void>;
@@ -30,7 +31,7 @@ const DUMMY = hashPassword("timing-equaliser-1");
 /** Accounts kept in the app's own database: scrypt hashes and hashed one-time codes. */
 export class LocalIdentity extends Identity {
   constructor(private readonly db: Db) { super(); }
-  async create(email: string, password: string) { return (await this.db.one("insert into auth.users (email, encrypted_password) values ($1,$2) returning id", [email, await hashPassword(password)]))!.id as string; }
+  async create(email: string, password: string, _ip = "", confirmed = false) { return (await this.db.one("insert into auth.users (email, encrypted_password, email_confirmed_at) values ($1,$2, case when $3::boolean then now() end) returning id", [email, await hashPassword(password), confirmed]))!.id as string; }
   async check(a: Account | null, password: string) {
     const u = a && (await this.db.one("select encrypted_password as h from auth.users where id = $1", [a.id]));
     return (await verifyPassword(password, u?.h ?? (await DUMMY))) && Boolean(u);
@@ -83,9 +84,9 @@ export class SupabaseIdentity extends Identity {
   /** Supabase stores passwords with bcrypt, which reads at most 72 bytes (36 Arabic letters). */
   private fits(password: string) { if (Buffer.byteLength(password) > 72) throw this.passwordRule("tooLong"); }
 
-  async create(email: string, password: string, ip: string) {
+  async create(email: string, password: string, ip: string, confirmed = false) {
     this.fits(password);
-    const r = await this.call("POST", "/admin/users", { email, password }, ip);
+    const r = await this.call("POST", "/admin/users", { email, password, ...(confirmed && { email_confirm: true }) }, ip);
     if (r.ok) return r.body.id as string;
     if (r.code === "email_exists" || r.code === "user_already_exists") throw new ApiError(409, "emailTaken", "An account with this email already exists.", { fields: { email: "emailTaken" } });
     if (r.code === "weak_password") throw this.passwordRule("passwordWeak");

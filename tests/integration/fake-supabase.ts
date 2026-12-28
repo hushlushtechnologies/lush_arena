@@ -28,7 +28,7 @@ export async function fakeSupabase(getDb: () => Db) {
       if (await find(d.email)) return no(422, "email_exists");
       if (/^password/i.test(d.password)) return no(422, "weak_password");
       const u = { id: randomUUID(), email: d.email };
-      await getDb().run("insert into auth.users (id, email, encrypted_password) values ($1,$2,'kept by supabase')", [u.id, u.email]);
+      await getDb().run("insert into auth.users (id, email, encrypted_password, email_confirmed_at) values ($1,$2,'kept by supabase', case when $3::boolean then now() end)", [u.id, u.email, d.email_confirm === true]);
       pw.set(u.id, d.password);
       return send(200, u);
     }
