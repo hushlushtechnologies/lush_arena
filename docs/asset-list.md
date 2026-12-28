@@ -1,5 +1,7 @@
 # Asset list
 
+> Pictures of the public website concepts are not part of the site yet. They are in `design/v0.2.0/public-website/art`, made the same way and owned by the project.
+
 Every picture the player site has, version 0.2.0. The files are in `apps/web/src/art`: 65 files, 1352 KB together. A page loads only the few it shows.
 
 **The same for all files on this page**

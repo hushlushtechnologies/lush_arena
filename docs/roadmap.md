@@ -1,5 +1,7 @@
 # Roadmap
 
+> The design and game phases are now in [next-generation-plan.md](next-generation-plan.md), point 22. This page shows the way to real players.
+
 | Step | Contents | Needs from you |
 | --- | --- | --- |
 | Done | Platform, six games, multiplayer, admin portal, local setup | – |

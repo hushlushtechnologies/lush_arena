@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Next generation, phase 2A.** Study of Aristocrat Gaming and 1win, plan, character bible, and three concepts for a public website with six original characters and a LUX that answers by fixed rules. Only previews in `design/v0.2.0/public-website` and documents. The application did not change.
 - **Phase 2F of 0.2.0, admin portal, waiting for review.** New layout for all 42 modules: a narrow side bar with nine groups, the modules of a group under the header, and "Go to a module" (Ctrl K). Neutral colours, gold only in the logo and to show where you are. All addresses, roles, reasons and audit entries stay as they were.
 - Tables fit the window, with headings, first column and actions always in view. Active filters are listed and can be removed one by one. One date filter for tables and charts.
 - Details of a record show all fields, the possible actions, the previous and next record, and who changed it. The last part needs the right to read the audit log. New: `GET /admin/resources/{key}/rows/{id}/history`.

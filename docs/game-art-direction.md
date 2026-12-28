@@ -36,6 +36,23 @@
 
 All 19 games have a cover. The last six got brighter colours than planned, because the planned ones looked dull beside the others. A new game shows its line drawing on its own colour until its cover is made. Every file is listed in [asset-list.md](asset-list.md).
 
+## New direction, proposed on 26 December 2026
+Today every cover shares one studio and one font. The proposal gives each game **a place, a host and its own lettering**.
+
+| Game | Place | Lettering | New artwork so far |
+| --- | --- | --- | --- |
+| LUSH HUNT | Palm garden with a hidden arch, treasure chest | Heavy gold, slightly turned | Wide and upright scene |
+| LUSH ESCAPE | Midnight vault with a round gate | Cold blue light | Wide and upright scene |
+| LUSH CLASH | Magenta stage with a podium | Hot orange, leaning forward | Wide and upright scene |
+| XO Clash | Blue hall | Pale glass | Wide and upright scene |
+| Basket Clash | Orange court | Chalk white with red edge, leaning | Wide and upright scene |
+| Block Battle | Ice cave | Ice blue blocks | Wide and upright scene |
+| The other 13 | Today's cover | First style, live text | Not yet |
+
+Every title still needs a logo file, square, upright and wide pictures, a phone banner, environment and promotion pictures. That is the work of phases 2C, 2G and 2H.
+
+The hosts are described in [character-bible.md](character-bible.md). If you approve them, that page replaces the table below.
+
 ## Characters
 Only LUSH Bot exists, as a model made in code. It can be drawn from any side, in eleven poses and with seven faces. It has no skeleton and can't move yet. The others are descriptions, not artwork.
 

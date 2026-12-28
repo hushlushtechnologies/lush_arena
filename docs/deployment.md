@@ -2,6 +2,8 @@
 
 Nothing has been deployed. This is the intended path.
 
+> **For the public website:** the plan keeps it inside the player site, so no extra host is needed. Its pages should be cached near the visitor, and character models and Unity files belong on a content network.
+
 1. **Database and accounts.** Follow [Connect Supabase](supabase-setup.md). Migrations run at start. The project is in Ireland (`eu-west-1`), so host the API in or near Ireland: every page makes several database trips, and only the API should be close to the database.
 2. **API.** Host one long-running Node.js process with WebSocket support. It can't run as serverless functions, because rooms live in memory. Set `NODE_ENV=production`, `WEB_ORIGIN` and `ADMIN_ORIGIN`.
 3. **Web and admin.** Build with `API_URL` and `NEXT_PUBLIC_REALTIME_URL` set. Serve the admin portal on its own address, preferably behind a company sign-in or VPN.

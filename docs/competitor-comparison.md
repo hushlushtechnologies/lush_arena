@@ -1,5 +1,7 @@
 # Reference comparison: 1win.com
 
+> The design study of 26 December 2026, with Aristocrat Gaming as the main reference, is in [competitor-design-analysis.md](competitor-design-analysis.md).
+
 Studied for structure only, from its public pages. No code, artwork, text or logos were copied. Counts are what the pages showed on the day.
 
 | Topic | Seen there | LUSH ARENA |

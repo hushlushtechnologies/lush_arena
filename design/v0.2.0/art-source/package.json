@@ -7,12 +7,18 @@
     "render": "node render.mjs covers.js out jobs.json",
     "webp": "node to-webp.mjs out ../previews/art",
     "watch": "node watch.mjs",
-    "publish": "node publish.mjs out"
+    "publish": "node publish.mjs out",
+    "jobs:cast": "node jobs-cast.mjs",
+    "watch:cast": "node watch.mjs scenes.js",
+    "webp:cast": "node webp.mjs",
+    "lux": "node lux-glb.mjs ../public-website/models/lux.glb",
+    "lux:live": "node livebuild.mjs"
   },
   "dependencies": {
     "three": "0.170.0",
     "three-gpu-pathtracer": "0.0.23",
     "three-mesh-bvh": "0.7.8",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "meshoptimizer": "^1.3.0"
   }
 }

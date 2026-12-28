@@ -1,0 +1,8 @@
+// node jobs-cast.mjs   Writes the job files for the characters, the city, the six game worlds and the turning pictures into queue/. Draw them with: npm run watch:cast
+import fs from "node:fs"; fs.mkdirSync("queue", { recursive: true }); const put = (n, l) => fs.writeFileSync(`queue/${n}.json`, JSON.stringify(l));
+const cast = [["lux", "wave"], ["raiden", "lantern"], ["nova", "key"], ["blaze", "spin"], ["pixel", "gadget"], ["nitro", "hip"]], worlds = ["hunt", "escape", "clash", "xo", "basket", "block"], B = { samples: 220 };
+put("a1-people", [...cast.map(([who, pose]) => ({ ...B, out: "c-" + who, who, pose, w: 960, h: 1200 })), ...cast.map(([who, pose]) => ({ ...B, out: "h-" + who, who, pose, head: 1, w: 560, h: 560, y: who === "lux" ? 2.22 : 2.72, fov: who === "lux" ? 14 : 12, turn: who === "lux" ? 0 : 0.12 })), ...["point", "present", "think", "celebrate", "run", "idle"].map((pose) => ({ ...B, out: "lux-" + pose, who: "lux", pose, w: 960, h: 1200 }))]);
+put("a2-world", [{ out: "world", world: 1, w: 2560, h: 1365, samples: 200 }, { out: "world-folk", world: 1, only: 1, w: 2560, h: 1365, samples: 140 }, { out: "world-tall", world: 1, tall: 1, w: 1080, h: 1700, samples: 240 }, { out: "world-tall-folk", world: 1, tall: 1, only: 1, w: 1080, h: 1700, samples: 160 }]);
+put("a3-tall", worlds.map((key) => ({ samples: 130, out: "kt-" + key, key, tall: 1, up: -0.07, w: 1080, h: 1440 })));
+put("a4-wide", worlds.map((key) => ({ samples: 130, out: "kw-" + key, key, side: 0.16, w: 2080, h: 1144 })));
+put("a5-turn", cast.flatMap(([who, pose]) => Array.from({ length: 16 }, (_, i) => ({ out: `turn-${who}-${String(i).padStart(2, "0")}`, who, pose, w: 520, h: 650, samples: 46, turn: (i / 16) * Math.PI * 2 }))));

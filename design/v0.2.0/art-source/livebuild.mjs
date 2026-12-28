@@ -1,0 +1,1 @@
+import { build } from "esbuild"; const W = "../public-website/"; await build({ entryPoints: [W + "src/lux-live.js"], bundle: true, minify: true, format: "esm", outfile: W + "lux-live.js", nodePaths: [process.cwd() + "/node_modules"], legalComments: "inline" });

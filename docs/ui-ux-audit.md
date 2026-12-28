@@ -1,5 +1,27 @@
 # UI and UX audit
 
+## Second look, 26 December 2026
+The site after phases 2C to 2F, seen again beside Aristocrat Gaming and 1win. It is tidy, fast and accessible. It still looks like good software, not like a world of games.
+
+| # | Finding | Where | Answer in the new plan | Priority |
+| --- | --- | --- | --- | --- |
+| 1 | No public website. A visitor lands in the portal with its sidebar | Home | Public website, phase 2C | 1 |
+| 2 | The board is small in a large, empty coloured area | All six games | Playing field fills the screen, phase 2G | 1 |
+| 3 | Nobody reacts when you score, win or lose | All six games | Two characters beside the field | 1 |
+| 4 | Thin black bars show name, time and score | Match screen | One strong match display with player pictures | 1 |
+| 5 | All covers have the same studio, light and font | Everywhere | A world and own lettering for each game | 1 |
+| 6 | The detail page is a list of facts | Game page | World as background, host, then rules | 2 |
+| 7 | Rows of equal cards on most pages | Home, games, tournaments, achievements | Fewer, larger scenes. Lists where lists are better | 2 |
+| 8 | Category tiles with small icons say little | Home, games | Words, no icons | 3 |
+| 9 | The mascot can't move and is missing during play | Everywhere | LUX, phase 2E | 2 |
+| 10 | The admin portal is in English only | Portal | Arabic, phase 2I | 2 |
+
+What must not get worse: the first page loads 348 to 420 KB of pictures, no accessibility faults in the last scan, all pages work from 320 px.
+
+---
+
+# First audit, 25 December 2026
+
 LUSH ARENA 0.1.0, reviewed on 25 December 2026 for the 0.2.0 redesign. Measured in Microsoft Edge at 1440 × 900 and 390 × 844. No application code was changed by this audit.
 
 > **26 December 2026:** the "Priority 1" items below are built in phase 2C. The findings describe the site before that.

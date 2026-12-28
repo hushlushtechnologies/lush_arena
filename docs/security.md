@@ -15,6 +15,18 @@
 | Fake database server | The certificate is checked on every connection, and the app stops without it |
 | Codes read by others on the network | Development servers answer only on this computer |
 
+## New parts in the next generation
+
+| Part | Rule |
+| --- | --- |
+| LUX with an AI service | The key stays on the server. Only the question, the language and public texts are sent. Limits per person and per day. LUX has no right to change anything |
+| Return to a game after sign-in | Only addresses inside our own site are accepted, so nobody can send players elsewhere |
+| Unpublished artwork | Private storage, short-lived links for staff, copied to the public place only when published |
+| Uploaded models and pictures | Type and size are checked on the server. SVG files are not accepted |
+| Unity | Gets a short-lived match ticket, never a session or a Supabase key |
+
+None of these is built yet.
+
 ## Before going live
 1. Serve over HTTPS and set `NODE_ENV=production`. This removes the local mailbox, demo sign-in and API explorer, and makes cookies Secure.
 2. Start from an empty database with `SEED_DEMO_DATA=false`.

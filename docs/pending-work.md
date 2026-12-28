@@ -1,10 +1,27 @@
 # Pending work
 
-> **Now: the 0.2.0 redesign.** Phases, order and effort are in [redesign-plan.md](redesign-plan.md). The admin portal is built and waits for your review. The two-player test comes next and needs two test accounts from you.
+> **Now: choose a direction for the next generation.** Three concepts and the plan are ready, see [next-generation-plan.md](next-generation-plan.md). The two-player test is postponed, the owner's decision of 26 December 2026.
 
 LUSH ARENA, state on 26 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
 Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, because groups C and D depend on outside accounts, legal answers and your decisions.
+
+## Next generation: what is open
+
+| ID | Work | State |
+| --- | --- | --- |
+| N1 | Choose a concept, approve the characters, rename RAIDEN | **Waiting for the owner** |
+| N2 | Public website in the real application (2C) | Planned, starts after N1 |
+| N3 | Characters as real models (2D) | Blocked: Blender is not installed, and an artist is needed for the human faces |
+| N4 | LUX with fixed rules in website and portal (2E) | Planned |
+| N5 | LUX in conversation (2E) | Blocked: needs an AI service and a yes to the cost |
+| N6 | Player portal: lobby, game pages, profile (2F) | Planned |
+| N7 | New look for the six games, same rules (2G) | Planned |
+| N8 | LUSH HUNT and LUSH ESCAPE (2H) | Blocked: Unity is not installed, rules are open |
+| N9 | Admin portal in Arabic, characters and artwork management (2I) | Planned |
+| N10 | Artwork for the 13 games that have only a cover | Planned with N2 |
+| N11 | Sound, voice, videos and trailers | Not started |
+| N12 | Trademark check of names and looks, and of Block Battle | Blocked: needs a lawyer |
 
 ## A. Only the owner can do these
 
@@ -64,7 +81,8 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 
 **Out of scope:** real-money play. It would need separate licensing and a new project decision.
 
-## State of the 0.2.0 phases
+## State of the first 0.2.0 phases
+These letters belong to the older plan. The next generation uses new ones, see [next-generation-plan.md](next-generation-plan.md).
 
 | Phase | State |
 | --- | --- |
@@ -75,7 +93,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | 2E Player pages and match screen | Completed |
 | 2F Admin portal | Built, tested, and checked with your Super Admin account. Waiting for your review |
 | 2H Small games | Planned |
-| 2G Two-player test | Blocked until you create two test accounts |
+| 2G Two-player test | Postponed by the owner. Needs two test accounts |
 | 2I Unity games | Blocked until the rules and the installs are approved |
 | 2J Production preparation | Blocked until hosting and a domain exist |
 

@@ -1,5 +1,32 @@
 # Testing report
 
+## Phase 2A, concepts for the public website, 28 December 2026
+Checked in Edge on this PC. Phone and tablet sizes were simulated. These are previews, so the tests of the running application were not repeated. Its code was not changed.
+
+| Check | Result |
+| --- | --- |
+| Overview, three concepts and three game pages, English and Arabic, at 320, 360, 390, 768, 1024, 1440 and 1920 px (98 views) | No sideways scrolling, no cut text, no missing pictures, no browser errors, one main heading each |
+| Accessibility scan (WCAG 2.2 A and AA) of the same pages at 390 and 1440 px | No fault |
+| Introduction pages of all 19 games, both languages, at 360 and 1440 px (76 views) | All open. Six offer Play, 13 say Coming soon and offer none |
+| Text on pictures, measured against the picture behind it, 24 views after the fixes | Every text reaches the needed contrast |
+| Keyboard only, all three concepts, both languages | Every stop is visible and has a ring. Menu, LUX, turning a character, character file and Escape work |
+| Reduced motion | The gate stands still, LUX doesn't move. The Pause button stops LUX too |
+| Code typed into LUX's question field | Is not run |
+
+**Found and fixed:** white text was too weak on the orange of Basket Clash and on several pictures in concept C and the game pages. Characters disappeared under the shade on tablets. Concept C loaded 1.6 MB of pictures on a phone, now 0.3 MB.
+
+**Loaded at the start, before scrolling:**
+
+| | Pictures, computer | Pictures, phone | Script and LUX |
+| --- | --- | --- | --- |
+| Concept A | 1.3 MB | 0.7 MB | 54 KB |
+| Concept B | 0.4 MB | 0.3 MB | 54 KB, then about 640 KB compressed for LUX |
+| Concept C | 0.8 MB | 0.3 MB | 53 KB |
+
+The goal in [public-website-requirements.md](public-website-requirements.md) is 600 KB of pictures. A misses it on both sizes and C on a computer. That has to be solved when the chosen concept is built.
+
+**Not tested:** real phones, Safari, Firefox, screen readers, slow connections, weak graphics cards.
+
 ## Phase 2F, admin portal, 26 December 2026
 Checked in Edge on this PC with sample data and sample staff accounts, and then with the real Super Admin account on the live data. Phone and tablet sizes were simulated, not tried on real devices. Nothing was changed in the live data.
 

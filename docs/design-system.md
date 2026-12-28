@@ -1,5 +1,7 @@
 # Design system
 
+> **Proposed, not in use:** the public website gets its own light look on top of the same colours. The three concepts test different fonts and layouts, see [next-generation-plan.md](next-generation-plan.md), point 8. This page is updated after your choice.
+
 > **Version 0.2.0, Direction C.** In use on every player page, in all six games and in the admin portal. The portal uses the same parts in a quieter way, described at the end.
 
 **Idea.** A calm black (or ivory) room with bright toys in it. Each game owns one colour and one 3D scene. Gold belongs to the brand and to the main button, so it means something again.

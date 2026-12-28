@@ -1,5 +1,7 @@
 # 3D asset pipeline
 
+> The plan for characters in Blender is in [blender-production-pipeline.md](blender-production-pipeline.md). Photoshop 2026, Illustrator 2026 and Figma are installed on this PC. The code method below now also makes simple human figures and one `.glb` file of LUX for the website (659 KB).
+
 ## Today
 **No Blender, Unity, ffmpeg or Python is installed on this PC**, and nothing was installed for this phase. The preview pictures are real 3D renders made another way: the shapes are written in code, then ray traced in Microsoft Edge on the PC's graphics card (RTX 4050) with three.js 0.170 and three-gpu-pathtracer 0.0.23. The source is in [design/v0.2.0/art-source](../design/v0.2.0/art-source).
 
@@ -11,7 +13,7 @@
 
 It draws in small tiles. A single long step makes Windows reset the graphics card, and every later picture comes out empty. That happened once in phase 2D.
 
-It can export pictures only. It has **not** produced any `.blend`, `.fbx` or `.glb` file.
+Besides pictures it has produced one `.glb` file, the LUX preview. It has **not** produced any `.blend` or `.fbx` file.
 
 ## Next: Blender
 Blender is free and becomes the main tool for characters and for models used in Unity.

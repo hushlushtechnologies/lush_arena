@@ -101,6 +101,20 @@ Built and tested on this PC. **Phase 2F, the admin portal, is also checked with 
 | Design system | New colours, corners and buttons, shared with the admin portal. See [design-system.md](design-system.md) |
 | Pictures | 65 files, 1352 KB together, in [asset-list.md](asset-list.md) |
 
+## Next generation, phase 2A (26 to 28 December 2026)
+Previews and plans only. **The running application was not changed.** Overview: [next-generation-plan.md](next-generation-plan.md).
+
+| Part | What is there |
+| --- | --- |
+| Study of the reference sites | [competitor-design-analysis.md](competitor-design-analysis.md) |
+| Three homepage concepts | English and Arabic, phone to desktop, in [design/v0.2.0/public-website](../design/v0.2.0/public-website/README.md) |
+| Introduction pages | A working preview for all 19 games, with real screenshots of the six playable ones |
+| Six characters | Concept pictures, turnable. Not final models |
+| LUX in 3D | Moves in concept B, answers with fixed rules. No AI service |
+| Lettering | Own styles for six games, one shared style for the other 13, all as live text |
+| Plans | Website, characters, Blender, LUX, movement, marketing |
+| Checks | 98 page views without a finding, see [testing-report.md](testing-report.md) |
+
 ## Tests, 26 December 2026
 
 | Test | Result |

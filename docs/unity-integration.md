@@ -2,6 +2,8 @@
 
 **State: planned. Unity is not installed and nothing has been tested.** Unity is used only for LUSH HUNT, LUSH ESCAPE and later 3D games. The site, the portal and the small games stay as they are. The proposed decision is in [ADR 5](adr/0005-unity.md).
 
+> **Checked on 26 December 2026:** the newest long-term version is [Unity 6.7 LTS](https://unity.com/blog/unity-6.7-lts-is-now-available). Version 6.0 is [no longer supported](https://unity.com/releases/unity-6/support), and 6.3 LTS is supported until December 2027. **Proposal: 6.7 LTS.** The web version should use WebGL 2, which runs on more devices. WebGPU can follow. Order: LUSH HUNT, then LUSH ESCAPE. LUSH CLASH is built without Unity.
+
 ## Before starting
 
 | Step | Who |
