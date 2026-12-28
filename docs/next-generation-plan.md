@@ -121,7 +121,7 @@ None of them is active. Each needs your yes.
 **New:** Three.js for LUX. **Kept:** Next.js, React, Tailwind, Motion, Phaser, NestJS, Socket.IO, Supabase. **Not added:** GSAP, Rive, a second 3D framework, a search database, a second sign-in.
 
 ## 21. Open work
-Everything that is still open, with priorities: [pending-work.md](pending-work.md). The most important ones before going public are the match test with two real players, the check of the admin portal with your account, real phones, Safari and Firefox, screen readers, a load test, a backup test, email, hosting and an outside security check.
+Everything that is still open, with priorities: [pending-work.md](pending-work.md). The most important ones before going public are the match test with two real players, two-step sign-in for the Super Admin account, real phones, Safari and Firefox, screen readers, a load test, a backup test, email, hosting and an outside security check.
 
 ## 22. Roadmap
 The letters are new. In older documents 2A to 2J meant something else.
