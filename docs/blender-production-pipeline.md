@@ -1,21 +1,30 @@
 # Blender production pipeline
 
-**State: planned. Blender is not installed on this PC, and no `.blend` or `.fbx` file exists.**
+**State, 28 December 2026: Blender 5.3.1 is installed, with the owner's yes. The six characters exist as Blender scenes and as pictures for concept A. There is no movable version for the website or Unity yet, except the earlier LUX.**
+
+## What was made
+| | |
+| --- | --- |
+| Scenes | Six characters and one world, in `design/v0.2.0/art-source/blender/scenes`. 42 MB, only on this PC and not in Git |
+| Scripts | Everything is written in Python and can be made again: [art-source/blender](../design/v0.2.0/art-source/blender/README.md) |
+| Starting point | Bodies of the four human figures and NITRO come from the free [Human Base Meshes](https://www.blender.org/download/demo-files/) of Blender Studio (CC0, free for any use). Faces, proportions, hair, clothes and equipment were reshaped or made for this project |
+| Pictures | Full figure, portrait, 16 views each, hero, three game worlds, 23 game icons |
+
+**Honest limit:** much stronger than the figures made in code, but not film quality. Skin, cloth folds, hands and hair of a professional character artist would still be a clear step up.
 
 ## What this PC has
 
 | Tool | State |
 | --- | --- |
-| Blender, Unity, Substance Painter, After Effects | Not installed |
+| Blender 5.3.1 | Installed on 28 December 2026 |
+| Unity, Substance Painter, After Effects | Not installed |
 | Photoshop 2026, Illustrator 2026, Figma | Installed |
 | Graphics card | RTX 4050 Laptop, good enough for modelling and still pictures |
 | Memory | 16 GB. Enough for one character at a time |
 | Free space | 85 GB on C, 129 GB on D |
 
-## Install proposal
-**Blender 5.2 LTS**, free, from blender.org. Released in July 2026 and supported until July 2028, so files keep opening the same way during the whole project. Blender 5.3 is newer, but without long support. I tell you the exact file and size before I download anything.
-
-Version facts: [endoflife.date](https://endoflife.date/blender). The Blender site itself refused my automatic request, so I check it again before the download.
+## Version
+**Blender 5.3.1.** The first proposal was 5.2 LTS, which has longer support. The scenes are made by scripts, so they can be built again if we change the version. Decide this before an artist starts to work in the files.
 
 ## Who does what
 
@@ -23,12 +32,12 @@ Version facts: [endoflife.date](https://endoflife.date/blender). The Blender sit
 | --- | --- | --- |
 | Hard surfaces: LUX, props, trophies, boards, blocks | Yes | Better detail |
 | Rooms and buildings from parts | Yes | Better composition |
-| Faces, hair, cloth, hands of RAIDEN, NOVA, BLAZE and PIXEL | Rough only | **Needed for studio quality** |
+| Faces, hair, cloth, hands of RAIDEN, NOVA, BLAZE and PIXEL | Done as a first version, see above | **Needed for film quality** |
 | Skeleton and weights | Simple ones with Rigify | Needed for good shoulders and faces |
 | Movement | Robot, simple loops | Needed for human walking, talking, acting |
 | Light, cameras, rendering, sizes, export, checks | Yes, repeatable | – |
 
-This is the honest limit: code can make a convincing robot. It can't sculpt a convincing face. For the four human characters I suggest one freelance character artist, with the concept pictures and the [character bible](character-bible.md) as the brief.
+For the last step in quality on the human characters I suggest one freelance character artist, with the concept pictures and the [character bible](character-bible.md) as the brief.
 
 ## Steps for one character
 
@@ -78,8 +87,8 @@ Source files are large. They stay out of normal Git and go to Git LFS or shared 
 ## Check before a file is accepted
 Real size in metres, feet at zero, looking the right way, no hidden parts, limits kept, licence of every texture written down, opened once in the site or in Unity.
 
-## Until Blender is approved
-Pictures can still be made with the tool in [design/v0.2.0/art-source](../design/v0.2.0/art-source): shapes written in code and ray traced on this PC. All concept pictures come from there. Its limits are described in [3d-asset-pipeline.md](3d-asset-pipeline.md).
+## The older picture tool
+The covers and banners of the portal were made with the tool in [design/v0.2.0/art-source](../design/v0.2.0/art-source): shapes written in code and ray traced on this PC. Its limits are described in [3d-asset-pipeline.md](3d-asset-pipeline.md).
 
 ## Substance Painter and After Effects
 Useful, not required. Blender can paint textures, and videos can be cut from rendered pictures. Buy them only if your artist asks for them.

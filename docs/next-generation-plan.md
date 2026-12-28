@@ -27,6 +27,8 @@ Full list with priorities: [ui-ux-audit.md](ui-ux-audit.md).
 Structure, addresses, all 14 sections, game pages, speed limits: [public-website-requirements.md](public-website-requirements.md).
 
 ## 8. Three concepts to choose from
+**Your choice on 28 December 2026: concept A.** You liked its movement, but not the characters. It was redrawn on the same day in the colours of your three reference pictures: ice blue, violet, near-black and yellow, with six new characters from Blender, live 3D around the hero and Motion for every other movement. B and C stay for comparison only. The table shows the state before that.
+
 Open [http://localhost:3300/site/](http://localhost:3300/site/) while the design server runs. All three have real content, both languages, phone and desktop, and a LUX that answers with fixed rules.
 
 | | A: The World | B: LUX Talks | C: The Title Wall |
@@ -38,13 +40,13 @@ Open [http://localhost:3300/site/](http://localhost:3300/site/) while the design
 | Weak point | Needs the most new artwork | Depends on one very good character | Characters come second |
 | Pictures at the start, computer / phone | 1.3 MB / 0.7 MB | 0.4 MB / 0.3 MB, plus about 640 KB for LUX after the page | 0.8 MB / 0.3 MB |
 
-**My recommendation: B as the base, with the gate scene of A as the opening of the Originals section.** You asked for a character-driven brand, and a guide who reacts is the one thing neither reference site has. The lettering of C should be used for the game pages in any case.
+**My recommendation at that time: B as the base, with the gate scene of A as the opening of the Originals section.** You asked for a character-driven brand, and a guide who reacts is the one thing neither reference site has. The lettering of C should be used for the game pages in any case.
 
 ## 9. Characters
-LUX, RAIDEN, NOVA, BLAZE, PIXEL and NITRO exist as concept pictures. **RAIDEN needs another name**, because it is an established character in several well-known game series. Details: [character-bible.md](character-bible.md).
+LUX, RAIDEN, NOVA, BLAZE, PIXEL and NITRO exist as second versions made in Blender, waiting for your approval. **RAIDEN needs another name**, because it is an established character in several well-known game series. Details: [character-bible.md](character-bible.md).
 
 ## 10. Blender
-Not installed. Proposal: Blender 5.2 LTS, LUX first, a freelance artist for the four human faces. Details: [blender-production-pipeline.md](blender-production-pipeline.md).
+Blender 5.3.1 is installed. All six characters and four places are built with it. Next: movable models, LUX first. Details: [blender-production-pipeline.md](blender-production-pipeline.md).
 
 ## 11. Unity
 Not installed. Proposal: Unity 6.7 LTS, first a small test scene in the browser, then a decision. LUSH HUNT first, LUSH ESCAPE second. LUSH CLASH needs no Unity. Details and the open rules: [unity-integration.md](unity-integration.md).
@@ -99,7 +101,7 @@ Sizes, templates and rules: [marketing-asset-guidelines.md](marketing-asset-guid
 
 | Software | Needed for | Cost |
 | --- | --- | --- |
-| Blender 5.2 LTS | Characters | Free |
+| Blender 5.3.1, **installed** | Characters | Free |
 | Unity Hub and Unity 6.7 LTS with web support | HUNT and ESCAPE | Check whether your company may use the free plan. Needs a Unity account that you create |
 | Git LFS | Large source files | Free, storage may cost |
 
@@ -129,7 +131,7 @@ The letters are new. In older documents 2A to 2J meant something else.
 | Phase | Content | Ends with |
 | --- | --- | --- |
 | **2A** | Audit and study | This document. **Done** |
-| **2B** | Creative direction | **Your choice of concept, characters and names** |
+| **2B** | Creative direction | Concept A is chosen. **Open: your yes to the redrawn page and the characters, and a name for RAIDEN** |
 | 2C | Public website | All pages in the real application |
 | 2D | Characters | LUX as a real model, then the others |
 | 2E | LUX as companion | Fixed rules in website and portal |
@@ -159,7 +161,7 @@ My own working time, roughly. Your reviews, artists, lawyers and testers come on
 
 | Risk | What we do |
 | --- | --- |
-| Character quality. Code can't sculpt faces | LUX first, an artist for the humans |
+| Character quality below film level | Second version in Blender is much better. An artist for the last step |
 | Names and looks that belong to others | Lawyer before anything is published |
 | Unity on phones: large files, short battery | Test scene with limits before the decision |
 | Three pages change their address | Tests and links move together |
@@ -174,12 +176,12 @@ My own working time, roughly. Your reviews, artists, lawyers and testers come on
 
 | # | Question | My suggestion |
 | --- | --- | --- |
-| 1 | **Which concept: A, B, C or a mix?** | B, with the gate scene of A |
-| 2 | Are the six characters approved as a direction? | Yes, details later |
+| 1 | Which concept: A, B, C or a mix? | **Answered: A, redrawn** |
+| 2 | **Are the six new characters approved as a direction?** | Yes, details later |
 | 3 | A new name for RAIDEN? | RAYAN or KASHIF |
 | 4 | May guests still practise without an account? | Yes, as a quiet option on the sign-in page |
 | 5 | Public site inside the player application, with new addresses? | Yes |
-| 6 | Install Blender? | Yes, before phase 2D |
+| 6 | Install Blender? | **Answered: yes, done** |
 | 7 | An artist for the four human characters? | Yes, after LUX is done |
 | 8 | Install Unity and create an account? | Later, before phase 2H |
 | 9 | HUNT: what does the Keeper win, what happens when time runs out, who wins if two find it together? | Rules are proposed in [unity-integration.md](unity-integration.md) |
@@ -187,4 +189,4 @@ My own working time, roughly. Your reviews, artists, lawyers and testers come on
 | 11 | AI service for LUX? | Decide after phase 2E |
 | 12 | Lawyer for names, looks and Block Battle? | Yes, before anything is public |
 
-Only number 1 to 5 are needed now.
+Only number 2 to 5 are needed now.

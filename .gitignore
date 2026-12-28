@@ -18,3 +18,13 @@ playwright-report/
 design/**/out/
 design/**/queue/
 design/**/lux-out.mjs
+
+# Blender scenes, saved by the scripts in design/v0.2.0/art-source/blender
+design/**/blender/scenes/
+design/**/blender/r/
+design/**/blender/*2.blend
+design/**/blender/*1.blend
+design/**/blender/*.blend1
+design/**/blender/world.blend
+design/**/blender/*.npz
+__pycache__/

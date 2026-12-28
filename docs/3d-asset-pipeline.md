@@ -3,7 +3,7 @@
 > The plan for characters in Blender is in [blender-production-pipeline.md](blender-production-pipeline.md). Photoshop 2026, Illustrator 2026 and Figma are installed on this PC. The code method below now also makes simple human figures and one `.glb` file of LUX for the website (659 KB).
 
 ## Today
-**No Blender, Unity, ffmpeg or Python is installed on this PC**, and nothing was installed for this phase. The preview pictures are real 3D renders made another way: the shapes are written in code, then ray traced in Microsoft Edge on the PC's graphics card (RTX 4050) with three.js 0.170 and three-gpu-pathtracer 0.0.23. The source is in [design/v0.2.0/art-source](../design/v0.2.0/art-source).
+**New on 28 December 2026: Blender 5.3.1 is installed** and makes the characters, places and icons of concept A. Unity and ffmpeg are not installed. The older pictures of the portal are real 3D renders made another way: the shapes are written in code, then ray traced in Microsoft Edge on the PC's graphics card (RTX 4050) with three.js 0.170 and three-gpu-pathtracer 0.0.23. The source is in [design/v0.2.0/art-source](../design/v0.2.0/art-source).
 
 | Good for | Not good for |
 | --- | --- |
@@ -13,12 +13,12 @@
 
 It draws in small tiles. A single long step makes Windows reset the graphics card, and every later picture comes out empty. That happened once in phase 2D.
 
-Besides pictures it has produced one `.glb` file, the LUX preview. It has **not** produced any `.blend` or `.fbx` file.
+Besides pictures it has produced one `.glb` file, the LUX preview. `.blend` files come from Blender. No `.fbx` file exists yet.
 
 ## Next: Blender
 Blender is free and becomes the main tool for characters and for models used in Unity.
 
-1. You approve the install. I use the current long-term support version from blender.org and tell you its exact name and size first.
+1. Done: Blender is installed and the six characters exist as scenes.
 2. LUSH Bot is rebuilt as an editable model with a skeleton, faces and three animations: idle, action, victory.
 3. Repeated work (cameras, lights, sizes, file names, export) runs from Python scripts in the project, so every picture can be made again.
 4. People are made by a 3D artist, or bought as models with a commercial licence and adapted. That is your decision, see below.

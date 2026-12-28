@@ -15,7 +15,7 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Two-step sign-in is available to staff but not required.
 
 ## Redesign in progress
-- The three public website concepts are previews. They are not connected to accounts, and their characters are concept pictures.
+- The three public website concepts are previews. They are not connected to accounts, and their characters are pictures, only LUX can move. Concept A is chosen and redrawn, B and C show the old figures.
 - The name RAIDEN is used by several well-known games and must change before anything is published.
 - LUSH Bot exists as pictures only. It doesn't move.
 - The side promo of LUSH HUNT and the chest in its cover are from phase 2C. The new banner shows the chest in a warmer gold.

@@ -1,5 +1,26 @@
 # Testing report
 
+## Phase 2B, redrawn concept A, 28 December 2026
+Checked in Edge on this PC. Phone and tablet sizes were simulated. Previews only, so the tests of the running application were not repeated.
+
+| Check | Result |
+| --- | --- |
+| Overview, concepts and three game pages, English and Arabic, at 320, 360, 390, 768, 1024, 1440 and 1920 px (98 views) | No sideways scrolling, no cut text, no missing pictures, no browser errors |
+| Accessibility scan (WCAG 2.2 A and AA) at 390 and 1440 px | One message: the hint "Scroll to walk in" while it fades out. It is decoration and hidden from screen readers |
+| Introduction pages of all 19 games, both languages, 360 and 1440 px (76 views) | All open. Six offer Play, 13 say Coming soon |
+| Text on pictures and colours, measured | Enough contrast. Outlined words are read by their dark or white outline |
+| Keyboard only, both languages | 98 stops, all visible with a ring. Menu, LUX, turning a character and Escape work |
+| Pause button | Hero, rings, toys and LUX stand still, also after loading the page again. Scrolling and answers still work |
+| Reduced motion | The page stands still from the start and shows everything |
+| Smoothness while scrolling | About 120 pictures a second. With the processor slowed down four times, 60 or more. One short stop of about 0.2 to 0.3 seconds when live LUX loads |
+| Code typed into LUX's question field | Is not run |
+
+**Loaded at the start:** 548 KB of pictures on a computer and 346 KB on a phone, both under the goal of 600 KB. Before, it was 1.3 MB and 0.7 MB. Scripts are 715 KB before compression, most of it Three.js, which loads after the page is visible.
+
+**Found and fixed:** sideways scrolling from the big word in the footer, the character standing over the text in Arabic, grey specks on the edges of the 3D toys, a cropped team on tablets.
+
+**Not tested:** real phones, Safari, Firefox, screen readers, slow connections, weak graphics cards.
+
 ## Phase 2A, concepts for the public website, 28 December 2026
 Checked in Edge on this PC. Phone and tablet sizes were simulated. These are previews, so the tests of the running application were not repeated. Its code was not changed.
 

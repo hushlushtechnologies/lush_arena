@@ -7,8 +7,8 @@
 | Tool | Decision | For |
 | --- | --- | --- |
 | CSS | **Main tool** | Hover, reveals, scroll movement, page details. No download |
-| Motion 15 | **Keep.** Already in the player site | Changing cards, dialogs, lists, results |
-| Three.js | **Add, for live 3D only** | LUX, later the avatar |
+| Motion 15 (the new name of Framer Motion) | **Keep.** Already in the player site | Changing cards, dialogs, lists, results. In concept A also the scroll walk, the characters and all springs |
+| Three.js | **Add, for live 3D only** | LUX, and the first screen of concept A: hero with depth, light rings, toys |
 | React Three Fiber and Drei | Not now | Useful when several live scenes exist. One robot doesn't need them |
 | GSAP and ScrollTrigger | **Not needed** | CSS and Motion cover the same. Its own free licence, not an open one |
 | Rive | Not now | For flat vector characters. Ours are 3D |
@@ -48,7 +48,7 @@ Things that enter slow down at the end: `cubic-bezier(.2, .8, .2, 1)`. Things th
 1. The page scrolls normally. Nothing takes over the wheel.
 2. **Reduce motion** on the device: no scroll movement, no loops, only short fades. LUX is a still picture.
 3. Everything is readable without JavaScript and in browsers without scroll effects. Content is never hidden until an effect runs.
-4. Loops stop outside the screen and in a hidden tab.
+4. Loops stop outside the screen and in a hidden tab. **A visible button stops every permanent movement**, and the choice is remembered.
 5. Nothing flashes more than three times a second.
 6. In Arabic, sideways movement is mirrored.
 7. In a match, only the game moves. Characters react between turns, never over the field.

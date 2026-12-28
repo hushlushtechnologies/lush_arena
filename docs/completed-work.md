@@ -115,6 +115,18 @@ Previews and plans only. **The running application was not changed.** Overview: 
 | Plans | Website, characters, Blender, LUX, movement, marketing |
 | Checks | 98 page views without a finding, see [testing-report.md](testing-report.md) |
 
+## Next generation, phase 2B (28 December 2026)
+Concept A was chosen and redrawn. Still a preview: **the running application was not changed.**
+
+| Part | What is there |
+| --- | --- |
+| Look | Colours, lettering and shapes in the style of the owner's three reference pictures, in our own drawing |
+| Characters | All six made again in Blender, each from 16 sides |
+| Pictures | A hero, one world and three game worlds, 23 game icons |
+| Movement | The walk past the hero with live 3D, characters that change with a full turn, stacked game worlds, cards that react. One button stops all permanent motion |
+| Introduction pages | All 19 games in the new look |
+| Checks | 56 home page and game page views in 7 sizes and both languages, see [testing-report.md](testing-report.md) |
+
 ## Tests, 26 December 2026
 
 | Test | Result |

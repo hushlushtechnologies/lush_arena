@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Next generation, phase 2B, waiting for review.** The owner chose concept A. It has new colours, lettering and shapes, six new characters made in Blender, live 3D in the first screen, a button that stops permanent motion, and introduction pages in the same look for all 19 games. Only previews. The application did not change.
 - **Next generation, phase 2A.** Study of Aristocrat Gaming and 1win, plan, character bible, and three concepts for a public website with six original characters and a LUX that answers by fixed rules. Only previews in `design/v0.2.0/public-website` and documents. The application did not change.
 - **Phase 2F of 0.2.0, admin portal, waiting for review.** New layout for all 42 modules: a narrow side bar with nine groups, the modules of a group under the header, and "Go to a module" (Ctrl K). Neutral colours, gold only in the logo and to show where you are. All addresses, roles, reasons and audit entries stay as they were.
 - Tables fit the window, with headings, first column and actions always in view. Active filters are listed and can be removed one by one. One date filter for tables and charts.

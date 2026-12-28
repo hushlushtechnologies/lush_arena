@@ -1,17 +1,18 @@
 # Character bible
 
-**State: a proposal for your approval.** The pictures are **concept figures made in code**, good enough to judge the direction. They are not final models: no sculpted detail, no cloth texture, no skeleton. Names are working names.
+**State, 28 December 2026: second version, made in Blender, waiting for your approval.** The first figures were too weak, so all six were made again with real faces, hair, cloth and equipment. They are pictures from every side, not yet movable models. Names are working names.
 
-See all six: [cast overview](../design/v0.2.0/public-website/index.html) and the character sections of the three concepts.
+![The six characters](../design/v0.2.0/screenshots/characters-v2.webp)
+
+See all six from every side in the character section of [concept A](../design/v0.2.0/public-website/README.md). Concepts B and C still show the old figures.
 
 ## The world
-LUSH ARENA is a bright city of play. Its landmark is a large gold double ring, the same rings as in the logo. Each game is a district with its own weather, colour and host. LUX lives at the gate and knows the way to all of them.
+LUSH ARENA is a bright world of floating islands. Its landmark is a large double ring, the same rings as in the logo, violet and white with a golden diamond. Each game is a district with its own weather, colour and host. LUX lives at the gate and knows the way to all of them.
 
 ## What keeps them one family
 - About three heads tall, large eyes, big hands and shoes. They read well at 60 px.
-- **One gold ring somewhere on every character**: halo, bracelet, belt, ankle.
-- One main colour each, plus black, ivory and gold.
-- Clean shapes with soft edges. Enamel, cloth and brushed metal, never plain grey plastic.
+- One main colour each. Violet and yellow come back on everyone, because they are the colours of the website.
+- Clean shapes with soft edges. Knitted wool, leather, cloth and brass, never plain grey plastic.
 - Soft studio light from the left, warm light from behind.
 - Friendly rivals. They compete, tease and shake hands. Nobody fights, bleeds, smokes, drinks or carries a weapon.
 - Clothing suits an audience in the Gulf and everywhere else.
@@ -21,10 +22,10 @@ LUSH ARENA is a bright city of play. Its landmark is a large gold double ring, t
 | | LUX | RAIDEN | NOVA | BLAZE | PIXEL | NITRO |
 | --- | --- | --- | --- | --- | --- | --- |
 | Role | Guide and mascot | Treasure hunter | Escape specialist | All-round athlete | Puzzle inventor | Racing driver |
-| Outline to recognise | Round head, large halo | Goggles, scarf, long coat | Pointed hood | Curly hair, headband | Two buns, round glasses, wide coat | Large helmet |
-| Colour | Gold #D4AF37 | Green #2F7D55 | Blue #2A55E5 | Orange #E2541A | Berry #B01C4B | Lime #5B8A00 |
-| Look | White body, black screen face, gold joints | Green canvas coat, leather belt, brown boots | Blue suit with light lines, white hair | Red kit, gold ring emblem | Ivory coat, wine-red outfit and boots | Black suit, lime stripes, gold visor |
-| Carries | Nothing. Uses its hands | Lantern | A key of light | Basketball | Floating cubes | Gloves |
+| Outline to recognise | Round head, large halo | Wild hair, goggles, flying scarf, lantern | Hood, floating wire cube | Short curls, headband, ball on a finger | Two buns, round glasses, long coat | Large helmet |
+| Colour | White and violet | Yellow and brown | Deep blue | Red | Berry and white | Black and lime |
+| Look | White body, black screen face, violet ring, yellow hands | Ivory shirt, leather vest, yellow knitted scarf, violet backpack, dark blue trousers, boots | Blue hooded jacket, silver-violet hair, dark trousers, white shoes | Red kit with play sign, white bands, red shoes | White lab coat, yellow jumper, berry trousers and boots | Black racing suit with lime stripes, open visor |
+| Carries | Nothing. Uses its hands | Brass lantern | A cube of light lines | Basketball | Puzzle cube | Gloves |
 | Character | Curious, calm, never pushy | Patient, dry humour | Quiet, quick, plans ahead | Loud, warm, fair | Excited, a bit messy | Mysterious, proud |
 | Says | "Tell me your mood. I will find the game." | "If it is hidden, it wants to be found." | "Every locked door is a question." | "One more shot. Always one more." | "It is not broken. It is unsolved." | "Blink and you missed it." |
 | Hosts now | XO Clash | – | – | Basket Clash | Memory, Tower and Block | Reflex Battle |
@@ -32,7 +33,7 @@ LUSH ARENA is a bright city of play. Its landmark is a large gold double ring, t
 
 LUX has a screen instead of a face. Its expressions are drawn on that screen, so they are quick to make and work in every language.
 
-**LUX and today's LUSH Bot.** The portal shows a black robot with a halo. LUX is its new form: the same rings, now in white, black and gold as you described. If you approve LUX, the old pictures are replaced so there is one mascot, not two.
+**LUX and today's LUSH Bot.** The portal shows a black robot with a halo. LUX is its new form: the same rings, now in white, black, violet and yellow, the colours of your reference pictures. If you approve LUX, the old pictures are replaced so there is one mascot, not two.
 
 ## Names: possible conflicts
 From a web search on 26 December 2026. **It is not a trademark search.**
@@ -46,6 +47,8 @@ From a web search on 26 December 2026. **It is not a trademark search.**
 | PIXEL | Google's phones. A common word in games | Medium | Ask a lawyer |
 | NITRO | A common word in racing games | Low to medium | Ask a lawyer |
 
+**One look to check too:** PIXEL's cube with coloured tiles resembles a famous puzzle. The final model gets an own shape.
+
 Entries without a source below come from general knowledge and were not looked up. Before commercial use, a trademark lawyer should check all names and the final looks in the UAE, the EU and the USA.
 
 Sources: [Raiden, overview](https://en.wikipedia.org/wiki/Raiden), [Raiden in Mortal Kombat](https://en.wikipedia.org/wiki/Raiden_(Mortal_Kombat)), [Raiden in Metal Gear](https://www.wikiwand.com/en/articles/Raiden_(Metal_Gear)), [Riot Games' trademarks](https://trademarks.justia.com/owners/riot-games-inc-1359372/index.html).
@@ -56,15 +59,15 @@ Sources: [Raiden, overview](https://en.wikipedia.org/wiki/Raiden), [Raiden in Mo
 | --- | --- | --- |
 | Concept picture, full body | Yes | Yes |
 | Portrait | Yes | Yes |
-| More poses | Six: idle, think, point, present, run, celebrate | No |
+| More poses | Six, in the old colours | No |
 | Can be turned | Yes, 16 pictures | Yes, 16 pictures each |
 | 3D file for the website | Yes, 659 KB, 34,847 triangles, movable joints | No |
 | Movement | Greets, thinks, points, celebrates, blinks, looks around. Preview quality | No |
-| `.blend` or `.fbx`, textures, skeleton, face rig | No | No |
-| Material reference, close-up of the face | No | No |
+| Blender scene | Yes | Yes, posed with a simple skeleton |
+| Movable model for website or Unity, face rig, `.fbx` | Website only | No |
 
 ## What I need from you
-1. Is this the right style: friendly, three heads tall, clean shapes?
+1. Are these the right characters and the right style?
 2. Which characters are approved, changed or dropped?
 3. A new name for RAIDEN.
 4. Should some characters have an Arabic name or a regional background?

@@ -1,6 +1,6 @@
 # Design previews for 0.2.0
 
-**Newest: three concepts for the public website.** Run `node design/v0.2.0/serve.mjs` and open http://localhost:3300/site/. More in [public-website/README.md](public-website/README.md).
+**Newest: the redrawn concept A for the public website.** Run `node design/v0.2.0/serve.mjs` and open http://localhost:3300/site/. More in [public-website/README.md](public-website/README.md).
 
 **New pictures of phase 2D:** run the command below and open http://localhost:3300/pictures.html, or double-click [previews/pictures.html](previews/pictures.html). It shows the six covers, LUSH Bot's character sheet, the banners in English and Arabic, and the [social](social) pictures.
 
