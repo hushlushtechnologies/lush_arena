@@ -20,7 +20,7 @@ pants=garment(f,"pants",(258,256,257),lambda c:0.115<c[2]<1.0,off=lambda c:0.010
 # waistband, cuffs and collar in ribbed knit
 zc=part(f,258); top=f.v[f.S[258]][:,2].max(); P,Q=belt([Bj],(zc[0],zc[1],top-0.125),(2,-3),0.001,far=0.20); ribbon("hem",P,Q,0.050,0.010,rib,closed=True)
 for sx in (1,-1):
-    a,b=limb(f,(262,),sx,1.02,0.965); cuffring(Bj,b,b-a,0.040,0.009,rib,0.0,0.14); a,b=limb(f,(257,),sx,0.24,0.135); cuffring(Bp,b,b-a,0.036,0.007,rib,0.0,0.16)
+    a,b=limb(f,(262,),sx,1.02,0.965); cuffring(Bj,b,b-a,0.040,0.009,rib,0.0,0.14); a,b=limb(f,(257,),sx,0.24,0.135); cuffring(Bp,b,b-a,0.036,0.007,rib,0.0,0.100 if LIVE else 0.16)
 C=(0,0.02,1.18); cx=float(np.median(f.v[f.S[259]][:,0])); fr=f.v[f.S[259]]
 line=[(cx+0.006,-0.25,1.40),(cx+0.004,-0.25,1.30),(cx,-0.25,1.18),(cx-0.004,-0.25,1.06),(cx-0.006,-0.25,top-0.10)]; zipper([Bj],C,line,violet,steel,cy)
 # glowing seams: chest, sleeves
@@ -37,7 +37,7 @@ for sx in (1,-1):
     ribbon("glowsleeve",pp,qq,0.0085,0.0028,cy); ribbon("sleeveband",[p-q*0.0012 for p,q in zip(pp,qq)],qq,0.026,0.0022,violet)
     a,b=limb(f,(256,),sx,0.72,0.62); m_=(a+b)/2
     if sx>0:
-        for z_ in (0.0,-0.052): p2,q2=belt([Bp],m_+Vector((0,0,z_)),(0,5),0.002,72,far=0.13); ribbon("thigh",p2,q2,0.020,0.004,dark,closed=True); buckle(frame_at(p2,q2,14/72),0.030,0.026,steel,0.0026,0.007)
+        for z_ in (0.0,-0.052): p2,q2=belt([Bp],m_+Vector((0,0,z_)),(0,5),0.002,72,far=0.108 if LIVE else 0.13); ribbon("thigh",p2,q2,0.020,0.004,dark,closed=True); buckle(frame_at(p2,q2,14/72),0.030,0.026,steel,0.0026,0.007)
 # cross strap with a clip
 p,q=over([Bj],C,[(0.115,0.16,1.36),(0.120,0.02,1.46),(0.095,-0.12,1.37),(0.030,-0.2,1.24),(-0.06,-0.2,1.10),(-0.15,-0.12,0.99),(-0.17,0.02,0.96),(-0.12,0.15,1.03),(-0.02,0.20,1.16),(0.07,0.20,1.28),(0.115,0.16,1.36)],0.004,130); ribbon("strap",p,q,0.034,0.005,dark); stitches("st",p[4:-4],q[4:-4],0.026,violet,lift=0.006); M=frame_at(p,q,0.33); box("clip",(0.052,0.040,0.012),steel,0.005,3,M@Matrix.Translation((0,0,0.010))); box("cliplight",(0.030,0.007,0.004),cy,0.002,2,M@Matrix.Translation((0,0,0.0175)))
 hood(f,navy,rib,violet,R=(0.288,0.290,0.292),y0=-0.085,open_=140,amp=0.022,drop=0.13)

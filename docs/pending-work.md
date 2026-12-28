@@ -1,6 +1,6 @@
 # Pending work
 
-> **Now: approve the redrawn concept A and its characters.** The page and the plan are ready, see [next-generation-plan.md](next-generation-plan.md). The two-player test is postponed, the owner's decision of 26 December 2026.
+> **Now: decide about the public website in the real application (N2) and a new name for RAIDEN (N1).** The design and the characters are approved. The plan is in [next-generation-plan.md](next-generation-plan.md). The two-player test is postponed, the owner's decision of 26 December 2026.
 
 LUSH ARENA, state on 28 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
@@ -10,9 +10,9 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 
 | ID | Work | State |
 | --- | --- | --- |
-| N1 | Approve the redrawn concept A and the six characters, rename RAIDEN | Concept A chosen. **Waiting for the owner** |
-| N2 | Public website in the real application (2C) | Planned, starts after N1 |
-| N3 | Characters as movable models (2D) | Blender scenes exist. Starts after N1. An artist is optional for film quality |
+| N1 | A new name for RAIDEN | Concept A and the six characters are approved. **The name waits for the owner** |
+| N2 | Public website in the real application (2C) | Ready to start. **Needs the owner's yes** |
+| N3 | Characters as movable models (2D) | Done for the website, with idle, wave, walk and cheer. Open: more movements, files for Unity, a check on real phones. An artist is optional for film quality |
 | N4 | LUX with fixed rules in website and portal (2E) | Planned |
 | N5 | LUX in conversation (2E) | Blocked: needs an AI service and a yes to the cost |
 | N6 | Player portal: lobby, game pages, profile (2F) | Planned |

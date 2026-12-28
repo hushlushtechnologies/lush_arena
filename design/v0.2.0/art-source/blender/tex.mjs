@@ -1,0 +1,3 @@
+// tex.mjs <name> : the four baked pictures as WebP, each with the quality it needs
+import { createRequire } from "node:module"; import path from "node:path"; import { fileURLToPath } from "node:url"; const here = path.dirname(fileURLToPath(import.meta.url)), sharp = createRequire(path.join(here, "../../../../package.json"))("sharp"), n = process.argv[2], d = path.join(here, "r/bk");
+for (const [k, o, w] of [["col", { quality: 82, smartSubsample: true }], ["nrm", { quality: 86, smartSubsample: true }], ["orm", { quality: 74, smartSubsample: true }], ["glow", { quality: 80 }]]) await sharp(path.join(d, n + "_" + k + ".png")).webp({ ...o, effort: 6 }).toFile(path.join(d, n + "_" + k + ".webp"));

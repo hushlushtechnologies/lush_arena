@@ -1,6 +1,7 @@
 import bpy, math, os
 from mathutils import Vector, Matrix
 HERE=os.path.dirname(os.path.abspath(__file__))
+LIVE=bool(os.environ.get("LIVE")); TAG="_live" if LIVE else ""   # LIVE=1 builds a figure in its relaxed pose, for movement
 def gpu(sc,samples=64,w=900,h=1100,transparent=False):
     sc.render.engine="CYCLES"; p=bpy.context.preferences.addons["cycles"].preferences
     p.compute_device_type="OPTIX"; p.refresh_devices()

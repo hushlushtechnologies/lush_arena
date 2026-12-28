@@ -51,10 +51,10 @@ Today every cover shares one studio and one font. The proposal gives each game *
 
 Every title still needs a logo file, square, upright and wide pictures, a phone banner, environment and promotion pictures. That is the work of phases 2C, 2G and 2H.
 
-The hosts are described in [character-bible.md](character-bible.md). If you approve them, that page replaces the table below.
+The hosts are described in [character-bible.md](character-bible.md). They were approved on 28 December 2026, so that page replaces the table below.
 
 ## Characters
-Only LUSH Bot exists, as a model made in code. It can be drawn from any side, in eleven poses and with seven faces. It has no skeleton and can't move yet. The others are descriptions, not artwork.
+**Older plan, kept for its ideas.** The six approved characters exist as movable 3D models, see [character-bible.md](character-bible.md). The application still shows LUSH Bot, a model made in code, in eleven poses and with seven faces.
 
 | # | Character | Role | Look | Accessories | State |
 | --- | --- | --- | --- | --- | --- |

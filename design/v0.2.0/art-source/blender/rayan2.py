@@ -1,6 +1,6 @@
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from gear import *
-sc=bpy.context.scene; f=load("rayan","GEO-body_male_stylized"); O=bpy.data.objects; full=O["fullbody"]; shirt,pants=O["shirt"],O["pants"]
+sc=bpy.context.scene; f=load("rayan"+TAG,"GEO-body_male_stylized"); O=bpy.data.objects; full=O["fullbody"]; shirt,pants=O["shirt"],O["pants"]
 f.headbvh=BVHTree.FromPolygons([tuple(x) for x in f.rest],[tuple(p.vertices) for p in full.data.polygons]); bv=lambda *a:[hbvh(o) for o in a]
 Bf=BVHTree.FromPolygons([tuple(x) for x in f.v],[tuple(p.vertices) for p in full.data.polygons]); Bs,Bp=bv(shirt,pants)
 P_=lambda k,sx=None:(lambda v:(v if sx is None else v[f.rest[f.S[k]][:,0]*sx>0.003]).mean(0))(f.v[f.S[k]])
@@ -39,7 +39,7 @@ for pts,ns in rims:   # one row of stitches beside the edge
     da=sum((a[0]-(pts[i]+(pts[(i+1)%len(pts)]-pts[i-1]).normalized().cross(ns[i]).normalized()*0.016)).length for i,(a,b) in enumerate(inner)); db=sum((b[0]-(pts[i]-(pts[(i+1)%len(pts)]-pts[i-1]).normalized().cross(ns[i]).normalized()*0.016)).length for i,(a,b) in enumerate(inner)); g=[x[0] if da<db else x[1] for x in inner]
     stitches("st",[h[0] for h in g],[h[1] for h in g],0.0,thread,step=0.012,l=0.0075,r=0.0012,lift=0.0015)
 # --- belt with a big buckle and pouches
-wc=(f.v[f.S[258]].mean(0)*0.35+f.v[f.S[259]].mean(0)*0.65); wc[2]=f.v[f.S[258]][:,2].max()-0.045; P,Q=belt([Bs,Bp],wc,(3,-4),0.006); ribbon("belt",P,Q,0.044,0.0055,dark,closed=True); stitches("st",P+[P[0]],Q+[Q[0]],0.034,thread,lift=0.0068)
+wc=(f.v[f.S[258]].mean(0)*0.35+f.v[f.S[259]].mean(0)*0.65); wc[2]=f.v[f.S[258]][:,2].max()-0.045; P,Q=belt([Bs,Bp],wc,(3,-4),0.006,far=0.205 if LIVE else 0.6); ribbon("belt",P,Q,0.044,0.0055,dark,closed=True); stitches("st",P+[P[0]],Q+[Q[0]],0.034,thread,lift=0.0068)
 b=buckle(frame_at(P,Q,1.0/96*2),0.062,0.060,brass,0.0052,0.012); 
 def pouch(M,w,h,d,mat,flap):
     a=puffy(box("pouch",(w,h,d),mat,0.012,3,M@Matrix.Translation((0,0,d*0.5))),0.006,0.05,1,3); c=box("flap",(w*1.05,h*0.52,d*0.24),flap,0.007,3,M@Matrix.Translation((0,h*0.27,d*0.98))); subd(c,1); s=box("tab",(w*0.22,h*0.42,0.006),dark,0.002,2,M@Matrix.Translation((0,h*0.02,d*1.13))); return [a,c,s,rivet(M@Matrix.Translation((0,-h*0.10,d*1.15)),0.0065,brass)]
@@ -133,4 +133,4 @@ fl=glow("flame",(1.0,0.36,0.03),3.2); core=glow("flamecore",(1.0,0.78,0.36),9)
 subd(LT("flame",[(0.0001,0.070),(0.006,0.052),(0.017,0.028),(0.023,0.004),(0.018,-0.016),(0.0001,-0.024)],fl),1); subd(LT("flamecore",[(0.0001,0.034),(0.007,0.016),(0.011,0.0),(0.008,-0.012),(0.0001,-0.016)],core),1)
 pl=bpy.data.lights.new("lamp","POINT"); pl.energy=2.0; pl.color=(1,0.62,0.25); pl.shadow_soft_size=0.05; po=bpy.data.objects.new("lamp",pl); po.location=LM@Vector((0,0,0.03)); sc.collection.objects.link(po); O_=bpy.data.objects
 for n in ("lglass","flame","flamecore"): O_[n].visible_shadow=False
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,"rayan2.blend"),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,"rayan2"+TAG+".blend"),compress=True)

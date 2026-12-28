@@ -43,22 +43,29 @@ def ck(c):
     return True
 coat=garment(f,"coat",(259,260,263,262,258,6),ck,off=lambda c:0.022 if abs(c[0])>0.2 else 0.032,smoothit=14,mat=white,minoff=0.017)
 calm(coat,10,3)
-drape(f,coat,frames=26,shrink=-0.07,stiff=8,bend=0.9,mass=0.3,dist=0.012); solid(coat,0.006,sub=1); Bc=hbvh(coat)
-wz=f.v[f.S[258]][:,2].max()-0.040; wm=(f.v[f.S[258]].mean(0)*0.35+f.v[f.S[259]].mean(0)*0.65); sk_,edge,topl,An=skirt("coatskirt",[Bc,Bp],(wm[0],wm[1]),wz+0.020,0.60,24,white,flare=0.055,folds=(6,0.013),seed=3,r0add=-0.004,hipadd=0.030); rope("piping",edge,0.0036,violet,sides=8)
-wb=[cast([Bc],Vector((wm[0],wm[1],wz+0.018)),Vector((math.sin(a),-math.cos(a),0)),0.24) for a in An]; wp=[(Vector((wm[0],wm[1],wz+0.018))+Vector((math.sin(a),-math.cos(a),0))*(((h_[0]-Vector((wm[0],wm[1],wz+0.018))).length if h_ else 0.16)+0.004)) for a,h_ in zip(An,wb)]
+drape(f,coat,frames=26,shrink=-0.07,stiff=8,bend=0.9,mass=0.3,dist=0.012); solid(coat,0.006,sub=1); Bc=hbvh(coat); Bw=trunk(f,coat) if LIVE else Bc      # hanging sleeves don't count as waist
+wz=f.v[f.S[258]][:,2].max()-0.040; wm=(f.v[f.S[258]].mean(0)*0.35+f.v[f.S[259]].mean(0)*0.65); sk_,edge,topl,An=skirt("coatskirt",[Bw,Bp],(wm[0],wm[1]),wz+0.020,0.60,24,white,flare=0.055,folds=(6,0.013),seed=3,r0add=-0.004,hipadd=0.030); rope("piping",edge,0.0036,violet,sides=8)
+wb=[cast([Bw],Vector((wm[0],wm[1],wz+0.018)),Vector((math.sin(a),-math.cos(a),0)),0.24) for a in An]; wp=[(Vector((wm[0],wm[1],wz+0.018))+Vector((math.sin(a),-math.cos(a),0))*(((h_[0]-Vector((wm[0],wm[1],wz+0.018))).length if h_ else 0.16)+0.004)) for a,h_ in zip(An,wb)]
 for _ in range(6): wp=[wp[0]]+[(wp[i-1]+wp[i]*2+wp[i+1])/4 for i in range(1,len(wp)-1)]+[wp[-1]]
 ribbon("coatbelt",wp,[Vector((math.sin(a),-math.cos(a),0)) for a in An],0.036,0.007,white); stitches("st",wp,[Vector((math.sin(a),-math.cos(a),0)) for a in An],0.026,violet,lift=0.0085)
 for p,q in rimline(coat,0.002,16,sm=6):
     if sum(x.z for x in p)/len(p)>1.0 and max(x.z for x in p)-min(x.z for x in p)>0.25: rope("piping",p,0.0036,violet,closed=True,sides=8)
 C=(0,0.02,1.20); cx=float(np.median(f.v[f.S[259]][:,0]))
 for sx in (1,-1):  # lapels, pockets, sleeve cuffs
-    a=[(cx+sx*0.052,-0.24,1.405),(cx+sx*0.075,-0.25,1.34),(cx+sx*0.100,-0.25,1.27),(cx+sx*0.080,-0.25,1.19)]; p,q=over([Bc],C,a,0.004,30); T=Tubes(); V=[];F=[]
-    w=[0.030,0.052,0.066,0.060,0.036,0.008]; 
-    for i in range(30):
-        t=i/29; t_=(p[min(i+1,29)]-p[max(i-1,0)]).normalized(); s=t_.cross(q[i]).normalized()*(-sx if False else 1); W=float(np.interp(t,np.linspace(0,1,6),w)); 
-        for k in range(7): V.append(p[i]+s*(k/6-0.5)*W+q[i]*(0.004+0.004*math.sin(math.pi*k/6)))
-    for i in range(29):
-        for k in range(6): F.append((i*7+k,i*7+k+1,(i+1)*7+k+1,(i+1)*7+k))
+    V=[];F=[]; nr,nc_=30,8; front=lambda x,z:Bc.ray_cast(Vector((x,-0.6,z)),Vector((0,1,0)),0.62); zs=np.linspace(1.405,1.150,nr); E=[]      # the lapel folds back from the front edge of the coat and lies on it
+    for z in zs: E.append(next((x for x in np.arange(0.0,0.16,0.002) if front(cx+sx*x,float(z))[0] is not None),np.nan))
+    E=np.array(E); ok_=~np.isnan(E); E=np.interp(np.arange(nr),np.where(ok_)[0],E[ok_]); 
+    for _ in range(8): E[1:-1]=(E[:-2]+2*E[1:-1]+E[2:])/4
+    G_=np.zeros((nr,nc_)); X=np.zeros((nr,nc_)); W=np.interp(np.linspace(0,1,nr),[0,0.30,0.52,0.60,1.0],[0.034,0.050,0.062,0.052,0.004])
+    for r_,z in enumerate(zs):
+        for c_ in range(nc_):
+            X[r_,c_]=cx+sx*(E[r_]-0.003+W[r_]*c_/(nc_-1)); h=front(X[r_,c_],float(z)) if c_ else front(X[r_,c_]+sx*0.006,float(z)); G_[r_,c_]=h[0].y if h[0] is not None else np.nan
+        q=G_[r_]; g=~np.isnan(q); G_[r_]=np.interp(np.arange(nc_),np.where(g)[0],q[g]) if g.any() else np.nan
+    for _ in range(4): G_[1:-1]=np.minimum(G_[1:-1],(G_[:-2]+2*G_[1:-1]+G_[2:])/4)
+    for r_,z in enumerate(zs):
+        for c_ in range(nc_): V.append(Vector((X[r_,c_],G_[r_,c_]-0.0055-0.006*math.sin(math.pi*min(1,0.12+c_/(nc_-1)*0.88)),z)))
+    for r_ in range(nr-1):
+        for c_ in range(nc_-1): F.append((r_*nc_+c_,r_*nc_+c_+1,(r_+1)*nc_+c_+1,(r_+1)*nc_+c_)[::sx])
     o=mesh("lapel",V,F,white); solid(o,0.004,sub=1)
     a,b=limb(f,(262,),sx,1.12,1.07); _,P2,Q2=cuffring(Bc,b,b-a,0.044,0.007,white,0.001,0.14); stitches("st",P2+[P2[0]],Q2+[Q2[0]],0.034,violet,lift=0.0085)
     h=over([hbvh(sk_)],(wm[0],wm[1],0.86),[(wm[0]+sx*0.100,-0.22,0.86),(wm[0]+sx*0.145,-0.20,0.865),(wm[0]+sx*0.185,-0.14,0.87)],0.002,16,reach_=0.12); ribbon("pocket",h[0],h[1],0.024,0.005,white); stitches("st",h[0],h[1],0.016,violet,lift=0.0062)
@@ -78,15 +85,18 @@ L.append(rope("nosebridge",catmull([(-0.018*K,ey-f.er*1.54,ez+0.008*K),(0,ey-f.e
 bpy.context.view_layer.update()
 for o in L: o.matrix_world=f.headM@o.matrix_world
 for sx in (1,-1): shoe(f,sx,lea,wht,yel,wht,high=0.115,big=1.02)
-# the puzzle cube on the open hand
-cols=[(0.34,0.10,0.86),(1.0,0.56,0.04),(0.02,0.48,0.75),(0.92,0.10,0.28),(0.10,0.62,0.30),(0.88,0.86,0.92)]; ms=[]
-for i,c in enumerate(cols): m=principled("tile%d"%i,c,0.28,Coat_Weight=0.8); lift(m,0.10); ms.append(m)
-blk=principled("cubebody",(0.030,0.022,0.055),0.35,Coat_Weight=0.5); pm=part(f,273,1)*0.42+part(f,279,1)*0.58; cc=Vector(pm)+Vector((0.0,0.004,0.128)); s=0.046; MC=Matrix.Translation(cc)@Matrix.Rotation(-0.52,4,"Z")@Matrix.Rotation(-0.42,4,"X")@Matrix.Rotation(0.30,4,"Y"); rnd=random.Random(12)
-for x in (-1,0,1):
-    for y in (-1,0,1):
-        for z in (-1,0,1):
-            tw=Matrix.Rotation(0.42 if z==1 else 0,4,"Z"); lift_=0.012 if z==1 else 0; W=MC@Matrix.Translation((0,0,lift_))@tw@Matrix.Translation((x*s,y*s,z*s)); box("cubelet",(s*0.97,)*3,blk,0.005,3,W)
-            for ax,v in ((0,x),(1,y),(2,z)):
-                if v==0: continue
-                n=Vector([v if k==ax else 0 for k in range(3)]); fi=[(0,1),(0,-1),(1,1),(1,-1),(2,1),(2,-1)].index((ax,v)); mt=ms[fi] if rnd.random()<0.62 else ms[rnd.randrange(6)]; box("tile",(s*0.78,s*0.78,0.006),mt,0.007,4,W@n.to_track_quat("Z","Y").to_matrix().to_4x4()@Matrix.Translation((0,0,s*0.485)))
+# the gem puzzle above the open hand: twelve diamond pieces around a glowing core, two of them just coming loose
+cols=[(0.30,0.075,0.86),(1.0,0.56,0.03),(0.02,0.50,0.80),(0.95,0.12,0.36)]; ms=[]
+for i,c in enumerate(cols): m=principled("piece%d"%i,c,0.24,Coat_Weight=0.9); lift(m,0.10); ms.append(m)
+pm=part(f,273,1)*0.42+part(f,279,1)*0.58; s=0.052; cc=Vector(pm)+Vector((0.0,0.004,0.142)); MC=Matrix.Translation(cc)@Matrix.Rotation(-0.52,4,"Z")@Matrix.Rotation(-0.34,4,"X")@Matrix.Rotation(0.22,4,"Y"); k=0
+bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=s*0.98); o=bpy.context.object; o.name="gemcore"; o.data.materials.append(glow("gemglow",(1.0,0.66,0.14),2.6)); smooth(o); o.matrix_world=MC
+for i,j in ((0,1),(1,2),(0,2)):
+    for a in (1,-1):
+        for b in (1,-1):
+            q=3-i-j; e=[Vector((0,0,0)) for _ in range(4)]; e[0][i]=2*a; e[2][j]=2*b
+            for h_,z in ((1,1),(3,-1)): e[h_][i]=a; e[h_][j]=b; e[h_][q]=z
+            c=(e[0]+e[2])/2; n=c.normalized(); top=[(c+(p-c)*0.86)*s for p in e]; bot=[(c+(p-c)*0.60)*s*0.70 for p in e]; V=bot+top
+            if (e[1]-e[0]).cross(e[2]-e[0]).dot(n)<0: V=bot[::-1]+top[::-1]
+            g=mesh("gem",V,[(3,2,1,0),(4,5,6,7)]+[(x,(x+1)%4,(x+1)%4+4,x+4) for x in range(4)],ms[(k*7+k//4)%4]); mb=g.modifiers.new("b","BEVEL"); mb.width=0.0065; mb.segments=4; out=0.016 if k==5 else 0.026 if k==2 else 0.0045; g.matrix_world=MC@Matrix.Translation(n*out)@(Matrix.Rotation(0.35 if k==2 else 0,4,n)); 
+            st=torus("gemring",0.0125,0.0024,(0,0,0),(0,0,0),yel if (k*7+k//4)%4!=1 else wht,28,8); st.matrix_world=MC@Matrix.Translation(n*(out+c.length*s))@n.to_track_quat("Z","Y").to_matrix().to_4x4(); k+=1
 finish(f)

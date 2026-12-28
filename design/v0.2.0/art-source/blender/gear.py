@@ -8,6 +8,9 @@ def load(n,body):
     src=bpy.data.objects.get("fullbody"); f.full=src; return f
 def bodyfaces(f): return bpy.data.objects["fullbody"]
 def hbvh(o): bpy.context.view_layer.update(); return tree(o)
+def trunk(f,o):      # the same surface without its sleeves
+    from mathutils.kdtree import KDTree
+    arm=set(int(i) for k in (262,263,273) for i in f.S[k]); kd=KDTree(len(f.v)); [kd.insert(Vector(p),i) for i,p in enumerate(f.v)]; kd.balance(); dg=bpy.context.evaluated_depsgraph_get(); dg.update(); e=o.evaluated_get(dg); me=e.to_mesh(); V=[o.matrix_world@v.co for v in me.vertices]; F=[tuple(p.vertices) for p in me.polygons]; F=[q for q in F if kd.find(sum((V[i] for i in q),Vector())/len(q))[1] not in arm]; e.to_mesh_clear(); return BVHTree.FromPolygons(V,F)
 def cast(bvhs,c,d,far=0.6):       # outermost hit when coming from outside towards c
     best=None; o=Vector(c)+Vector(d)*far
     for b in bvhs:

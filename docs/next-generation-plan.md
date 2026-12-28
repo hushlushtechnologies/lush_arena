@@ -27,7 +27,7 @@ Full list with priorities: [ui-ux-audit.md](ui-ux-audit.md).
 Structure, addresses, all 14 sections, game pages, speed limits: [public-website-requirements.md](public-website-requirements.md).
 
 ## 8. Three concepts to choose from
-**Your choice on 28 December 2026: concept A.** You liked its movement, but not the characters. It was redrawn on the same day in the colours of your three reference pictures: ice blue, violet, near-black and yellow, with six new characters from Blender, live 3D around the hero and Motion for every other movement. B and C stay for comparison only. The table shows the state before that.
+**Your choice on 28 December 2026: concept A.** You liked its movement, but not the characters. It was redrawn on the same day in the colours of your three reference pictures: ice blue, violet, near-black and yellow, with six new characters from Blender, live 3D around the hero and Motion for every other movement. B and C stay for comparison only. **You approved the characters and this look on the same day.** The table shows the state before that.
 
 Open [http://localhost:3300/site/](http://localhost:3300/site/) while the design server runs. All three have real content, both languages, phone and desktop, and a LUX that answers with fixed rules.
 
@@ -43,10 +43,10 @@ Open [http://localhost:3300/site/](http://localhost:3300/site/) while the design
 **My recommendation at that time: B as the base, with the gate scene of A as the opening of the Originals section.** You asked for a character-driven brand, and a guide who reacts is the one thing neither reference site has. The lettering of C should be used for the game pages in any case.
 
 ## 9. Characters
-LUX, RAIDEN, NOVA, BLAZE, PIXEL and NITRO exist as second versions made in Blender, waiting for your approval. **RAIDEN needs another name**, because it is an established character in several well-known game series. Details: [character-bible.md](character-bible.md).
+LUX, RAIDEN, NOVA, BLAZE, PIXEL and NITRO are approved and exist as movable models. **RAIDEN needs another name**, because it is an established character in several well-known game series. Details: [character-bible.md](character-bible.md).
 
 ## 10. Blender
-Blender 5.3.1 is installed. All six characters and four places are built with it. Next: movable models, LUX first. Details: [blender-production-pipeline.md](blender-production-pipeline.md).
+Blender 5.3.1 is installed. All six characters and four places are built with it, and the characters are packed for the website. Next: files for Unity, when LUSH HUNT starts. Details: [blender-production-pipeline.md](blender-production-pipeline.md).
 
 ## 11. Unity
 Not installed. Proposal: Unity 6.7 LTS, first a small test scene in the browser, then a decision. LUSH HUNT first, LUSH ESCAPE second. LUSH CLASH needs no Unity. Details and the open rules: [unity-integration.md](unity-integration.md).
@@ -131,9 +131,9 @@ The letters are new. In older documents 2A to 2J meant something else.
 | Phase | Content | Ends with |
 | --- | --- | --- |
 | **2A** | Audit and study | This document. **Done** |
-| **2B** | Creative direction | Concept A is chosen. **Open: your yes to the redrawn page and the characters, and a name for RAIDEN** |
+| 2B | Creative direction | **Done.** Concept A and the characters are approved. Open: a name for RAIDEN |
 | 2C | Public website | All pages in the real application |
-| 2D | Characters | LUX as a real model, then the others |
+| 2D | Characters | **Website models done,** with four movements. More movements with the games that need them |
 | 2E | LUX as companion | Fixed rules in website and portal |
 | 2F | Player portal | New lobby, game pages, profile |
 | 2G | Six games | New look, same rules |
@@ -170,14 +170,14 @@ My own working time, roughly. Your reviews, artists, lawyers and testers come on
 | Arabic sounds translated | A native speaker reads all texts |
 | Too much at once | One phase, one review |
 
-**Limits of this phase:** the concepts are previews and not part of the application. Only LUX can move. There is no video, no voice and no AI service. The names were searched on the web, not in trademark registers. Real phones, Safari and Firefox were not tested.
+**Limits of this phase:** the concepts are previews and not part of the application. There is no video, no voice and no AI service. The names were searched on the web, not in trademark registers. Real phones, Safari and Firefox were not tested.
 
 ## 25. Your decisions
 
 | # | Question | My suggestion |
 | --- | --- | --- |
 | 1 | Which concept: A, B, C or a mix? | **Answered: A, redrawn** |
-| 2 | **Are the six new characters approved as a direction?** | Yes, details later |
+| 2 | Are the six new characters approved as a direction? | **Answered: yes, 28 December 2026** |
 | 3 | A new name for RAIDEN? | RAYAN or KASHIF |
 | 4 | May guests still practise without an account? | Yes, as a quiet option on the sign-in page |
 | 5 | Public site inside the player application, with new addresses? | Yes |

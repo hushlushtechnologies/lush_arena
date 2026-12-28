@@ -74,7 +74,7 @@ def cuffring(bvh,c,ax,w,th,mat,out=0.002,far=0.15,n=56):
     for i in range(n): t=2*math.pi*i/n; d=x*math.cos(t)+y*math.sin(t); h=cast([bvh],c,d,far); P.append(h[0]+d*out if h else Vector(c)+d*0.05); Q.append(d)
     for _ in range(2): P=[(P[i-1]+P[i]*2+P[(i+1)%n])/4 for i in range(n)]
     return ribbon("cuff",P,Q,w,th,mat,closed=True),P,Q
-def finish(f): bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,f.name+"2.blend"),compress=True)
+def finish(f): bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,f.name+"2"+TAG+".blend"),compress=True)
 
 def hood(f,mat,rim,lining=None,R=(0.188,0.215,0.205),y0=-0.075,open_=128,amp=0.012,seed=3,drop=0.12):
     K=f.k; c=Vector(f.F((0,0.012,1.655))); V=[];F=[];U=[]; nu,nv=60,30

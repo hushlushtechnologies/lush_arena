@@ -56,5 +56,5 @@ if __name__=="__main__":
     bpy.context.view_layer.update()
     keepset=faces(f,(44,29,27,37,28,45,47,49,46,48,6,273,359,285,284,278,283,282,277,279,272,280,274,275,281,286,276,262)); me=f.o.data; import bmesh; bm=bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[q for i,q in enumerate(bm.faces) if not keepset[i]],context="FACES"); bm.to_mesh(me); bm.free()
     subd(f.o,2)
-    np.savez(os.path.join(HERE,"rayan.npz"),rest=f.rest,v=f.v,headM=np.array(f.headM),eye=f.eye,er=f.er,k=f.k,o0=f.o0,**{"S%d"%k:v for k,v in f.S.items()})
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,"rayan1.blend"),compress=True)
+    np.savez(os.path.join(HERE,"rayan"+TAG+".npz"),rest=f.rest,v=f.v,headM=np.array(f.headM),eye=f.eye,er=f.er,k=f.k,o0=f.o0,**{"S%d"%k:v for k,v in f.S.items()})
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE,"rayan1"+TAG+".blend"),compress=True)

@@ -15,7 +15,10 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Two-step sign-in is available to staff but not required.
 
 ## Redesign in progress
-- The three public website concepts are previews. They are not connected to accounts, and their characters are pictures, only LUX can move. Concept A is chosen and redrawn, B and C show the old figures.
+- The three public website concepts are previews. They are not connected to accounts. Concept A is chosen and its characters move. B and C show the old figures.
+- The movable characters are lighter than their large pictures. Very close, small spots show under raised arms, BLAZE's shirt has a slightly darker patch at the lower back, and the edges of hair strands are simpler.
+- When live characters start, the page stops for up to 0.2 seconds, on a slow computer up to about 0.4.
+- The movable characters were tested in Edge on this PC only, not on real phones. If a device has no 3D, saves data or asks for less motion, the still picture stays.
 - The name RAIDEN is used by several well-known games and must change before anything is published.
 - LUSH Bot exists as pictures only. It doesn't move.
 - The side promo of LUSH HUNT and the chest in its cover are from phase 2C. The new banner shows the chest in a warmer gold.

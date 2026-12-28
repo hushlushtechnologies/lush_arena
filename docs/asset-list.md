@@ -1,6 +1,6 @@
 # Asset list
 
-> Pictures of the public website concepts are not part of the site yet. They are in `design/v0.2.0/public-website/art`. Those in `art/a` were made in Blender 5.3.1. The bodies of the human figures start from Blender Studio's Human Base Meshes 1.4.1 (CC0, no conditions). Everything else on them was made for this project.
+> Pictures of the public website concepts are not part of the site yet. They are in `design/v0.2.0/public-website/art`. Those in `art/a` were made in Blender 5.3.1. The bodies of the human figures start from Blender Studio's Human Base Meshes 1.4.1 (CC0, no conditions). Everything else on them was made for this project. The six movable models in `design/v0.2.0/public-website/models` come from the same scenes, with pictures painted from them. No outside texture or movement was used.
 
 Every picture the player site has, version 0.2.0. The files are in `apps/web/src/art`: 65 files, 1352 KB together. A page loads only the few it shows.
 

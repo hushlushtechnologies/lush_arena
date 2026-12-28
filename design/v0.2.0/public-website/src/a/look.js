@@ -2,7 +2,7 @@
 import { T, L, $, $$, calm, href, nameOf, badge, games, D } from "./base.js";
 export const A = "art/a/", two = (n, a, b, sizes) => `src="${A}${n}-${b}.webp" srcset="${A}${n}-${a}.webp ${a}w, ${A}${n}-${b}.webp ${b}w" sizes="${sizes}"`;
 export const i3 = (n, sizes = "220px", cls = "i3", lazy = true) => `<img class="${cls}" ${two("i-" + n, 220, 440, sizes)} width="440" height="440" alt="" ${lazy ? 'loading="lazy"' : ""}>`;
-const FW = { raiden: [697, 380], nova: [395, 215], blaze: [508, 277], pixel: [427, 233], nitro: [506, 276], lux: [953, 520] }; // width of the cut-out figures at 1100 and 600 high
+const FW = { raiden: [697, 380], nova: [395, 215], blaze: [508, 277], pixel: [420, 229], nitro: [506, 276], lux: [953, 520] }; // width of the cut-out figures at 1100 and 600 high
 export const figure = (id, sizes, cls = "", alt = "", lazy = true) => `<img class="${cls}" src="${A}f-${id}-1100.webp" srcset="${A}f-${id}-600.webp ${FW[id][1]}w, ${A}f-${id}-1100.webp ${FW[id][0]}w" sizes="${sizes}" width="${FW[id][0]}" height="1100" alt="${alt}" ${lazy ? 'loading="lazy"' : ""}>`;
 export const place = (k, cls = "", first) => `<picture class="${cls}"><source media="(max-aspect-ratio: 11/10)" srcset="${A}${k === "world" ? "world-tall" : "pt-" + k}-640.webp 640w, ${A}${k === "world" ? "world-tall" : "pt-" + k}-1080.webp 1080w" sizes="100vw"><img ${two(k === "world" ? "world" : "p-" + k, 1120, 1920, "100vw")} width="1920" height="1080" alt="" ${first ? 'fetchpriority="high"' : 'loading="lazy"'}></picture>`;
 // Icon or picture of each game, and the colour of its tile

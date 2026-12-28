@@ -127,6 +127,17 @@ Concept A was chosen and redrawn. Still a preview: **the running application was
 | Introduction pages | All 19 games in the new look |
 | Checks | 56 home page and game page views in 7 sizes and both languages, see [testing-report.md](testing-report.md) |
 
+## Next generation, phase 2D, characters for the website (28 December 2026)
+The owner approved the characters. Still a preview: **the running application was not changed.**
+
+| Part | What is there |
+| --- | --- |
+| Models | Six files for the website, 659 to 1,290 KB each, all inside the limits |
+| Movement | Idle, wave, walk, cheer. Blinking, smiling, looking at the pointer |
+| On the page | The chosen character is live 3D, can be turned by hand or with a slider, and has a button for each movement. The still picture stays as the fallback |
+| PIXEL | An own puzzle with twelve sides, a corrected coat, new pictures from all sides |
+| Checks | See [testing-report.md](testing-report.md) |
+
 ## Tests, 26 December 2026
 
 | Test | Result |

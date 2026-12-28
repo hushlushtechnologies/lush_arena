@@ -1,10 +1,12 @@
 # Character bible
 
-**State, 28 December 2026: second version, made in Blender, waiting for your approval.** The first figures were too weak, so all six were made again with real faces, hair, cloth and equipment. They are pictures from every side, not yet movable models. Names are working names.
+**State, 28 December 2026: approved by the owner today.** All six can move: they stand and breathe, wave, walk and cheer, and they look at the visitor. Names are working names.
 
 ![The six characters](../design/v0.2.0/screenshots/characters-v2.webp)
 
-See all six from every side in the character section of [concept A](../design/v0.2.0/public-website/README.md). Concepts B and C still show the old figures.
+![The movable models: wave, walk, cheer](../design/v0.2.0/screenshots/characters-moving.webp)
+
+See them move in the character section of [concept A](../design/v0.2.0/public-website/README.md). Concepts B and C still show the old figures.
 
 ## The world
 LUSH ARENA is a bright world of floating islands. Its landmark is a large double ring, the same rings as in the logo, violet and white with a golden diamond. Each game is a district with its own weather, colour and host. LUX lives at the gate and knows the way to all of them.
@@ -25,7 +27,7 @@ LUSH ARENA is a bright world of floating islands. Its landmark is a large double
 | Outline to recognise | Round head, large halo | Wild hair, goggles, flying scarf, lantern | Hood, floating wire cube | Short curls, headband, ball on a finger | Two buns, round glasses, long coat | Large helmet |
 | Colour | White and violet | Yellow and brown | Deep blue | Red | Berry and white | Black and lime |
 | Look | White body, black screen face, violet ring, yellow hands | Ivory shirt, leather vest, yellow knitted scarf, violet backpack, dark blue trousers, boots | Blue hooded jacket, silver-violet hair, dark trousers, white shoes | Red kit with play sign, white bands, red shoes | White lab coat, yellow jumper, berry trousers and boots | Black racing suit with lime stripes, open visor |
-| Carries | Nothing. Uses its hands | Brass lantern | A cube of light lines | Basketball | Puzzle cube | Gloves |
+| Carries | Nothing. Uses its hands | Brass lantern | A cube of light lines | Basketball | Puzzle of twelve coloured tiles around a glowing core | Gloves |
 | Character | Curious, calm, never pushy | Patient, dry humour | Quiet, quick, plans ahead | Loud, warm, fair | Excited, a bit messy | Mysterious, proud |
 | Says | "Tell me your mood. I will find the game." | "If it is hidden, it wants to be found." | "Every locked door is a question." | "One more shot. Always one more." | "It is not broken. It is unsolved." | "Blink and you missed it." |
 | Hosts now | XO Clash | – | – | Basket Clash | Memory, Tower and Block | Reflex Battle |
@@ -33,7 +35,7 @@ LUSH ARENA is a bright world of floating islands. Its landmark is a large double
 
 LUX has a screen instead of a face. Its expressions are drawn on that screen, so they are quick to make and work in every language.
 
-**LUX and today's LUSH Bot.** The portal shows a black robot with a halo. LUX is its new form: the same rings, now in white, black, violet and yellow, the colours of your reference pictures. If you approve LUX, the old pictures are replaced so there is one mascot, not two.
+**LUX and today's LUSH Bot.** The portal shows a black robot with a halo. LUX is its new form: the same rings, now in white, black, violet and yellow, the colours of your reference pictures. LUX is approved, so the old pictures are replaced when the new look comes into the real application, so there is one mascot, not two.
 
 ## Names: possible conflicts
 From a web search on 26 December 2026. **It is not a trademark search.**
@@ -47,7 +49,7 @@ From a web search on 26 December 2026. **It is not a trademark search.**
 | PIXEL | Google's phones. A common word in games | Medium | Ask a lawyer |
 | NITRO | A common word in racing games | Low to medium | Ask a lawyer |
 
-**One look to check too:** PIXEL's cube with coloured tiles resembles a famous puzzle. The final model gets an own shape.
+**One look was changed:** PIXEL's cube resembled a famous puzzle. PIXEL now carries an own one with twelve sides.
 
 Entries without a source below come from general knowledge and were not looked up. Before commercial use, a trademark lawyer should check all names and the final looks in the UAE, the EU and the USA.
 
@@ -59,17 +61,17 @@ Sources: [Raiden, overview](https://en.wikipedia.org/wiki/Raiden), [Raiden in Mo
 | --- | --- | --- |
 | Concept picture, full body | Yes | Yes |
 | Portrait | Yes | Yes |
-| More poses | Six, in the old colours | No |
+| More poses | Six, in the old colours | Through the movements |
 | Can be turned | Yes, 16 pictures | Yes, 16 pictures each |
-| 3D file for the website | Yes, 659 KB, 34,847 triangles, movable joints | No |
-| Movement | Greets, thinks, points, celebrates, blinks, looks around. Preview quality | No |
-| Blender scene | Yes | Yes, posed with a simple skeleton |
-| Movable model for website or Unity, face rig, `.fbx` | Website only | No |
+| 3D file for the website | Yes, 659 KB, 34,847 triangles, movable joints | Yes, 817 to 1,290 KB, 25,518 to 39,935 triangles, skeleton |
+| Movement | Idle, waves, walks, cheers, thinks, points, blinks, looks around | Idle, waves, walks, cheers, blinks, looks around |
+| Blender scene | Yes | Yes |
+| Mouth and face | Drawn on its screen | Blink, smile, open mouth, eyebrows. Not enough for speaking |
+| `.fbx` for Unity | No | No |
 
 ## What I need from you
-1. Are these the right characters and the right style?
-2. Which characters are approved, changed or dropped?
-3. A new name for RAIDEN.
-4. Should some characters have an Arabic name or a regional background?
+1. ~~Are these the right characters and the right style?~~ Yes, 28 December 2026.
+2. A new name for RAIDEN.
+3. Should some characters have an Arabic name or a regional background?
 
-After your yes, each character gets final sheets and a real model, see [blender-production-pipeline.md](blender-production-pipeline.md).
+How the models are made: [blender-production-pipeline.md](blender-production-pipeline.md).

@@ -2,6 +2,7 @@
 import { animate, scroll, inView, hover, press, stagger, spring, motionValue, springValue } from "motion";
 import { T, L, $, $$, calm, header, footer, btn, badge, facts, plansView, faqView, moodButtons, luxForm, lux, mount, feats, icon, games, game, nameOf, href, playHref, people, person, byHost, genre, D } from "./base.js";
 import { A, i3, figure, place, ICON, TONE, bio, tile, art, big, tag, turner, wireTurn, load, two } from "./look.js";
+import { cast, able, fetchAhead } from "./cast.js";
 const W = {
   h1: [["Enter a", "World of", "Play."], ["ادخل", "عالم", "اللعب."]], hint: ["Scroll to walk in", "مرّر للأسفل وادخل"], openNow: ["6 games open now", "6 ألعاب متاحة الآن"], team: ["The team is waiting.", "الفريق في انتظارك."],
   dev: ["In development", "قيد التطوير"], guide: ["Your guide", "مرشدك"], hold: ["Pause motion", "أوقف الحركة"], go: ["Play motion", "شغّل الحركة"],
@@ -73,18 +74,20 @@ function gestures() {
   keep(press(".btn, .mood, .cats button, .heads button", (el) => { animate(el, { scale: 0.94 }, { type: "spring", stiffness: 900, damping: 30 }); return () => animate(el, { scale: 1 }, { type: "spring", stiffness: 500, damping: 12 }); }));
 }
 function characters() {
-  const stage = $(".who-stage"); let turn = 0;
+  const stage = $(".who-stage"), crew = cast(); let turn = 0, near = false; onHold((v) => crew.hold(v)); keep(() => crew.stop());
   const show = async (id, by) => { const p = person(id), me = ++turn, moving = by && !calm(); chosen = id; for (const b of $$(".heads button")) b.setAttribute("aria-pressed", b.dataset.p === id); if (moving) await animate($(".turner img", stage), { opacity: 0, x: L.i ? 90 : -90, scale: 0.94 }, { duration: 0.16 }).finished; if (me !== turn) return;
-    stage.style.cssText = `--c:${TONE[id][0]};--p:${TONE[id][1]}`; stage.dataset.who = id; stage.innerHTML = who(p); const f = $(".turner", stage), spin = wireTurn(f); if (!moving) return;
+    stage.style.cssText = `--c:${TONE[id][0]};--p:${TONE[id][1]}`; stage.dataset.who = id; stage.innerHTML = who(p); const f = $(".turner", stage), spin = wireTurn(f); let live = near ? crew.show(f, id) : Promise.resolve(false); if (!moving) return;
+    if (able()) { f.classList.add("soon"); setTimeout(() => f.classList.remove("soon"), 500); live.then(() => f.classList.remove("soon")); } // a quick start needs no picture in between
     animate($$(".shade span", stage), { y: ["60%", "0%"], opacity: [0, 1] }, { type: "spring", stiffness: 190, damping: 16, delay: stagger(0.045) }); animate($("img", f), { opacity: [0, 1], x: [L.i ? -130 : 130, 0], scale: [0.9, 1] }, { type: "spring", stiffness: 210, damping: 19 }); animate($$(".who-a > *, .who-b > *", stage), { opacity: [0, 1], y: [26, 0] }, { duration: 0.5, ease: OUT, delay: stagger(0.045, { startDelay: 0.08 }) }); animate($$(".orbit", stage), { scale: [0.7, 1], opacity: [0, 1] }, { type: "spring", stiffness: 120, damping: 14 });
-    await Promise.race([load(id), new Promise((r) => setTimeout(r, 1200))]); if (me === turn) animate(0, 16, { duration: 1.25, ease: [0.3, 0, 0.2, 1], onUpdate: (n) => me === turn && spin(n) }); }; // one full turn, then the character faces you
+    if (await live || me !== turn) return; await Promise.race([load(id), new Promise((r) => setTimeout(r, 1200))]); if (me === turn) animate(0, 16, { duration: 1.25, ease: [0.3, 0, 0.2, 1], onUpdate: (n) => me === turn && spin(n) }); }; // no 3D: one full turn in pictures, then the character faces you
   for (const b of $$(".heads button")) b.onclick = () => show(b.dataset.p, true); for (const a of $$(".team a")) a.addEventListener("click", () => show(a.dataset.who, false)); show(chosen);
+  if (able()) { keep(inView(stage, () => { if (near) return; near = true; crew.show($(".turner", stage), chosen); }, { margin: "600px 0px" })); for (const b of $$(".heads button")) b.addEventListener("pointerenter", () => near && fetchAhead(b.dataset.p)); }
 }
 function guide() {
   let bot = null; const fig = $(".lux"), pose = { quick: "run", brain: "think" };
   lux(document, ({ text, games: list, mood }) => { bot?.set(mood.pose ?? pose[mood.id] ?? "idle"); $(".answer p").textContent = text; const fan = $(".fan"); fan.innerHTML = list.map((g) => tile(g, "200px")).join(""); if (!calm()) animate([...fan.children], { opacity: [0, 1], y: [60, 0], rotate: [L.i ? -8 : 8, 0] }, { type: "spring", stiffness: 240, damping: 18, delay: stagger(0.08) }); });
-  if (calm()) return; let gone = false; keep(() => { gone = true; bot?.pause(true); });
-  keep(inView(fig, () => { if (bot) return; (async () => { try { const { start } = await import("../lux-live.js"), box = document.createElement("div"); box.className = "bot"; box.style.opacity = 0; fig.append(box); bot = await start(box, "models/lux.glb", { paint: true }); if (gone) return bot.pause(true); animate(box, { opacity: 1 }, { duration: 0.4 }); fig.classList.add("live"); setTimeout(() => onHold((v) => !gone && bot.pause(v)), held ? 700 : 0); } catch (e) { console.info("LUX stays a picture:", e.message); } })(); }, { margin: "300px 0px" }));
+  if (calm()) return; let gone = false; keep(() => { gone = true; bot?.stop(); });
+  keep(inView(fig, () => { if (bot) return; (async () => { try { const { start } = await import("../lux-live.js"), box = document.createElement("div"); box.className = "bot"; box.style.opacity = 0; fig.append(box); bot = await start(box, "models/lux.glb", { paint: true }); if (gone) return bot.stop(); animate(box, { opacity: 1 }, { duration: 0.4 }); fig.classList.add("live"); setTimeout(() => onHold((v) => !gone && bot.pause(v)), held ? 700 : 0); } catch (e) { console.info("LUX stays a picture:", e.message); } })(); }, { margin: "300px 0px" }));
 }
 addEventListener("scroll", () => document.documentElement.classList.toggle("scrolled", scrollY > 30), { passive: true });
 mount(view, () => { off.forEach((f) => f?.()); off = []; for (const [n, p] of $$(".plan").entries()) p.insertAdjacentHTML("afterbegin", i3(PLAN[D.plans[n].id], "150px")); holdButton(); characters(); guide(); walkIn(); reveals(); gestures(); });

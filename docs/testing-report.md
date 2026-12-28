@@ -1,5 +1,37 @@
 # Testing report
 
+## Phase 2D, live characters of concept A, 28 December 2026
+Checked in Edge on this PC. Phone and tablet sizes were simulated. Previews only, so the tests of the running application were not repeated.
+
+| Check | Result |
+| --- | --- |
+| Overview, concepts and three game pages, English and Arabic, eight sizes from 320 to 1920 px, with the accessibility scan (WCAG 2.2 A and AA), 112 views. Concept A again at the end, 16 views | No sideways scrolling, no missing pictures, no browser errors, no accessibility fault |
+| Introduction pages of all 19 games, both languages, 76 views | All open |
+| All six characters on the page: standing, wave, walk, cheer, turned by hand | Clean, compared with the approved pictures from the front, the side and the back |
+| Many starts of the five people, with pictures in quick succession | No broken picture after the correction below |
+| Seven quick clicks from one character to the next | The last one stays, only one 3D view exists |
+| Language switched six times | Two 3D views alive, none left behind |
+| Pause button | Nothing changes on the page. The slider still turns a character |
+| Reduced motion | The still picture stays, no 3D is loaded |
+| Model file missing | The still picture stays and can be turned |
+| Slow connection, simulated, about 1.6 Mbit per second | The picture is there after 2 to 3 seconds, the live character after about 12 to 15 |
+| Keyboard only, both languages | All stops visible with a ring |
+| Real size | 1.91 to 1.96 m with hair or helmet. Feet at most 1.3 cm under the floor, at rest 0.7 cm |
+| File limits: 1.5 MB, 40,000 triangles, 60 bones | Kept: at most 1,290 KB, 39,935 triangles, 59 bones |
+
+**Smoothness** (graphics chip in its power-saving state): 80 pictures a second at rest, about 90 while walking in, 50 to 60 in a fast scroll through the page while two characters start. With the processor slowed down four times on a phone size: 65, 43 and 25.
+
+**Loaded at the start:** no 3D model. 1.4 MB on a computer and 1.2 MB on a phone before compression, 0.55 and 0.35 MB of it pictures. A character is loaded when its section comes near.
+
+**Found and fixed:**
+- The page stood still for almost two seconds when the first character started. Now the longest stop is about 0.2 seconds.
+- Stretched triangles for a moment while a character turned in. The clock of a busy browser can step back. The page now ignores that.
+- Changing the language while a character was loading left a 3D view behind and caused an error.
+- PIXEL's leg came through the coat while walking, and the pens sank into the pocket.
+- Torn edges on BLAZE's shirt, grey spots on RAIDEN's shoulders, shoe tips under the floor.
+
+**Not tested:** real phones, Safari, Firefox, screen readers, weak graphics cards.
+
 ## Phase 2B, redrawn concept A, 28 December 2026
 Checked in Edge on this PC. Phone and tablet sizes were simulated. Previews only, so the tests of the running application were not repeated.
 
