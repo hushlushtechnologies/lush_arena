@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `completed-work.md` is now one list of all finished features and modules, checked against the code. Each has a code for planning and says what it does not do yet.
 - **One step to go live.** `npm run live`, or the task Go live in VS Code, checks the committed code and sends it to GitHub, `main` included. Vercel then updates both websites, and Render updates the API when its files changed. The command waits for that: `/content/status` now names the version that runs.
 - **Codes can be optional during a review.** `STAFF_TWO_STEP=optional` and `EMAIL_CODE=optional` on the server lift the authenticator code for staff and the email code before rooms. Both stay required without these settings. Whoever has an authenticator app connected is still asked. The portal shows the state under System health. `npm run test:review` tests it.
 - The website no longer passes on the portal's API addresses, so staff passwords can't be tried there.

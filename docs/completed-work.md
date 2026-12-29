@@ -1,206 +1,187 @@
-# Completed work
+# Completed features and modules
 
-Nexora Gaming by Hush Lush Technologies. State on 29 December 2026, version 0.2.0 in work.
+Nexora Gaming by Hush Lush Technologies. State on 29 December 2026, version 0.2.0, at the start of phase 2.
 
-This file says what exists today. What is left is in [pending-work.md](pending-work.md). Both can be read without the code.
+This file says what exists today, checked against the code. What is left is in [pending-work.md](pending-work.md), and how it got here is in [changelog.md](changelog.md).
+
+**How to use it for a plan:** every part has a code. Write the code and what should happen, for example "GAME-2: characters who react". The last column says what the part does not do yet. A code in brackets, like (B9), is the same point in [pending-work.md](pending-work.md).
 
 ## In short
-- A public website in English and Arabic with six original characters, live 3D and an introduction page for all 19 games.
-- A free-play gaming area behind it, with six playable games, solo and against other people.
-- An admin portal with 42 modules and 13 staff roles.
-- Accounts and data are stored in a real Supabase project in Ireland.
-- Website, player area and admin portal have one look and run at the same time with one command.
-- It runs on one PC. It is not online yet, and outside players can't join yet. Everything the demo link needs from the code is built. The next steps are the owner's: [deployment.md](deployment.md).
 
-**No real money.** There are no deposits, wagers, cash prizes or payouts, and no switch to turn them on. Points are virtual: they can't be bought, sent, sold or redeemed.
-
-## Public website (new on 28 December 2026)
-
-| Area | What works |
+| | |
 | --- | --- |
-| Home page | Walk past the hero with live 3D, playable games, the three Nexora Originals as worlds, characters that turn and move, how it works, playing together, plans, coming games, questions |
-| Games | All 19 games with search and categories. Each has an introduction page. The six playable ones show a picture of a real round, the other 13 say Coming soon and have no Play button |
-| Characters, About | Own pages |
-| LUX | Suggests games for a mood. Fixed rules from the real game list, no AI service |
-| Way in | Signed out: Sign in and Join. Signed in: Enter the Arena. Play remembers the game through sign-in and registration. Guests can practise |
-| Calm mode | One button stops all permanent movement. Devices that ask for less motion get still pictures |
-| Search engines | Told to stay away until the owner opens the site (`SITE_PUBLIC=true`) |
+| Applications | Public website with player area, admin portal, game server |
+| Games | 6 playable, 13 announced as Coming soon |
+| Player area | 22 finished parts |
+| Admin portal | 42 modules in 9 groups, 13 staff roles |
+| Languages | English and Arabic for players, English for staff |
+| Online | Yes, on free plans, as a protected demo |
+| Money | None. No deposits, wagers, cash prizes or payouts, and no switch to turn them on |
 
-## Player area
+## 1. Public website
 
-| Area | What works |
+| Code | Part | What works | Not yet |
+| --- | --- | --- | --- |
+| WEB-1 | Home page | Walk past the hero with live 3D, playable games, three Nexora Originals as worlds, characters that turn and move, how it works, plans, coming games, questions | On a small, nearly square window the character covers some text |
+| WEB-2 | Game library | All 19 games with search and categories | |
+| WEB-3 | Game introduction pages | One for each of the 19 games. The six playable ones show a real round | Worlds for ten coming games (N10), videos (N11) |
+| WEB-4 | Characters page | Six characters in live 3D: stand, wave, walk, cheer, turn by hand | New name for RAIDEN (N1) |
+| WEB-5 | About page | Finished | |
+| WEB-6 | LUX, the guide | Suggests games for a mood, with fixed rules from the real game list | Free conversation (N5) |
+| WEB-7 | Way in | Sign in, Join, Enter the Arena. Play remembers the game through sign-in. Guests can practise | |
+| WEB-8 | Calm mode | One button stops all permanent movement | |
+
+## 2. Player area
+
+| Code | Part | What works | Not yet |
+| --- | --- | --- | --- |
+| PLAY-1 | Registration and sign-in | Register, email code, sign in, forgotten password | Real emails (C1), Google and Apple (D1), phone (D2) |
+| PLAY-2 | Entry rules | Age check, country check, recorded acceptance of the terms | An identity check. The age is declared by the player |
+| PLAY-3 | Account security | Two-step sign-in with an app, list of sessions, end a session, activity | Printed backup codes |
+| PLAY-4 | Lobby | Games, events, own progress, first steps for new players | Own character in the lobby (N6) |
+| PLAY-5 | Games and favourites | Browse, search, filter, sort, favourites, recent games | |
+| PLAY-6 | Solo play | Six games, three difficulty levels, results checked by the server | |
+| PLAY-7 | Playing together | Quick match, public rooms, private rooms with a code, invites, watching, chat, reactions, rematch, reconnecting | A test with two real accounts (B3). A server restart ends open matches (C3) |
+| PLAY-8 | Leaderboards | For each game, with ratings | |
+| PLAY-9 | Achievements | 15, awarded by the server | A trophy room (N6) |
+| PLAY-10 | Events | Timed events with their own leaderboard and a points reward | Tournaments with brackets (B9) |
+| PLAY-11 | Points | Earned by playing, spent on looks, full history. They can't be bought, sent or cashed out | |
+| PLAY-12 | Looks | 12 avatars, 4 accent colours, 1 badge | Own photos (B10) |
+| PLAY-13 | Membership | Free, Plus and Elite: compare, start, change, cancel. Sandbox only, nobody is charged | Payments (D4). "Early access" for Elite has no content yet |
+| PLAY-14 | Friends | Search, requests, friends, block, report | |
+| PLAY-15 | Groups | Create, join, leave | A chat or matches of their own |
+| PLAY-16 | Player profile | Statistics, match history, public, friends only or private | |
+| PLAY-17 | Notifications | Inside the site, with switches for each kind | Browser push (D3), email (C1) |
+| PLAY-18 | Help | Questions and answers, support tickets, conversation with staff | Attachments (B10) |
+| PLAY-19 | Play limits | Daily limit, breaks from a day to a month, self-exclusion for six months or a year | |
+| PLAY-20 | Settings | Profile, security, privacy, notifications, appearance, play limits, account | |
+| PLAY-21 | Close the account | Finished | Download of the own data (B4) |
+| PLAY-22 | Language and look | English, Arabic from right to left, light, dark, like the device | Arabic proofreading (C9) |
+
+## 3. Games
+
+The server decides every score. The rules are in [game-design](game-design/).
+
+| Code | Game | Solo | Together | Not yet |
+| --- | --- | --- | --- | --- |
+| GAME-1 | XO Clash | Yes | 2 players | |
+| GAME-2 | Memory Clash | Yes | 2 to 4 | Harder to cheat (B6) |
+| GAME-3 | Reflex Battle | Yes | 2 to 4 | Harder to cheat (B6) |
+| GAME-4 | Tower Clash | Yes | 2 to 4 | |
+| GAME-5 | Basket Clash | Yes | 2 to 4 | Larger court on tall phones (B7) |
+| GAME-6 | Block Battle | Yes | 2 to 4 | Trademark check (N12) |
+| GAME-7 | The frame around all six | Score, time, round, rules, sound switches, full screen, countdown, result, rematch | Same | A place, characters who react and a win scene for each game (N7), music and voices (N11) |
+
+**Coming soon, with a page but no game behind it:** NEXORA HUNT, NEXORA ESCAPE, NEXORA CLASH, Air Hockey, Target Clash, Penalty Clash, Survival Run, Math Rush, Word War, Connect Clash, Pool Clash, Carrom Clash, Chess Clash.
+
+## 4. Admin portal
+
+Every table can be searched, filtered, sorted and exported. Harmful actions ask first, sensitive ones need a written reason, and every change goes to an audit log that nobody can edit. The whole portal is in English only (B8).
+
+| Code | Module | What staff can do | Not yet |
+| --- | --- | --- | --- |
+| **Overview** | | | |
+| ADMIN-1 | Executive dashboard | See what waits for staff and the main numbers | |
+| ADMIN-2 | User analytics | See sign-ups, activity and returning players | |
+| ADMIN-3 | Game analytics | See which games are played, and how | |
+| **Finance** | | | |
+| ADMIN-4 | Revenue analytics | See membership revenue | Sandbox numbers until payments exist (D4) |
+| ADMIN-5 | Expenses | Add, change, delete | |
+| ADMIN-6 | Profit and loss | See revenue against expenses | Sandbox numbers (D4) |
+| **Players** | | | |
+| ADMIN-7 | Users | See, change, suspend, reactivate | |
+| ADMIN-8 | Account verification | Approve or reject an age check | An identity service |
+| ADMIN-9 | Player reports | Mark as handled or dismiss | |
+| ADMIN-10 | Responsible gaming | See limits, breaks and self-exclusions | |
+| **Games** | | | |
+| ADMIN-11 | Games | Add, change, publish, maintenance, coming soon, retire. A game without an engine can't be published | |
+| ADMIN-12 | Categories | Add, change, delete | |
+| ADMIN-13 | Providers | Add, change, delete | |
+| ADMIN-14 | Gaming rooms | See live rooms, close a room | |
+| ADMIN-15 | Matches | See, cancel | |
+| ADMIN-16 | Match results | Open a review, uphold, exclude from leaderboards. Nobody can rewrite a result | |
+| ADMIN-17 | Anti-cheat | Clear or confirm a flag | |
+| **Points and membership** | | | |
+| ADMIN-18 | Virtual wallets | Adjust points, with a reason | |
+| ADMIN-19 | Points records | See every movement | |
+| ADMIN-20 | Membership plans | Change texts and prices | |
+| ADMIN-21 | Subscriptions | See, cancel at renewal | |
+| ADMIN-22 | Digital products | Add, change, delete avatars, colours and badges | |
+| **Content** | | | |
+| ADMIN-23 | Banners | Add, change, delete | Upload of own pictures (N9). The home page banner has an old text (A5) |
+| ADMIN-24 | Content pages | Add, change, delete | |
+| ADMIN-25 | Events and promotions | Add, change, delete | Brackets (B9) |
+| ADMIN-26 | Advertisements | Add, change, delete. Shown to Free members only | |
+| ADMIN-27 | Notifications | Write and send to players inside the site | |
+| ADMIN-28 | Email templates | Change four templates in both languages | Real sending (C1) |
+| ADMIN-29 | Languages | Change texts of the site | |
+| ADMIN-30 | Partners | Add, change, delete | |
+| **Support** | | | |
+| ADMIN-31 | Customer support | Reply, internal note, assign, priority, resolve | Attachments (B10) |
+| ADMIN-32 | Complaints | The same, for complaints only | |
+| **Compliance** | | | |
+| ADMIN-33 | Regional availability | Open or close each of 16 countries | The final list (C6) |
+| ADMIN-34 | Legal documents | Write versions, publish | Final texts from a lawyer (C5) |
+| ADMIN-35 | Compliance reporting | See and print the figures | |
+| ADMIN-36 | Audit logs | See who changed what, when and why | |
+| **System** | | | |
+| ADMIN-37 | Security monitoring | See sign-in events, sign someone out everywhere | |
+| ADMIN-38 | Employees | Give or remove a role, reset a lost phone | |
+| ADMIN-39 | Roles and permissions | Change what each of 13 roles may do | |
+| ADMIN-40 | System health | See server, database and connected services | Alerts (C11) |
+| ADMIN-41 | Maintenance | Announce maintenance, stop new games | |
+| ADMIN-42 | General settings | Nine settings, for example minimum age and points for each win | |
+
+## 5. Characters and look
+
+| Code | Part | What exists | Not yet |
+| --- | --- | --- | --- |
+| LOOK-1 | Six characters | Movable 3D models made in Blender, plus pictures from 16 sides | More movements, files for Unity (N3), the new sign on LUX (N13) |
+| LOOK-2 | Logo | Nexora Gaming in the website's colours, in all applications | |
+| LOOK-3 | Covers | A 3D cover for all 19 games | |
+| LOOK-4 | Design system | One set of colours, type and parts for website, player area and portal, in light and dark | |
+| LOOK-5 | Social pictures | 18, in the older black and gold look | The new look |
+
+## 6. Server, safety and data
+
+| Code | Part | What exists | Not yet |
+| --- | --- | --- | --- |
+| BASE-1 | Game server | 110 functions, live rooms, every result checked again on the server | More than one server at a time (C3) |
+| BASE-2 | Database | Supabase in Ireland, 64 tables, 6 migrations | Automatic backups. The free plan has none |
+| BASE-3 | Accounts | Supabase keeps passwords and codes. Players and staff sign in separately | |
+| BASE-4 | Protection | Accounts lock after wrong passwords, limits for requests, no secret reaches the browser, tables are closed to browsers | An outside security test (C12) |
+| BASE-5 | Two-step sign-in for staff | Required online by default, can be [optional during a review](deployment.md#codes-during-a-review) | |
+| BASE-6 | Chat filter | A short list in English and Arabic | A full list and moderators (C8) |
+
+## 7. Online and tools
+
+| Code | Part | What exists | Not yet |
+| --- | --- | --- | --- |
+| HOST-1 | Website and portal | Online on Vercel, free plan | Own domain |
+| HOST-2 | Game server | Online on Render, free plan | It sleeps after 15 minutes without visitors and needs about a minute to wake |
+| HOST-3 | Updates | One step sends the work to GitHub, and the live sites update themselves. See [deployment.md](deployment.md#updating-the-live-sites) | |
+| HOST-4 | Work on the PC | `start.cmd` or `npm run dev` starts everything, `npm run status` shows what runs | |
+
+## Tests
+
+| Test, 29 December 2026 | Result |
 | --- | --- |
-| Accounts | Register with an email code, sign in, reset the password, see and end sessions, two-step sign-in, close the account |
-| Entry rules | Age check (18, a setting), country check, recorded acceptance of the terms |
-| Games | Browse, search, filter, sort, favourites, recent games |
-| Solo play | Six games, three difficulty levels, results checked by the server |
-| Playing together | Quick match, public and private rooms, invites, spectators, chat, reactions, rematch, reconnecting |
-| Progress | Statistics, ratings, leaderboards, 15 achievements, timed events |
-| Points | Earned by playing, spent on cosmetics, with a full history |
-| Membership | Free, Plus (AED 19 a month) and Elite (AED 49 a month). Sandbox only: nobody is charged. |
-| Social | Friends, requests, groups, block, report |
-| Help | FAQs, support tickets, conversation with staff |
-| Play limits | Daily limit, breaks, self-exclusion |
-| Look and language | English, Arabic (right to left), light (default), dark and system themes |
-
-## Games
-
-| Playable now | Coming soon (a page only, no Play button) |
-| --- | --- |
-| XO Clash, Memory Clash, Reflex Battle, Tower Clash, Basket Clash, Block Battle | NEXORA HUNT, NEXORA ESCAPE, NEXORA CLASH, Air Hockey, Target Clash, Penalty Clash, Survival Run, Math Rush, Word War, Connect Clash, Pool Clash, Carrom Clash, Chess Clash |
-
-The server decides every score. The rules of each game are in [game-design](game-design/).
-
-## Admin portal
-
-| Group | Modules |
-| --- | --- |
-| Overview | Executive dashboard, User analytics, Game analytics |
-| Finance | Revenue analytics, Expenses, Profit and loss |
-| Players | Users, Account verification, Player reports, Responsible gaming |
-| Games | Games, Categories, Providers, Gaming rooms, Matches, Match results, Anti-cheat |
-| Points and membership | Virtual wallets, Points records, Membership plans, Subscriptions, Digital products |
-| Content | Banners, Content pages, Events and promotions, Advertisements, Notifications, Email templates, Languages, Partners |
-| Support | Customer support, Complaints |
-| Compliance | Regional availability, Legal documents, Compliance reporting, Audit logs |
-| System | Security monitoring, Employees, Roles and permissions, System health, Maintenance, General settings |
-
-The portal has its own quieter design since phase 2F: a narrow side bar with the groups, "Go to a module" with Ctrl K, tables that fit the window, and a dashboard that starts with the work that is waiting. Tables can be searched, filtered and exported. Details show who changed a record. Sensitive actions need a written reason. Staff changes go to an audit log that nobody can edit, and match results can't be rewritten.
-
-## Supabase
-
-| Step | State |
-| --- | --- |
-| Database, certificate and all tables | Working |
-| Accounts, email codes, password reset | Working |
-| Public sign-up through Supabase's own address | Off, so nobody can skip the age and country checks |
-| First player registered on the site | Done |
-| First Super Admin | Done |
-| Solo games, checked and saved by the server | Working (Tower Clash played) |
-| Region | Ireland (`eu-west-1`), the owner's decision. It can't be changed later. |
-
-The demo copy on the PC still exists. Set `LUSH_DB=local` in `.env` to use it.
-
-## Security in place
-- The browser never receives a Supabase key. The one secret key stays on the server, in `.env`.
-- Every table has row-level security. Browsers can't change any table directly, except a player's own favourites.
-- Accounts lock after repeated wrong passwords, and requests are rate limited.
-- Players and staff have separate sessions, and staff permissions are checked on every request.
-- On the PC, the site, portal and API answer only to that PC.
-
-The full list is in [security.md](security.md).
-
-## Planning for 0.2.0
-- The project has version history (Git, on this PC only). The state before the redesign is tagged.
-- Interface audit and comparison: [ui-ux-audit.md](ui-ux-audit.md). Plan: [redesign-plan.md](redesign-plan.md).
-- Three home page previews with original 3D pictures, in `design/v0.2.0/previews`. Direction C was chosen on 25 December 2026.
-
-## New in 0.2.0, first part (phases 2C to 2F)
-The functions below are in use. Their black and gold look, the pictures and LUSH Bot were replaced on 28 December 2026.
-
-Built and tested on this PC. **Phase 2F, the admin portal, is also checked with the real Super Admin account and waits for the owner's review.**
-
-| Part | What is there |
-| --- | --- |
-| Home page | Banner, two side cards, category bar, six playable games on the first screen, coming games, campaign cards |
-| Covers | All 19 games have a 3D cover |
-| LUSH Bot | 11 poses without background, 7 faces, and a character sheet with front, side and back. On empty pages, errors, results, the first steps and the sign-in pages. Pictures only, it doesn't move |
-| Banners | NEXORA HUNT is on the home page. NEXORA ESCAPE, NEXORA CLASH, Membership and New games are ready to be chosen in the admin portal. 18 social pictures |
-| Player pages | Games, game details, multiplayer, tournaments, leaderboards, achievements, membership, wallet, favourites, recent games, friends, notifications, profile, settings, help, sign-in, errors |
-| Match screen | One frame for all six games: score, time, round, connection, rules, sound, full screen, countdown, result and rematch. Leaving a running match asks first. Scoring and checking did not change |
-| First steps | Four small tasks for new players on the home page, for 14 days or until they close them |
-| Wallet | Balance, how points are earned, history, and that points can't be bought, sent or exchanged |
-| Membership | Free, Plus and Elite with their own card pictures. Still a sandbox, nobody is charged |
-| Sound | Separate switches for all sound, effects and music, saved on the device. Music starts switched off |
-| Navigation | Sidebar with six main entries, narrow by itself on tablets. New header, phone bar and footer |
-| Admin portal | New layout for all 42 modules in both themes. Roles, reasons and the audit log work as before. See [admin-flows.md](admin-flows.md) |
-| Design system | New colours, corners and buttons, shared with the admin portal. See [design-system.md](design-system.md) |
-| Pictures | 65 files, 1352 KB together, in [asset-list.md](asset-list.md) |
-
-## Next generation, phase 2A (26 to 28 December 2026)
-Previews and plans only. **The running application was not changed.** Overview: [next-generation-plan.md](next-generation-plan.md).
-
-| Part | What is there |
-| --- | --- |
-| Study of the reference sites | [competitor-design-analysis.md](competitor-design-analysis.md) |
-| Three homepage concepts | English and Arabic, phone to desktop, in [design/v0.2.0/public-website](../design/v0.2.0/public-website/README.md) |
-| Introduction pages | A working preview for all 19 games, with real screenshots of the six playable ones |
-| Six characters | Concept pictures, turnable. Not final models |
-| LUX in 3D | Moves in concept B, answers with fixed rules. No AI service |
-| Lettering | Own styles for six games, one shared style for the other 13, all as live text |
-| Plans | Website, characters, Blender, LUX, movement, marketing |
-| Checks | 98 page views without a finding, see [testing-report.md](testing-report.md) |
-
-## Next generation, phase 2B (28 December 2026)
-Concept A was chosen and redrawn. Still a preview: **the running application was not changed.**
-
-| Part | What is there |
-| --- | --- |
-| Look | Colours, lettering and shapes in the style of the owner's three reference pictures, in our own drawing |
-| Characters | All six made again in Blender, each from 16 sides |
-| Pictures | A hero, one world and three game worlds, 23 game icons |
-| Movement | The walk past the hero with live 3D, characters that change with a full turn, stacked game worlds, cards that react. One button stops all permanent motion |
-| Introduction pages | All 19 games in the new look |
-| Checks | 56 home page and game page views in 7 sizes and both languages, see [testing-report.md](testing-report.md) |
-
-## Next generation, phase 2D, characters for the website (28 December 2026)
-The owner approved the characters. Still a preview: **the running application was not changed.**
-
-| Part | What is there |
-| --- | --- |
-| Models | Six files for the website, 659 to 1,290 KB each, all inside the limits |
-| Movement | Idle, wave, walk, cheer. Blinking, smiling, looking at the pointer |
-| On the page | The chosen character is live 3D, can be turned by hand or with a slider, and has a button for each movement. The still picture stays as the fallback |
-| PIXEL | An own puzzle with twelve sides, a corrected coat, new pictures from all sides |
-| Checks | See [testing-report.md](testing-report.md) |
-
-## Next generation, phases 2C, 2F and 2G, the look (28 December 2026)
-The approved look is now in the running application. Accounts, records, rules, scores and permissions did not change.
-
-| Part | What is there |
-| --- | --- |
-| Public website | See above. It replaces the previews |
-| Player area | Lobby at `/lobby`, all other pages at their old addresses, new colours, type, covers and characters |
-| Six games | New colours and pieces on the field. The rules in `logic.ts` were not touched |
-| Admin portal | All 42 modules in the new colours and type. Functions, roles and reasons as before. Still in English only |
-| One start | `start.cmd` or `npm run dev` starts everything, `npm run status` shows what runs |
-| Ready for a host | Region Dublin for Vercel, search engines blocked, sample accounts can never load online |
-
-**Not part of this step:** the larger ideas of the plan for lobby, profile and match scenes (points 13 and 14 of [next-generation-plan.md](next-generation-plan.md)), and the portal in Arabic.
-
-## Ready for a demo link (29 December 2026)
-
-| Part | What is there |
-| --- | --- |
-| Live rooms on another address | A ticket that works once opens the live connection. Sign-in and cookies did not change ([ADR 6](adr/0006-live-ticket.md)) |
-| Real address of visitors | Website and portal pass it on with a shared secret. Online the API answers only them |
-| Demo accounts | `npm run demo:accounts` makes them without email. The owner types the passwords. It refuses to touch a project with real accounts |
-| Two-step sign-in for staff | Required online. The portal shows a QR code at the first sign-in. A Super Admin can reset a lost phone, with a reason |
-| Rehearsal | `npm run test:online` plays the product on this PC as it runs online |
-
-**Not part of this step:** nothing was uploaded, no account was created and nothing was paid.
-
-## Tests, 29 December 2026
-
-| Test | Result |
-| --- | --- |
-| Type checks in every package | Clean |
-| Unit and integration tests | 107 passed, 1 skipped (needs a separate PostgreSQL server) |
+| Unit and integration tests | 117 passed, 1 skipped (needs a separate PostgreSQL server) |
 | Browser tests in Microsoft Edge, including accessibility in both themes | 41 of 41 passed |
-| The same product in online mode, on this PC | 5 of 5 passed |
-| `npm run supabase:check` on the real project | All steps passed on 25 December, not repeated since |
+| The same product in online mode, on the PC | 9 of 9 passed |
+| With both sign-in codes optional | 3 of 3 passed |
+| The live sites, signed out, on laptop and phone size | Pages, game list and both sign-in pages work |
 
-**Not tested:** a match between two players on Supabase, changes made in the portal on the live data, real phones, Safari, Firefox, screen readers, and many players at once.
+**Not tested:** a match between two real accounts, a signed-in game on the live site, changes made in the portal on the live data, real phones, Safari, Firefox, screen readers, and many players at once.
 
 ## How it is built
 
 | Part | Technology |
 | --- | --- |
-| Player site and admin portal | Next.js 16, React 19, Tailwind CSS 4 |
-| API and live rooms | NestJS 12, Socket.IO 4 |
-| Database and accounts | Supabase (PostgreSQL). The demo copy uses an embedded PostgreSQL. |
+| Website and admin portal | Next.js 16, React 19, Tailwind CSS 4, Three.js |
+| Game server | NestJS 12, Socket.IO 4 |
+| Database and accounts | Supabase (PostgreSQL). The demo copy uses an embedded PostgreSQL |
 | Games | One package each: rules shared by browser and server, screen separate |
-| Size | 5 kinds of website pages with 19 game introductions, 26 player pages, 109 API operations, 64 tables, 6 database migrations |
 
 ## Decisions already made
 
@@ -211,15 +192,6 @@ The approved look is now in the running application. Accounts, records, rules, s
 | Supabase owns passwords and codes, the app owns sessions | [ADR 2](adr/0002-local-auth.md) |
 | Live rooms run inside the API | [ADR 3](adr/0003-multiplayer.md) |
 | The server decides every score | [ADR 4](adr/0004-replay-verification.md) |
-| Supabase stays in Ireland | [deployment.md](deployment.md) |
+| A ticket that works once opens the live connection | [ADR 6](adr/0006-live-ticket.md) |
+| Supabase stays in Ireland, free plans for now | [deployment.md](deployment.md) |
 | Real email is on hold | [pending-work.md](pending-work.md) |
-
-## Run it
-Double-click `start.cmd`, or run `npm run dev`.
-
-| Open | Address |
-| --- | --- |
-| Website | http://localhost:3000 |
-| Player area | http://localhost:3000/lobby |
-| Admin portal | http://localhost:3001 |
-| Local mailbox, where sign-up codes arrive | http://localhost:3000/mailbox |
