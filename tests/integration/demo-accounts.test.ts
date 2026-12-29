@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { hasProject } from "../../apps/api/src/setup/project";
 import { boot, Client, register } from "./helpers";
 
 /** Runs the real commands on a throwaway folder, types the answers and reads the screen. */
@@ -20,6 +21,10 @@ const boss = pw(), guest = pw(), changed = pw();
 const cleanup: (() => Promise<unknown>)[] = [];
 afterAll(async () => { for (const f of cleanup) await f(); rmSync(join(dir, ".."), { recursive: true, force: true }); });
 
+it("an empty .env.demo doesn't count as a project, so nothing lands in the copy on this computer", () => {
+  for (const s of ["", "SUPABASE_URL=\r\nDATABASE_PASSWORD=\"\"\r\n", "SUPABASE_URL=\nSUPABASE_SECRET_KEY=\"\"\nDATABASE_URL= # from Connect", "# SUPABASE_URL=https://x.supabase.co"]) expect(hasProject(s), s).toBe(false);
+  for (const s of ["SUPABASE_URL=https://x.supabase.co", "# demo\r\nDATABASE_URL = \"postgresql://x\""]) expect(hasProject(s), s).toBe(true);
+});
 describe("npm run demo:accounts", () => {
   let first: Awaited<ReturnType<typeof run>>;
   beforeAll(async () => {
