@@ -21,7 +21,11 @@ export function readConnection(env: Record<string, string | undefined>, root: st
   const none: Connection = { databaseUrl: null, ssl: null, supabase: null };
   if (env.LUSH_DB === "memory" || env.LUSH_DB === "local") return none;
   const v = { SUPABASE_URL: env.SUPABASE_URL?.trim(), SUPABASE_SECRET_KEY: env.SUPABASE_SECRET_KEY?.trim(), DATABASE_URL: env.DATABASE_URL?.trim() };
-  if (!v.SUPABASE_URL && !v.SUPABASE_SECRET_KEY && !v.DATABASE_URL) return none;
+  if (!v.SUPABASE_URL && !v.SUPABASE_SECRET_KEY && !v.DATABASE_URL) {
+    // A host clears its disk with every update, so a database kept there would lose all accounts without a word.
+    if (env.NODE_ENV === "production" && !env.LUSH_DB) stop("Online the API needs its database. SUPABASE_URL, SUPABASE_SECRET_KEY, DATABASE_URL and DATABASE_PASSWORD are all empty.");
+    return none;
+  }
 
   const db = v.DATABASE_URL ? parse(v.DATABASE_URL, env.DATABASE_PASSWORD) : null;
   const hosted = Boolean(db && /\.supabase\.(co|com)$/.test(db.hostname));

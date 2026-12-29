@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `render.yaml` sets up the API on Render. In production the API now stops with a clear message when the database settings are empty. Before, it would have started with a throwaway database and lost it with the next update.
 - **New name: Nexora Gaming.** The product was called LUSH ARENA until 29 December 2026. The three own games are now NEXORA HUNT, NEXORA ESCAPE and NEXORA CLASH, with new web addresses such as `/games/nexora-hunt`. The company is still Hush Lush Technologies. Names inside the code, such as `@lush/ui` and `LUSH_DB`, stay, because nobody sees them and changing them could break saved settings.
 - **New logo.** The owner's logo in the colours of the website, in a version for light and one for dark ground. It is in the website, the player area, the sign-in pages and the portal, as app icon, and in the picture that messengers show beside a link. One command makes all files: `node design/brand/build.mjs`.
 - `npm run db:rename` changes the name in the texts of a database that was filled under the old name. It lists them and asks first. New databases start with the new name.

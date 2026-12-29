@@ -21,17 +21,17 @@ staff   -> admin portal            (Vercel, Dublin)  --/api-->  (one always-on s
 
 ## Part 1: GitHub
 
-The repository is `https://github.com/hushlushtechnologies/lush_arena`. Its branch is `v0.2.0`.
+The repository is `https://github.com/hushlushtechnologies/lush_arena`.
 
 **Public for now.** The owner decided on 29 December 2026 to keep the repository public while the work goes on, and to make it private when it is complete. Until then everybody can read and copy the code and the artwork, so nothing secret may ever be committed.
 
-**Branches.** `v0.2.0` is the current version. `main` still holds version 0.1.0 from before the redesign and is only on this computer. It was not pushed on purpose: Vercel publishes `main` whenever that branch exists, so it would have shown the old version. When the owner approves version 0.2.0, `main` moves up to it and is pushed too.
+**Branches.** `main` is the main branch, and Vercel and Render publish what is on it. `v0.2.0` is the branch where version 0.2.0 is worked on. Finished work goes from there into `main`.
 
 | Who | Still to do |
 | --- | --- |
 | Owner | When the work is complete: Settings, General, Danger Zone, **Change visibility**, Make private. Vercel keeps working |
 | Owner | Turn on secret scanning in the repository settings |
-| Owner | Protect `main` once it is there |
+| Owner | If GitHub still shows `v0.2.0` first: Settings, General, Default branch, the two arrows, choose `main`, Update |
 
 **Checked before the first push:** no file and no older version of a file holds a key, a token or a database address with a password. Each commit shows the address of its author, as always with Git. `.env` files are ignored by Git.
 
@@ -64,51 +64,55 @@ Approved, built and tested on 29 December 2026.
 `npm run test:online` plays all of it on this computer in the way it runs online: production mode, two different addresses, a new secret and new passwords each time.
 
 ### Steps
-In this order, because each part needs the address of the one before.
+In this order, because each part needs something from the one before.
 
 | Step | Who | What |
 | --- | --- | --- |
 | 1 | Owner | Approve the costs and the kind of protection below |
 | 2 | Owner | Create a second Supabase project in Ireland for the demo. The real project is never used for it. Follow [Connect Supabase](supabase-setup.md) |
-| 3 | Owner | Run `npm run secret` and keep the result for `VISITOR_SECRET`. Nobody sends secrets by chat |
-| 4 | Owner | Create the account at the server host and put the API there, see [The API](#the-api). Its address is `API_URL` below |
-| 5 | Owner | Import the website into Vercel, see [Import into Vercel](#import-into-vercel) |
-| 6 | Owner | Import the portal in the same way |
-| 7 | Owner | In both projects switch on **Vercel Authentication** for **All Deployments**. The standard setting leaves the main address open |
-| 8 | Owner | Put the two Vercel addresses into `WEB_ORIGIN` and `ADMIN_ORIGIN` of the API and start it again. Until then sign-in is refused |
+| 3 | Owner | Connect GitHub to Vercel, see [Connect Vercel](#connect-vercel) |
+| 4 | Both | Connect the repository to both Vercel projects and publish them once. This gives the two addresses. **Vercel Authentication** for **All Deployments** is already on in both, so only invited people can open them |
+| 5 | Owner | Put the API on Render, see [The API on Render](#the-api-on-render). It asks for the two addresses and the demo database, and makes `VISITOR_SECRET` itself |
+| 6 | Owner | Copy `VISITOR_SECRET` from Render into both Vercel projects. Nobody sends secrets by chat |
+| 7 | Both | Put the address of the API into both Vercel projects, see [Settings](#settings) |
+| 8 | Both | Deploy both projects again, because a setting counts only from the next deployment |
 | 9 | Owner | Make the demo accounts on this computer, see [Demo accounts](#demo-accounts) |
 | 10 | Developer | Check that a wrong password shows your own address in the portal under Security monitoring, and that the API's own address answers "direct" to a browser |
 | 11 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
 
-After that every push to `v0.2.0` updates the demo.
+After that every push to `main` updates the demo. Pushes to other branches make previews on Vercel and leave Render alone.
 
-### The API
-At the host, make a new web service from the same GitHub repository.
+### The API on Render
+The file `render.yaml` holds the whole setup: Frankfurt, one machine that never sleeps, 7 US dollars a month, start commands and health check. A change that touches only the websites doesn't restart it.
 
-| Setting | Value |
+1. Sign up at `render.com` with the GitHub account that owns the repository, and add a way to pay.
+2. In the dashboard choose **New**, then **Blueprint**, and press **Connect** beside `lush_arena`.
+3. Give it a name, choose the branch `main`, and look at the list it shows: one web service, `nexora-gaming-api`.
+4. Type the values it asks for:
+
+| Name | Value |
 | --- | --- |
-| Branch | `v0.2.0` |
-| Root directory | Leave it empty |
-| Build command | `npm install` |
-| Start command | `npm run start -w @lush/api` |
-| Address for health checks | `/content/status` |
-| Number of machines | 1, and never asleep. Live rooms are in its memory |
+| `WEB_ORIGIN`, `ADMIN_ORIGIN` | The two Vercel addresses |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `DATABASE_PASSWORD` | From the **demo** project, never from the real one |
 
-Then add the settings of the API from the table below. Database changes run by themselves at the start.
+5. Press **Deploy Blueprint**. The first start takes a few minutes, because it also creates the tables in the demo database.
+6. Open the service. Its address at the top is `API_URL` for the websites. Under **Environment** you find `VISITOR_SECRET`.
 
-### Import into Vercel
-Vercel builds one application for each project, so the same repository is imported twice.
+Render asks for these values only this once. Later changes are made under Environment. If the database settings are missing, the API stops and says so.
 
-1. Choose your team, then **Create New**, then **Project**. The first time, connect GitHub and give Vercel access to this repository only.
-2. Press **Import** beside `lush_arena`.
-3. Give the project a name, for example `nexora-gaming` for the website and `nexora-admin` for the portal.
-4. Beside **Root Directory** press **Edit** and choose `apps/web` for the website, or `apps/admin` for the portal. Vercel recognises Next.js. Leave the build commands as they are.
-5. Open **Environment Variables** and add the settings of that application from the table below.
-6. Press **Deploy**.
+An update of the API replaces the machine, so open matches end. Update it when nobody plays.
 
-Two things to know:
-- **Changing a setting later** has no effect until the project is deployed again.
-- **Branch.** Vercel publishes `main` if it exists, otherwise the repository's default branch, which is `v0.2.0`. See or change it under Settings, Environments, Production, Branch Tracking.
+### Connect Vercel
+Two projects exist in Vercel since 29 December 2026: `nexora-gaming` for the website and `nexora-admin` for the portal. They are empty. Their folder, Next.js, Node 24, the region Dublin and the protection of all addresses are set. Don't import the repository a second time, because a new import starts with an open main address.
+
+1. In Vercel open the picture at the top right, **Settings**, then **Authentication** (`vercel.com/account/authentication`), and add **GitHub**.
+2. Open the project `nexora-gaming`, then **Settings**, then **Git**, and connect `hushlushtechnologies/lush_arena`. When GitHub asks which repositories Vercel may see, choose only this one.
+3. Do the same in `nexora-admin`.
+4. In both, look under Settings, **Environments**, Production, Branch Tracking. It must say `main`.
+5. Publish: **Deployments**, **Create Deployment**, type `main`. Until the API is there, the website opens but games and sign-in don't work.
+6. Add the settings of each application from the table below under Settings, **Environment Variables**, and publish again. A setting counts only from the next deployment.
+
+People outside the team can ask for access on the page that stops them, and the owner says yes or no in Vercel. On the free plan that works for one outside person per account.
 
 The repository belongs to a personal GitHub account. If it ever moves to a GitHub organisation and is private, the free Hobby plan can't deploy it.
 
@@ -120,7 +124,7 @@ The repository belongs to a personal GitHub account. If it ever moves to a GitHu
 | API | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `DATABASE_PASSWORD` | From the **demo** project. Secrets: typed by the owner |
 | API | `WEB_ORIGIN`, `ADMIN_ORIGIN` | The two Vercel addresses |
 | API | `PORT` | Set by the host. The API reads it |
-| API, website and portal | `VISITOR_SECRET` | The same value in all three. Make it with `npm run secret` and type it yourself. Mark it as sensitive in Vercel |
+| API, website and portal | `VISITOR_SECRET` | The same value in all three. Render makes it, and you copy it into both Vercel projects. Mark it as sensitive there. On another host make it with `npm run secret` |
 | Website | `API_URL` | The address of the API |
 | Website | `NEXT_PUBLIC_REALTIME_URL` | The address of the API |
 | Website | `SITE_PUBLIC` | Leave it out. Then search engines are told to stay away |
@@ -139,7 +143,7 @@ None of the three has Dublin. The distance to the database costs a little time o
 | Host | Nearest place | Price a month | Note |
 | --- | --- | --- | --- |
 | Fly.io | London | About 4 for 512 MB, about 7 for 1 GB | Closest to Ireland, but set up with a command line program |
-| Render | Frankfurt | 7 for 512 MB | **Suggested for the demo:** connects to GitHub and is set up in the browser |
+| **Render** | Frankfurt | 7 for 512 MB | **Chosen by the owner on 29 December 2026.** Connects to GitHub and is set up in the browser. The API uses about 130 MB |
 | Railway | Amsterdam | From 5 | Price depends on use |
 
 Vercel can hold live connections now, but it can put players of one room on different machines and ends a connection after some minutes. Our rooms live in one machine's memory, so this would break matches.

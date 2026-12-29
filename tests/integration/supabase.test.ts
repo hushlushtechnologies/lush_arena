@@ -14,6 +14,7 @@ describe("connection settings", () => {
   const read = (over: object = {}) => readConnection({ ...good, ...over }, root);
   it("stays on the local copy when nothing is set, and when tests or LUSH_DB=local ask for it", () => {
     expect(readConnection({}, root)).toEqual({ databaseUrl: null, ssl: null, supabase: null });
+    expect(() => readConnection({ NODE_ENV: "production" }, root)).toThrow(/Online the API needs its database/); // never a throwaway one on a host
     for (const LUSH_DB of ["memory", "local"]) expect(read({ LUSH_DB }).databaseUrl).toBeNull();
   });
   it("requires the server certificate, encodes the password and never turns encryption off", () => {

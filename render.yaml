@@ -1,0 +1,41 @@
+# The API with its live rooms, for render.com. In the Render dashboard: New, Blueprint, then choose this repository.
+# Render asks for every value marked "sync: false". Type them there, never into this file. Steps: docs/deployment.md
+services:
+  - type: web
+    name: nexora-gaming-api
+    runtime: node
+    plan: 0.5c-512mb # always on. The free plan falls asleep, which would end every match
+    region: frankfurt # the closest to the database in Ireland. It can't be changed later
+    branch: main
+    numInstances: 1 # live rooms are in the memory of this one machine
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start -w @lush/api
+    healthCheckPath: /content/status
+    autoDeployTrigger: commit
+    buildFilter: # a change that only touches the websites must not interrupt matches
+      paths:
+        - apps/api/**
+        - games/**
+        - packages/**
+        - supabase/**
+        - package.json
+        - package-lock.json
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: VISITOR_SECRET # Render makes it. Copy it from the Environment page into both Vercel projects
+        generateValue: true
+      - key: WEB_ORIGIN # address of the website, https:// in front and no slash at the end
+        sync: false
+      - key: ADMIN_ORIGIN # address of the portal, in the same form
+        sync: false
+      - key: SUPABASE_URL # these four come from the demo project, never from the real one
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false

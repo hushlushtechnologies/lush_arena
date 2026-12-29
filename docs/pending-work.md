@@ -38,7 +38,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 
 | ID | Work | Why |
 | --- | --- | --- |
-| B1 | Put the project on GitHub | **Done on 29 December 2026.** Branch `v0.2.0`. Open: update `main`, which still holds version 0.1.0, and make the repository private when the work is complete. See [deployment.md](deployment.md) |
+| B1 | Put the project on GitHub | **Done on 29 December 2026.** `main` and `v0.2.0` are both there. Open: make the repository private when the work is complete. See [deployment.md](deployment.md) |
 | B2 | Require two-step sign-in for all staff | **Done on 29 December 2026.** Always on online, optional on this computer |
 | B3 | Test a full match between two accounts on Supabase | Only tested on the demo copy so far |
 | B4 | Let players download their own data | They can close an account but not export it |
@@ -54,7 +54,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | ID | Work | Needs |
 | --- | --- | --- |
 | C1 | Real email for sign-up codes (**on hold, the owner's decision**) | An email provider account and a verified domain |
-| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. **Needs the owner:** second Supabase project, server host, Vercel and the yes to the costs. Steps in [deployment.md](deployment.md). For real players also a domain |
+| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. The API goes to Render, its setup is in `render.yaml`. The two Vercel projects exist, empty and protected. **Needs the owner:** GitHub connected to Vercel, second Supabase project, Render account, and the yes to the costs. Steps in [deployment.md](deployment.md). For real players also a domain |
 | C3 | Keep open matches alive when the API restarts, and allow more than one API | Hosting choice from C2. A restart cancels open matches today. |
 | C4 | Legal answers to eight questions, listed in [regulatory-register.md](regulatory-register.md) | A lawyer |
 | C5 | Final terms, privacy policy and other legal pages | C4. The current ones are drafts and say so. |
