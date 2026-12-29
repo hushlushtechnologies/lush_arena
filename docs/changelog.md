@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **One step to go live.** `npm run live`, or the task Go live in VS Code, checks the committed code and sends it to GitHub, `main` included. Vercel then updates both websites.
 - **Codes can be optional during a review.** `STAFF_TWO_STEP=optional` and `EMAIL_CODE=optional` on the server lift the authenticator code for staff and the email code before rooms. Both stay required without these settings. Whoever has an authenticator app connected is still asked. The portal shows the state under System health. `npm run test:review` tests it.
 - The website no longer passes on the portal's API addresses, so staff passwords can't be tried there.
 - **The demo is online** since 29 December 2026: website and portal on Vercel, API on Render, all on free plans. Testers open the website with one share link.

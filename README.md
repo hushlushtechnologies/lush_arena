@@ -46,6 +46,7 @@ In development all three servers answer only on this computer, because the local
 | --- | --- |
 | `npm run dev` | Starts the API, the website with the player area, and the admin portal together |
 | `npm run status` | Shows which of them are running |
+| `npm run live` | Sends your committed work to GitHub, `main` included, so Vercel updates both websites. See [Updating the live sites](docs/deployment.md#updating-the-live-sites) |
 | `npm run db:reset` | Deletes the local database. Stop the app first; fresh demo data loads on the next start. |
 | `npm run db:rename` | Once, for a database filled under the old name: lists the old names, asks, then changes them |
 | `npm run supabase:check` | Tests the Supabase connection from end to end |

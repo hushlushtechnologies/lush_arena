@@ -83,6 +83,17 @@ In this order, because each part needs something from the one before.
 
 After that every push to `main` updates the two websites. The API is updated by hand: in Render open the service, **Manual Deploy**, **Deploy latest commit**. Do that when nobody plays. Pushes to other branches make previews on Vercel, which ask for a login and have no settings of their own.
 
+### Updating the live sites
+
+Work on `v0.2.0`. In VS Code:
+
+1. Save, open **Source Control**, write a short message, press **Commit**.
+2. Open the menu **Terminal**, **Run Task**, **Go live**. In a terminal it is `npm run live`.
+
+It stops when something is not committed, when the code has a mistake, or when GitHub has work that this computer lacks. Otherwise it sends `v0.2.0` and moves `main` to the same commit, and Vercel builds both websites. It says so when files of the API changed too.
+
+**Sync Changes** or **Push** alone sends only `v0.2.0`. That is a safe copy on GitHub and a preview on Vercel, but the live sites stay as they are.
+
 ### The API on Render
 The file `render.yaml` holds the whole setup: the free plan, Frankfurt, one machine, start commands and health check. A change that touches only the websites doesn't restart it.
 
