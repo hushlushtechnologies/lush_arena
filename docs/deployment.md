@@ -23,14 +23,17 @@ staff   -> admin portal            (Vercel, Dublin)  --/api-->  (one always-on s
 
 The repository is `https://github.com/hushlushtechnologies/lush_arena`. Its branch is `v0.2.0`.
 
+**Public for now.** The owner decided on 29 December 2026 to keep the repository public while the work goes on, and to make it private when it is complete. Until then everybody can read and copy the code and the artwork, so nothing secret may ever be committed.
+
 **Branches.** `v0.2.0` is the current version. `main` still holds version 0.1.0 from before the redesign and is only on this computer. It was not pushed on purpose: Vercel publishes `main` whenever that branch exists, so it would have shown the old version. When the owner approves version 0.2.0, `main` moves up to it and is pushed too.
 
 | Who | Still to do |
 | --- | --- |
-| Owner | In the repository settings, check that it is **Private**. Turn on secret scanning if the plan has it |
+| Owner | When the work is complete: Settings, General, Danger Zone, **Change visibility**, Make private. Vercel keeps working |
+| Owner | Turn on secret scanning in the repository settings |
 | Owner | Protect `main` once it is there |
 
-**Checked before the first push:** no file and no older version of a file holds a key, a token, a database address with a password or a private email. `.env` files are ignored by Git.
+**Checked before the first push:** no file and no older version of a file holds a key, a token or a database address with a password. Each commit shows the address of its author, as always with Git. `.env` files are ignored by Git.
 
 ## Part 2: the demo on Vercel
 
@@ -107,7 +110,7 @@ Two things to know:
 - **Changing a setting later** has no effect until the project is deployed again.
 - **Branch.** Vercel publishes `main` if it exists, otherwise the repository's default branch, which is `v0.2.0`. See or change it under Settings, Environments, Production, Branch Tracking.
 
-If the repository belongs to a GitHub organisation and is private, the free Hobby plan can't deploy it at all.
+The repository belongs to a personal GitHub account. If it ever moves to a GitHub organisation and is private, the free Hobby plan can't deploy it.
 
 ### Settings
 
