@@ -75,19 +75,19 @@ In this order, because each part needs something from the one before.
 | 1 | Owner | Run `npm run db:rename` on this computer |
 | 2 | Both | Sign in to Vercel (owner) and publish both projects once, see [Connect Vercel](#connect-vercel). This gives the two addresses |
 | 3 | Owner | Put the API on Render, see [The API on Render](#the-api-on-render). It asks for the two addresses and the Supabase values, and makes `VISITOR_SECRET` itself |
-| 4 | Owner | Copy `VISITOR_SECRET` from Render into both Vercel projects. Nobody sends secrets by chat |
+| 4 | Owner | Copy `VISITOR_SECRET` from Render into Vercel, once for both projects: team page, Environment Variables, **Shared**, type Secret, Production, linked to both. Nobody sends secrets by chat |
 | 5 | Both | Put the address of the API into both Vercel projects, see [Settings](#settings), and publish both again. A setting counts only from the next deployment |
 | 6 | Owner | Sign in to the portal online with the Super Admin account and connect an authenticator app |
 | 7 | Developer | Check that a wrong password shows your own address in the portal under Security monitoring, and that the API's own address answers "direct" to a browser |
 | 8 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
 
-After that every push to `main` updates the demo. Pushes to other branches make previews on Vercel and leave Render alone.
+After that every push to `main` updates the two websites. The API is updated by hand: in Render open the service, **Manual Deploy**, **Deploy latest commit**. Do that when nobody plays. Pushes to other branches make previews on Vercel, which ask for a login and have no settings of their own.
 
 ### The API on Render
 The file `render.yaml` holds the whole setup: the free plan, Frankfurt, one machine, start commands and health check. A change that touches only the websites doesn't restart it.
 
 1. Sign up at `render.com` with the GitHub account that owns the repository, and stay on the free Hobby workspace.
-2. In the dashboard choose **New**, then **Blueprint**, and press **Connect** beside `lush_arena`.
+2. In the dashboard choose **New**, then **Blueprint**, and enter the public address of the repository. Render then reads it without any rights in GitHub, but it can't notice a push. When the repository becomes private, Render needs access to it: connect GitHub in Render first and choose only `lush_arena`.
 3. Give it a name, choose the branch `main`, and look at the list it shows: one web service, `nexora-gaming-api`, on the plan **Free**. If it shows a price, stop there.
 4. Type the values it asks for:
 
@@ -127,7 +127,7 @@ The repository belongs to a personal GitHub account. If it ever moves to a GitHu
 | API | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `DATABASE_URL`, `DATABASE_PASSWORD` | The same as in `.env` on the owner's computer. Secrets: typed by the owner |
 | API | `WEB_ORIGIN`, `ADMIN_ORIGIN` | The two Vercel addresses |
 | API | `PORT` | Where the host looks for the API. For Render it is in `render.yaml` |
-| API, website and portal | `VISITOR_SECRET` | The same value in all three. Render makes it, and you copy it into both Vercel projects. Mark it as sensitive there. On another host make it with `npm run secret` |
+| API, website and portal | `VISITOR_SECRET` | The same value in all three. Render makes it, and you copy it into Vercel as one shared setting of the type Secret, linked to both projects. On another host make it with `npm run secret` |
 | Website | `API_URL` | The address of the API |
 | Website | `NEXT_PUBLIC_REALTIME_URL` | The address of the API |
 | Website | `SITE_PUBLIC` | Leave it out. Then search engines are told to stay away |
