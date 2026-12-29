@@ -148,7 +148,7 @@ Online two codes are asked for: staff need one from an authenticator app to open
 | `STAFF_TWO_STEP` | `optional` | Staff can open the portal with email and password. Whoever has an authenticator app connected is still asked for its code |
 | `EMAIL_CODE` | `optional` | New players go straight to the lobby and can use rooms. Their address is still shown as not confirmed. A forgotten password still needs a code |
 
-The portal shows under System health whether each code is required or optional at the moment. Only the owner decides this. What it costs: with a stolen staff password only Vercel's own lock still protects the portal, and nobody checks that a player's email is real. So use a long password that is used nowhere else, and keep the portal behind Vercel's login.
+The portal shows under System health whether each code is required or optional at the moment. Only the owner decides this. What it costs: with a stolen staff password only Vercel's own lock still protects the portal, if it is on, and nobody checks that a player's email is real. So use a long password that is used nowhere else, give each reviewer a staff account of their own with few rights, and connect an authenticator app at least to the Super Admin account.
 
 **After the review** delete both settings in Render and save. Every other value, also a typing mistake, counts as "required". Portal sessions that were opened without a code end at once, and players who never confirmed their address need the code for rooms again.
 
@@ -166,11 +166,13 @@ Vercel can hold live connections now, but it can put players of one room on diff
 ### Who can open the demo
 | Kind | Who gets in | Cost |
 | --- | --- | --- |
-| **Vercel Authentication (on now)** | You, people you give access, and people who get a share link from you | Free, with the limit above |
+| **Vercel Authentication** | You, people you give access, and people who get a share link from you | Free, with the limit above |
 | One password for everybody | Anyone who knows it | Needs Pro and 20 US dollars a month more for each project |
 | Open to all | Everybody | Not before the points in [security.md](security.md), final legal pages and a new name for RAIDEN |
 
 **The share link.** In Vercel open `nexora-gaming-web`, the live deployment, **Share**, and choose **Anyone with the link**. Choose it for the address `nexora-gaming-web.vercel.app`, then the link stays the same after updates. The free plan has one such link for the whole Vercel account: a new one, for any project, switches off the old one. To end it: team settings, Deployment Protection, **External Access**, **Revoke**. Don't write the link into the repository. The portal gets no share link.
+
+**The portal and Vercel's login.** The owner sets it for `nexora-gaming-admin` in Vercel under Settings, **Deployment Protection**. **All Deployments** asks everybody for a Vercel login. **Standard Protection** opens the main address, so staff see the portal's own sign-in at once, and only previews stay locked. Nothing but the staff sign-in then protects the portal. Before real players come: both codes required, or All Deployments.
 
 ### What the demo link will show
 Website in English and Arabic, sign-in, the lobby, all six games, rooms with two players, and the portal for your staff accounts. **Not** included: emails and payments.
