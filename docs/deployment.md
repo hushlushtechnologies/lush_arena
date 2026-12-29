@@ -108,8 +108,8 @@ Two projects, both from the repository `lush_arena` and the branch `main`. They 
 
 | Project | Root Directory | Set in the code |
 | --- | --- | --- |
-| `nexora-gaming` | `apps/web` | Next.js, region Dublin, Node 24 |
-| `nexora-admin` | `apps/admin` | Next.js, region Dublin, Node 24 |
+| `nexora-gaming-web` | `apps/web` | Next.js, region Dublin, Node 24 |
+| `nexora-gaming-admin` | `apps/admin` | Next.js, region Dublin, Node 24 |
 
 For each one: **Add New**, **Project**, **Import** beside `lush_arena`, choose the root directory, **Deploy**. A new project leaves its main address open to everybody. So go to Settings, **Deployment Protection** at once and choose Vercel Authentication for **All Deployments**.
 
