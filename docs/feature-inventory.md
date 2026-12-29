@@ -4,7 +4,7 @@
 | Game | Players | State |
 | --- | --- | --- |
 | XO Clash, Memory Clash, Reflex Battle, Tower Clash, Basket Clash, Block Battle | Solo and multiplayer | Playable |
-| LUSH HUNT, LUSH ESCAPE, LUSH CLASH, Air Hockey, Target Clash, Penalty Clash, Survival Run, Math Rush, Word War, Connect Clash, Pool Clash, Carrom Clash, Chess Clash | – | Coming soon. No engine yet, so no Play button. |
+| NEXORA HUNT, NEXORA ESCAPE, NEXORA CLASH, Air Hockey, Target Clash, Penalty Clash, Survival Run, Math Rush, Word War, Connect Clash, Pool Clash, Carrom Clash, Chess Clash | – | Coming soon. No engine yet, so no Play button. |
 
 ## Player features
 See the table in [product-requirements.md](product-requirements.md).

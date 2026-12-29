@@ -1,8 +1,8 @@
 # Unity integration
 
-**State: planned. Unity is not installed and nothing has been tested.** Unity is used only for LUSH HUNT, LUSH ESCAPE and later 3D games. The site, the portal and the small games stay as they are. The proposed decision is in [ADR 5](adr/0005-unity.md).
+**State: planned. Unity is not installed and nothing has been tested.** Unity is used only for NEXORA HUNT, NEXORA ESCAPE and later 3D games. The site, the portal and the small games stay as they are. The proposed decision is in [ADR 5](adr/0005-unity.md).
 
-> **Checked on 26 December 2026:** the newest long-term version is [Unity 6.7 LTS](https://unity.com/blog/unity-6.7-lts-is-now-available). Version 6.0 is [no longer supported](https://unity.com/releases/unity-6/support), and 6.3 LTS is supported until December 2027. **Proposal: 6.7 LTS.** The web version should use WebGL 2, which runs on more devices. WebGPU can follow. Order: LUSH HUNT, then LUSH ESCAPE. LUSH CLASH is built without Unity.
+> **Checked on 26 December 2026:** the newest long-term version is [Unity 6.7 LTS](https://unity.com/blog/unity-6.7-lts-is-now-available). Version 6.0 is [no longer supported](https://unity.com/releases/unity-6/support), and 6.3 LTS is supported until December 2027. **Proposal: 6.7 LTS.** The web version should use WebGL 2, which runs on more devices. WebGPU can follow. Order: NEXORA HUNT, then NEXORA ESCAPE. NEXORA CLASH is built without Unity.
 
 ## Before starting
 
@@ -30,7 +30,7 @@ One room, four moving capsules, one object to find. It must show:
 
 Unity lists Safari 15 and newer on iPhone and Chrome 58 and newer on Android as supported, but says weaker phones may struggle. If the test fails on phones, these two games are offered on computers first.
 
-## LUSH HUNT: rules to approve
+## NEXORA HUNT: rules to approve
 One Keeper hides the treasure in a mansion. Three Hunters look for it.
 
 | Question | Suggested rule |
@@ -44,7 +44,7 @@ One Keeper hides the treasure in a mansion. Three Hunters look for it.
 | A Hunter leaves | The round goes on. If the Keeper leaves before hiding, the server hides it |
 | Stuck Hunters | A warmer or colder sound every 60 seconds |
 
-## LUSH ESCAPE: rules to approve
+## NEXORA ESCAPE: rules to approve
 Four players escape from a prison. Two ways to build it:
 
 | | Four equal rooms (suggested) | One shared prison |

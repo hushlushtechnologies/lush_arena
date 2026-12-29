@@ -2,7 +2,7 @@
 
 **Status.** Proposed on 25 December 2026. Not accepted, not built, not tested.
 
-**Context.** LUSH HUNT and LUSH ESCAPE need 3D worlds with four live players. The other games run well on Phaser and React.
+**Context.** NEXORA HUNT and NEXORA ESCAPE need 3D worlds with four live players. The other games run well on Phaser and React.
 
 **Proposal.** Unity 6 with URP and C#, built for the web, for these two games only. Each game is a separate download opened by its game page. The API stays in charge of rooms, tickets, allowed moves and results, over the existing Socket.IO service.
 

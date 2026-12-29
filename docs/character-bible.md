@@ -9,7 +9,7 @@
 See them move in the character section of [concept A](../design/v0.2.0/public-website/README.md). Concepts B and C still show the old figures.
 
 ## The world
-LUSH ARENA is a bright world of floating islands. Its landmark is a large double ring, the same rings as in the logo, violet and white with a golden diamond. Each game is a district with its own weather, colour and host. LUX lives at the gate and knows the way to all of them.
+Nexora Gaming is a bright world of floating islands. Its landmark is a large double ring, violet and white with a golden diamond. It comes from the first logo, which was replaced on 29 December 2026. LUX still wears it on the chest. Each game is a district with its own weather, colour and host. LUX lives at the gate and knows the way to all of them.
 
 ## What keeps them one family
 - About three heads tall, large eyes, big hands and shoes. They read well at 60 px.
@@ -43,7 +43,7 @@ From a web search on 26 December 2026. **It is not a trademark search.**
 | Name | Found | Risk | Suggestion |
 | --- | --- | --- | --- |
 | RAIDEN | A main character of Mortal Kombat since 1992, a hero of Metal Gear Solid, and the name of an arcade shooter series | **High** | Change it before anything is published. Ideas: RAYAN, KASHIF ("the one who finds") |
-| LUX | A well-known champion in League of Legends | Medium | "LUX of LUSH ARENA" with our own look, then ask a lawyer |
+| LUX | A well-known champion in League of Legends | Medium | "LUX of Nexora Gaming" with our own look, then ask a lawyer |
 | NOVA | A StarCraft heroine, and a common word | Medium | Ask a lawyer |
 | BLAZE | A heroine of Streets of Rage and a character in the Sonic games | Medium | Ask a lawyer |
 | PIXEL | Google's phones. A common word in games | Medium | Ask a lawyer |

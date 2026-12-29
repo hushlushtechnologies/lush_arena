@@ -22,7 +22,7 @@ What must not get worse: the first page loads 348 to 420 KB of pictures, no acce
 
 # First audit, 25 December 2026
 
-LUSH ARENA 0.1.0, reviewed on 25 December 2026 for the 0.2.0 redesign. Measured in Microsoft Edge at 1440 × 900 and 390 × 844. No application code was changed by this audit.
+Nexora Gaming 0.1.0, reviewed on 25 December 2026 for the 0.2.0 redesign. Measured in Microsoft Edge at 1440 × 900 and 390 × 844. No application code was changed by this audit.
 
 > **26 December 2026:** the "Priority 1" items below are built in phase 2C. The findings describe the site before that.
 

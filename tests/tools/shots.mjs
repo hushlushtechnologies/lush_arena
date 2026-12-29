@@ -14,7 +14,7 @@ for (const w of widths.split(",").map(Number)) {
   if (who !== "-") {
     const list = await (await ctx.request.get(`${API}/auth/local/demo-accounts`)).json();
     const a = list.find((x) => x.label.toLowerCase().includes(who));
-    const admin = base.endsWith("3001");
+    const admin = /01$/.test(base);
     const r = await ctx.request.post(`${base}/api/${admin ? "admin/auth/login" : "auth/login"}`, { headers: { "x-lush-client": "web", origin: base }, data: { email: a.email, password: a.password } });
     if (!r.ok()) problems.push(`login ${r.status()} ${await r.text()}`);
   }

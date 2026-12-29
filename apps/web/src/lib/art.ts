@@ -6,7 +6,7 @@
 export const ART = "/art/v1/";
 export type Who = "lux" | "raiden" | "nova" | "blaze" | "pixel" | "nitro";
 export type World = "world" | "hunt" | "escape" | "clash";
-interface Look { /** Toy of the game, or its world for a LUSH Original. */ pic: string; /** Colour of its tile. */ c: string; /** The tile is dark, so words on it are white. */ dark?: true; /** Only LUSH Originals have a world and a hero. */ who?: Who }
+interface Look { /** Toy of the game, or its world for a Nexora Original. */ pic: string; /** Colour of its tile. */ c: string; /** The tile is dark, so words on it are white. */ dark?: true; /** Only Nexora Originals have a world and a hero. */ who?: Who }
 const LOOKS: Record<string, Look | undefined> = {
   "xo-clash": { pic: "xo", c: "#ffdf3a" }, "memory-clash": { pic: "memory", c: "#8fe3fb" }, "reflex-battle": { pic: "reflex", c: "#5b17d6", dark: true }, "tower-clash": { pic: "tower", c: "#d9cfff" },
   "basket-clash": { pic: "basket", c: "#2a1a63", dark: true }, "block-battle": { pic: "block", c: "#ffc3da" }, "air-hockey": { pic: "hockey", c: "#ffdf3a" }, "target-clash": { pic: "target", c: "#ffc9a8" },

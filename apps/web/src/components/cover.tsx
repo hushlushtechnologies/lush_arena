@@ -53,7 +53,7 @@ export function GameCover({ game, eager }: { game: CoverGame; eager?: boolean })
 /** The first two rows are on the screen when the page opens, so they don't wait. */
 export const CoverGrid = ({ games }: { games: CoverGame[] }) => <ul className={COVER_GRID}>{games.map((g, i) => <li key={g.id}><GameCover game={g} eager={i < 12} /></li>)}</ul>;
 export const CoverRail = ({ title, href, games }: { title: string; href?: string; games: CoverGame[] }) => games.length === 0 ? null : <Rail title={title} href={href}>{games.map((g) => <li key={g.id} className="w-28 shrink-0 snap-start md:w-32 wide:w-[max(128px,calc((100%-70px)/8))]"><GameCover game={g} /></li>)}</Rail>;
-/** The small square in lists. A LUSH Original shows the head of its hero there. */
+/** The small square in lists. A Nexora Original shows the head of its hero there. */
 export function CoverThumb({ artwork, className }: { artwork: string; className?: string }) {
   const l = lookOf(artwork);
   return <span aria-hidden className={cn("tile-ground relative grid aspect-square w-12 shrink-0 place-items-center overflow-hidden rounded-md", className)} style={groundOf(artwork)}>{l.who ? <Head who={l.who} className="self-end" /> : <Toy name={l.pic} sizes="48px" className="w-[82%] drop-shadow-none" />}</span>;

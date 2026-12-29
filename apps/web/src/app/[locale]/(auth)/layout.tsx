@@ -10,7 +10,7 @@ export default async function AuthLayout({ children }: { children: ReactNode }) 
   const t = await getTranslations("auth");
   return (
     <Area><div className="grid min-h-dvh bg-card lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      <div className="flex min-w-0 flex-col px-5 py-5 sm:px-10"><div className="flex items-center justify-between"><Link href="/" aria-label="LUSH ARENA" className="rounded-md"><Logo /></Link><AuthTools /></div><main className="mx-auto my-auto w-full max-w-md py-10">{children}</main></div>
+      <div className="flex min-w-0 flex-col px-5 py-5 sm:px-10"><div className="flex items-center justify-between"><Link href="/" aria-label="Nexora Gaming" className="rounded-md"><Logo className="h-11 max-sm:h-9" /></Link><AuthTools /></div><main className="mx-auto my-auto w-full max-w-md py-10">{children}</main></div>
       <aside className="relative isolate m-3 hidden overflow-hidden rounded-xl bg-[#d3ccff] text-night lg:sticky lg:top-3 lg:block lg:h-[calc(100dvh-24px)]">
         <Place name="world" tall eager sizes="50vw" className="-z-10 object-bottom" />
         <span aria-hidden className="absolute inset-x-0 top-0 -z-10 h-3/5 bg-linear-to-b from-[#cfc8ff] from-35% to-transparent" />

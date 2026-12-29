@@ -15,7 +15,7 @@ Every picture and 3D file the website and the player area have since 28 December
 | --- | --- | --- | --- | --- |
 | The hero with LUX, `hero-760`, `hero-1200`, and its depth picture | 3 | 2.3 KB to 99 KB | 153 KB | First screen of the website |
 | The world, wide and tall, `world-…`, `world-tall-…` | 4 | 20 KB to 54 KB | 141 KB | Website, welcome banner, sign-in pages |
-| Worlds of HUNT, ESCAPE and CLASH, wide `p-…` and tall `pt-…` | 12 | 13 KB to 82 KB | 482 KB | Website, covers and banners of the three LUSH Originals |
+| Worlds of HUNT, ESCAPE and CLASH, wide `p-…` and tall `pt-…` | 12 | 13 KB to 82 KB | 482 KB | Website, covers and banners of the three Nexora Originals |
 | Full figures, `f-…`, 600 and 1100 px high | 12 | 25 KB to 95 KB | 526 KB | Six characters on the website, banners, covers, sign-in |
 | Portraits, `h-…`, 240 and 480 px | 12 | 9.1 KB to 34 KB | 222 KB | Choice of characters, small cards |
 | Toys, `i-…`, 220 and 440 px | 46 | 5.4 KB to 34 KB | 614 KB | One for each game, and for categories, plans and points |
@@ -36,5 +36,15 @@ Not part of the site. Six campaigns in three sizes, 18 JPEG files, in [design/v0
 
 They still show the older look.
 
+## Logo files
+Made by `design/brand/build.mjs` from the owner's original in the same folder.
+
+| File | Size | Used in |
+| --- | --- | --- |
+| `packages/ui/src/logo/wide-…`, `full-…`, `mark-…`, each for light and dark | 28 to 51 KB before compression | Website, player area, portal |
+| `packages/ui/src/logo/name-ice.svg` | 1.5 KB | Large pale name at the foot of the website |
+| `icon.svg` of website and portal, `apple-icon.png` | 28 KB, 180 × 180 | Browser tab, home screen of a phone |
+| `opengraph-image.jpg` | 1200 × 630 | Picture beside a shared link |
+
 ## Drawn in code
-The logo, avatars and playing pieces are original SVG drawings in `packages/ui` and in the package of each game. The interface icons are Lucide (ISC licence). The fonts are Archivo and Alexandria (SIL Open Font Licence, texts in `packages/ui/src/fonts/LICENSES.txt`).
+The logo is the owner's own drawing in the colours of the website, see [design-system.md](design-system.md#logo). Avatars and playing pieces are original SVG drawings in `packages/ui` and in the package of each game. The interface icons are Lucide (ISC licence). The fonts are Archivo and Alexandria (SIL Open Font Licence, texts in `packages/ui/src/fonts/LICENSES.txt`).

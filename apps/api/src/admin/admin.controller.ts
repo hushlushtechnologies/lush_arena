@@ -68,7 +68,7 @@ export class AdminController {
       return /[",\n]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t;
     };
     res.setHeader("content-type", "text/csv; charset=utf-8");
-    res.setHeader("content-disposition", `attachment; filename="lush-arena-${key}-${new Date().toISOString().slice(0, 10)}.csv"`);
+    res.setHeader("content-disposition", `attachment; filename="nexora-gaming-${key}-${new Date().toISOString().slice(0, 10)}.csv"`);
     res.send("\ufeff" + [r.columns.map((c) => cell(c.label)).join(","), ...rows.map((x) => r.columns.map((c) => cell(x[c.key])).join(","))].join("\r\n"));
   }
   @Get("resources/:key/rows/:id") async record(@Param("key") key: string, @Param("id") id: string, @User() u: SessionUser) {

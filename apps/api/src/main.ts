@@ -6,7 +6,7 @@ try {
   // Outside production the API also serves the local mailbox, which shows sign-in codes. Only this computer may reach it.
   if (config.host) await app.listen(config.port, config.host); else await app.listen(config.port);
   if (config.production && !config.visitorSecret) console.warn("\n  VISITOR_SECRET is not set. All visitors seem to come from one address, so one person's failed sign-ins can block everybody. See docs/deployment.md.");
-  console.log(`\n  LUSH ARENA API ready on http://localhost:${config.port}  (API docs: /docs)\n  Accounts and data: ${config.supabase ? `Supabase project ${new URL(config.supabase.url).hostname}` : "this computer, with demo data"}\n`);
+  console.log(`\n  Nexora Gaming API ready on http://localhost:${config.port}  (API docs: /docs)\n  Accounts and data: ${config.supabase ? `Supabase project ${new URL(config.supabase.url).hostname}` : "this computer, with demo data"}\n`);
 } catch (e: any) {
   if (e?.name === "SetupError" || /local database/i.test(String(e?.message))) console.error(`\n  ${e.message}\n`);
   else if (e?.code === "EADDRINUSE") console.error(`\n  Port ${e.port} is already in use. Close the other program, or set API_PORT.\n`);

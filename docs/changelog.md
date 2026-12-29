@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **New name: Nexora Gaming.** The product was called LUSH ARENA until 29 December 2026. The three own games are now NEXORA HUNT, NEXORA ESCAPE and NEXORA CLASH, with new web addresses such as `/games/nexora-hunt`. The company is still Hush Lush Technologies. Names inside the code, such as `@lush/ui` and `LUSH_DB`, stay, because nobody sees them and changing them could break saved settings.
+- **New logo.** The owner's logo in the colours of the website, in a version for light and one for dark ground. It is in the website, the player area, the sign-in pages and the portal, as app icon, and in the picture that messengers show beside a link. One command makes all files: `node design/brand/build.mjs`.
+- `npm run db:rename` changes the name in the texts of a database that was filled under the old name. It lists them and asks first. New databases start with the new name.
 - **Ready for a demo link.** The four parts that were missing are built. Nothing is online.
 - The live connection opens with a ticket that works once and for 20 seconds, instead of the sign-in cookie. Rooms now also work when website and API have different addresses. New: `POST /auth/live-ticket`. Other websites can't open a live connection.
 - With `VISITOR_SECRET` the API answers only the two websites and learns each visitor's own address. Limits and security records count people again. Nothing changes on this computer without it.

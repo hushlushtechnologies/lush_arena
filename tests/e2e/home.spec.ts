@@ -19,7 +19,7 @@ test("the lobby filters by category, keeps the choice in the address, and its ar
   await bar.getByRole("button", { name: "All" }).click();
 
   // An arrow that switches itself off hands the focus to the other one.
-  const soon = page.getByRole("region", { name: "Coming to LUSH ARENA" }), on = soon.getByRole("button", { name: /forward/ }), back = soon.getByRole("button", { name: /back/ });
+  const soon = page.getByRole("region", { name: "Coming to Nexora Gaming" }), on = soon.getByRole("button", { name: /forward/ }), back = soon.getByRole("button", { name: /back/ });
   await expect(back).toBeDisabled();
   await on.focus();
   await expect(async () => { await page.keyboard.press("Enter"); await expect(on).toBeDisabled({ timeout: 700 }); }).toPass();
@@ -50,7 +50,7 @@ test("every game has its own cover, and the picture of a campaign stands beside 
   for (const [at, side] of [["/lobby", 1], ["/ar/lobby", -1]] as const) for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(at);
-    const card = page.locator('main a[href$="/lobby/games/lush-hunt"]:has(h2, h3, p):has(img[src*="p-hunt"]):has(img[src*="f-raiden"])').last(), person = card.locator('img[src*="f-raiden"]');
+    const card = page.locator('main a[href$="/lobby/games/nexora-hunt"]:has(h2, h3, p):has(img[src*="p-hunt"]):has(img[src*="f-raiden"])').last(), person = card.locator('img[src*="f-raiden"]');
     await card.scrollIntoViewIfNeeded();
     await expect.poll(() => person.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
     const [c, p] = [(await card.boundingBox())!, (await person.boundingBox())!];

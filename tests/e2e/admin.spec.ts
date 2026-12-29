@@ -17,7 +17,7 @@ test("Super Admin filters, edits, adjusts with a reason, exports, and the audit 
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export CSV" }).click();
-  expect((await download).suggestedFilename()).toMatch(/lush-arena-users-.*\.csv/);
+  expect((await download).suggestedFilename()).toMatch(/nexora-gaming-users-.*\.csv/);
 
   await page.goto("/expenses");
   await page.getByRole("button", { name: "Add", exact: true }).click();

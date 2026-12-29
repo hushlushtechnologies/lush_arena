@@ -1,5 +1,5 @@
 /**
- * LUSH ARENA game SDK.
+ * Nexora Gaming game SDK.
  *
  * Every score-based game is a deterministic simulation: the same seed plus the same input log always
  * gives the same result. The browser plays the simulation live and records inputs; the API replays the

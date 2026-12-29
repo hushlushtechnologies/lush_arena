@@ -1,5 +1,5 @@
 "use client";
-import { LogoMark } from "@lush/ui/brand";
+import { Logo } from "@lush/ui/brand";
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Link, usePathname } from "@/i18n/routing";
@@ -7,7 +7,7 @@ import { isHeld, setHeld, watchHold } from "@/lib/site/still";
 import { Icon } from "./parts";
 
 export interface HeaderWords { skip: string; menu: string; close: string; signIn: string; join: string; joinShort: string; enter: string; hold: string; go: string }
-const Mark = () => <Link className="logo" href="/" dir="ltr" aria-label="LUSH ARENA"><LogoMark className="mark" /><span>LUSH <b>ARENA</b></span></Link>;
+const Mark = () => <Link className="logo" href="/" aria-label="Nexora Gaming"><Logo /></Link>;
 /** The same page in the other language. next-intl remembers the choice. */
 export function OtherLanguage() { const to = useLocale() === "ar" ? "en" : "ar", path = usePathname(); return <Link className="lang" href={path} locale={to} lang={to} hrefLang={to} scroll={false}>{to === "ar" ? "العربية" : "English"}</Link>; }
 function HoldButton({ hold, go, wide }: { hold: string; go: string; wide?: boolean }) {

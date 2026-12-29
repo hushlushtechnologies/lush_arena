@@ -4,7 +4,7 @@
 
 Studied for structure only, from its public pages. No code, artwork, text or logos were copied. Counts are what the pages showed on the day.
 
-| Topic | Seen there | LUSH ARENA |
+| Topic | Seen there | Nexora Gaming |
 | --- | --- | --- |
 | Navigation | Collapsible icon sidebar with about 17 entries, most of them money products | Collapsible sidebar: six main entries, personal entries after signing in |
 | Home | Promotional carousel, two promo cards, rows of games with arrows | One banner, two side cards, category bar, then two rows of covers |

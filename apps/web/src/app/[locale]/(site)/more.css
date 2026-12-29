@@ -1,6 +1,8 @@
 /* What the website needs on top of the approved concept: the state of the header, the pages besides the first one, and the opening. */
 html:has(.site) { background: #fff; color-scheme: light; scrollbar-color: #b9bddb transparent; }
-.site .logo .mark { width: 34px; height: 34px; --mark-1: #6a1bf0; --mark-2: #9a5bff; }
+/* In a tight header the logo gives way, never the buttons. */
+.site .logo { display: inline-flex; border-radius: 10px; min-width: 0; } .site .logo-wide { height: auto; width: 202px; max-width: 100%; } .site .head-end { flex: none; } .site .foot .logo-full { height: 118px; }
+@media (max-width: 700px) { .site .logo-wide { width: 165px; } }
 .site .head nav a[aria-current="page"], .site .drawer nav a[aria-current="page"] { color: var(--vio); }
 .site .drawer-end .btn { width: 100%; } .site .drawer-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .site .hold.wide { width: auto; display: inline-flex; align-items: center; gap: 10px; padding-inline: 16px; border-radius: 99px; font-weight: 600; font-size: 16px; } .site .drawer-end .lang { justify-content: center; }
 .site .btn.ghost.line { box-shadow: inset 0 0 0 2px var(--ink); }
@@ -18,9 +20,8 @@ html:has(.site) { background: #fff; color-scheme: light; scrollbar-color: #b9bdd
 /* Header: signed out it keeps both ways in at every width; the language moves into the menu on phones */
 @media (max-width: 1240px) { .site .head .btn.small { display: inline-flex; } }
 @media (max-width: 700px) { .site .head .lang, .site .head .hold { display: none; } .site .drawer .hold.wide { display: inline-flex; } .site .head .sign { display: inline-flex; padding-inline: 10px; } .site .head .btn.small { min-height: 44px; padding-inline: 16px; } }
-@media (max-width: 420px) { .site .head .btn.join { display: none; } .site .head .sign { background: var(--ink); color: #fff; border-radius: 99px; padding-inline: 16px; } }
+@media (max-width: 500px) { .site .head .btn.join { display: none; } .site .head .sign { background: var(--ink); color: #fff; border-radius: 99px; padding-inline: 16px; } }
 /* The Arabic words are longer, so there Join moves into the menu a little earlier. */
-@media (max-width: 500px) { [dir="rtl"] .site .head .btn.join { display: none; } [dir="rtl"] .site .head .sign { background: var(--ink); color: #fff; border-radius: 99px; padding-inline: 16px; } }
 /* The opening runs in the style sheet, so it starts with the first picture and never waits for a script */
 @media (prefers-reduced-motion: no-preference) {
   .site .gate h1 > span > span { animation: lines 1s cubic-bezier(0.16, 0.9, 0.24, 1) backwards; } .site .gate .l1 > span { animation-delay: 0.09s; } .site .gate .l2 > span { animation-delay: 0.18s; } @keyframes lines { from { transform: translateY(112%) rotate(5deg); } }

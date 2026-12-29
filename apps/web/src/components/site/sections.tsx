@@ -48,7 +48,7 @@ export function Today({ w, games, signedIn }: { w: Words; games: Game[]; signedI
 }
 export function Originals({ w, games }: { w: Words; games: Game[] }) {
   const { t, ar } = w, own = games.filter((g) => g.original && lookOf(g.artwork).who); if (!own.length) return null;
-  return <section className="own" id="originals"><div className="wrap head-row"><h2><Big text={t(W.originals)} line={ar ? undefined : "LUSH"} violet={ar ? "الأصلية" : "Originals"} /></h2><p>{t(own.some((g) => g.playable) ? W.originalsLead : W.originalsDev)}</p></div>
+  return <section className="own" id="originals"><div className="wrap head-row"><h2><Big text={t(W.originals)} line={ar ? undefined : "Nexora"} violet={ar ? "الأصلية" : "Originals"} /></h2><p>{t(own.some((g) => g.playable) ? W.originalsLead : W.originalsDev)}</p></div>
     {own.map((g, n) => <article key={g.id} className={`panel n${n % 3}`} style={colourOf({ art: g.artwork })}><div className="in"><div className="bg"><Ground name={lookOf(g.artwork).pic as World} /></div><Fig who={lookOf(g.artwork).who!} sizes="(max-width: 900px) 70vw, 34vw" className="star" /><div className="text"><h3>{g.name}</h3><p className="big">{g.short}</p><p>{g.description}</p><Facts game={slim(g)} w={w} /><Link className="btn" href={`/games/${g.slug}`}>{t(W.meet)}</Link></div></div></article>)}</section>;
 }
 const person = ({ t }: Words, p: Person, games: SiteGame[]): SitePerson => ({ id: p.id, name: t(p.name), role: t(p.role), line: t(p.line), bio: t(p.bio), skills: p.skills.map(t), games: games.filter((g) => hostOf(g.art) === p.id) });
@@ -81,7 +81,7 @@ export function Next({ w, games }: { w: Words; games: SiteGame[] }) {
   return <section className="next"><div className="wrap"><h2><Big text={t(W.upcoming)} violet={ar ? "الطريق" : "way"} /></h2></div><ul className="rail" tabIndex={0} aria-label={t(W.upcoming)}>{list.map((g) => <li key={g.slug}><Tile game={g} {...tile(w)} /></li>)}</ul></section>;
 }
 export function About({ w, games, faqs, page }: { w: Words; games: SiteGame[]; faqs: { id: string; question: string; answer: string }[]; page?: boolean }) {
-  const { t, ar } = w, open = new Intl.ListFormat(w.locale, { type: "conjunction" }).format(games.filter((g) => g.live).map((g) => g.name)), title = <Big text={t(W.about)} line={ar ? undefined : "LUSH"} violet={ar ? "LUSH ARENA" : "ARENA"} />;
+  const { t, ar } = w, open = new Intl.ListFormat(w.locale, { type: "conjunction" }).format(games.filter((g) => g.live).map((g) => g.name)), title = <Big text={t(W.about)} line={ar ? undefined : "Nexora"} violet={ar ? "Nexora Gaming" : "Gaming"} />;
   const ours = [...QUESTIONS, ...(faqs.length ? [] : QUESTIONS_SPARE)].filter((x) => open || !x.a[0].includes("{games}")).map((x) => ({ id: x.q[0], question: t(x.q), answer: t(x.a).replace("{games}", open) }));
   return <section className="about" id="about"><div className="wrap"><div>{page ? <h1 className="as-h2">{title}</h1> : <h2>{title}</h2>}<p className="big">{t(W.aboutText)}</p>{page && <><h3>{t(W.help)}</h3><p>{t(W.helpLead)}</p><Link className="btn ghost line" href="/help">{t(W.help)}</Link></>}</div><div><h2>{t(W.faq)}</h2>{[...ours, ...faqs].map((f) => <details key={f.id}><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div></div></section>;
 }

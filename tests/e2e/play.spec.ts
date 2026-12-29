@@ -12,7 +12,7 @@ test("a guest can practise, and a signed-in result is checked by the server and 
   expect(errors).toEqual([]);
 });
 test("coming-soon games explain themselves and cannot be started", async ({ page }) => {
-  await page.goto("/lobby/games/lush-hunt");
+  await page.goto("/lobby/games/nexora-hunt");
   await expect(page.getByRole("main").getByText(/In development/i).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Play solo|Play now/ })).toHaveCount(0);
 });

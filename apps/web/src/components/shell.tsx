@@ -171,14 +171,14 @@ export function Shell({ children, promo }: { children: ReactNode; promo?: Promo 
       <Live />
       <aside className={cn("scroll-none sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col overflow-y-auto bg-sidebar px-3 pb-4 md:flex", !rail && "wide:w-[232px]")}>
         <div className={cn("flex h-16 shrink-0 items-center justify-center", !rail && "wide:justify-between wide:ps-1")}>
-          <Link href="/lobby" aria-label={t("homeLink")} className={cn("flex rounded-md", rail && "wide:hidden")}><LogoMark className="size-8 wide:hidden" /><Logo className="max-wide:hidden" /></Link>
+          <Link href="/lobby" aria-label={t("homeLink")} className={cn("flex rounded-md", rail && "wide:hidden")}><LogoMark className="h-6.5 wide:hidden" /><Logo className="h-9 max-wide:hidden" /></Link>
           <Button variant="ghost" size="icon-sm" onClick={toggle} aria-expanded={!rail} aria-label={rail ? t("expand") : t("collapse")} className="max-wide:hidden"><PanelLeft className="size-5! rtl:-scale-x-100" /></Button>
         </div>
         <nav aria-label={t("main")} className="pt-3"><NavList rail={rail} promo={promo} /></nav>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-40 flex h-14 items-center gap-1 bg-sidebar px-3 md:h-16 md:gap-2 md:px-6">
-          <Link href="/lobby" aria-label={t("homeLink")} className="me-auto flex rounded-md md:hidden"><Logo className="gap-2 [&>span]:text-[14px] [&>svg]:size-7.5 max-[22.4rem]:[&>span]:hidden rtl:max-[25.6rem]:[&>span]:hidden" /></Link>
+          <Link href="/lobby" aria-label={t("homeLink")} className="me-auto flex min-w-0 rounded-md md:hidden"><LogoMark className="hidden h-7 max-[22.4rem]:block" /><Logo className="h-7 max-[22.4rem]:hidden min-[24.5rem]:h-8.5 rtl:max-[27rem]:h-7" /></Link>
           <button type="button" onClick={() => setSearch(true)} aria-keyshortcuts="Control+K" className="me-auto hidden h-10 w-[min(380px,40vw)] items-center gap-2.5 rounded-full bg-elevated px-4 text-sm text-muted transition-colors hover:text-ink md:flex"><Search className="size-5" aria-hidden />{t("search")}</button>
           <Button variant="ghost" size="icon-md" className="md:hidden" onClick={() => setSearch(true)} aria-label={t("search")}><Search className="size-5!" /></Button>
           <span className="contents max-md:hidden"><Suspense fallback={<span className="size-10" />}><LanguageMenu /></Suspense><ThemeMenu labels={theme} /></span>
@@ -213,7 +213,7 @@ function Footer({ localTools }: { localTools: boolean }) {
   const links: [Parameters<typeof t>[0], string][] = [["about", "/page/about"], ["help", "/help"], ["playWell", "/page/responsible-gaming"], ["limits", "/settings/play"], ["terms", "/legal/terms"], ["privacy", "/legal/privacy"], ["subscriptions", "/legal/subscriptions"]];
   return (
     <footer className="px-3 pb-[calc(5rem+env(safe-area-inset-bottom))] md:px-6 md:pb-8"><div className="mx-auto grid max-w-[1672px] gap-3.5 border-t pt-6 text-[13px] text-muted">
-      <Logo className="justify-self-start text-ink" /><p className="max-w-[62ch]">{t("freePlay")}</p>
+      <Logo className="h-11 justify-self-start" label="Nexora Gaming" /><p className="max-w-[62ch]">{t("freePlay")}</p>
       <nav aria-label={t("titles.support")}><ul className="flex flex-wrap gap-x-5.5">{links.map(([k, h]) => <li key={h}><Link href={h} className="inline-flex min-h-8 items-center hover:text-ink">{t(k)}</Link></li>)}</ul></nav>
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs"><p>{t("company")}</p>{localTools && <Link href="/mailbox" className="inline-flex min-h-8 items-center gap-1.5 text-accent hover:underline"><Mail className="size-4" aria-hidden />{t("mailbox")}</Link>}</div>
     </div></footer>

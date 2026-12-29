@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title LUSH ARENA
+title Nexora Gaming
 
 where node >nul 2>nul
 if errorlevel 1 (

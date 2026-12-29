@@ -1,8 +1,8 @@
 # GitHub, Vercel demo and deployment
 
-**State on 29 December 2026: nothing is online.** There is no GitHub repository and no Vercel project. The four parts that the demo needs are built and tested on this computer. This page is the plan for the rest. Each step says who does it, and nothing here starts without the owner's yes.
+**State on 29 December 2026: the code is on GitHub, nothing is online.** There is no Vercel project yet. The four parts that the demo needs are built and tested on this computer. This page is the plan for the rest. Each step says who does it, and nothing here starts without the owner's yes.
 
-Prices and rules of other companies were read on their own pages on 28 December 2026. Check them again before paying.
+Prices and rules of other companies were read on their own pages on 28 and 29 December 2026. Check them again before paying.
 
 ## The short version
 
@@ -10,7 +10,7 @@ Prices and rules of other companies were read on their own pages on 28 December 
 | --- | --- |
 | Can the website and the portal run on Vercel? | Yes. Both are prepared for it |
 | Can everything run on Vercel? | No. The API keeps live rooms in its memory, so it needs one small server that is always on |
-| What does the demo link need? | A private GitHub repository, Vercel, one small server, and a separate demo database |
+| What does the demo link need? | The GitHub repository, Vercel, one small server, and a separate demo database |
 | What does it cost? | About 27 US dollars a month: Vercel Pro 20 for one person, the small server about 7. The database depends on your Supabase plan |
 | What must be built first? | Nothing more. The four parts are listed under [Built for the demo](#built-for-the-demo) |
 
@@ -21,32 +21,21 @@ staff   -> admin portal            (Vercel, Dublin)  --/api-->  (one always-on s
 
 ## Part 1: GitHub
 
-The code exists on one computer only, so this part is worth doing even without a demo.
+The repository is `https://github.com/hushlushtechnologies/lush_arena`. Its branch is `v0.2.0`.
 
-| Step | Who | What |
-| --- | --- | --- |
-| 1 | Owner | Sign in to GitHub, open `github.com/new`, choose a name such as `lush-arena`, choose **Private**, and add nothing else: no README, no .gitignore, no licence |
-| 2 | Owner | Send the address of the empty repository |
-| 3 | Developer | Search all files and the whole history for keys and private data again, then connect and push both branches |
-| 4 | Owner | A GitHub window opens on this computer during the push. Sign in there. Never put a password or token in a chat |
-| 5 | Owner | In the repository settings, protect `main`, and turn on secret scanning if the plan has it |
+**Branches.** `v0.2.0` is the current version. `main` still holds version 0.1.0 from before the redesign and is only on this computer. It was not pushed on purpose: Vercel publishes `main` whenever that branch exists, so it would have shown the old version. When the owner approves version 0.2.0, `main` moves up to it and is pushed too.
 
-The commands of step 3:
+| Who | Still to do |
+| --- | --- |
+| Owner | In the repository settings, check that it is **Private**. Turn on secret scanning if the plan has it |
+| Owner | Protect `main` once it is there |
 
-```
-git remote add origin <address from step 2>
-git push -u origin main
-git push -u origin v0.2.0
-```
-
-**Checked on 28 December 2026:** the whole Git history holds no key, token, database address with a password, or private email. `.env` files are ignored by Git. The history is 36 MB and its largest file 1.4 MB, so GitHub takes it as it is.
-
-**Branches.** `main` is what is approved. Work happens on version branches such as `v0.2.0`. When a version is approved, it is merged into `main`.
+**Checked before the first push:** no file and no older version of a file holds a key, a token, a database address with a password or a private email. `.env` files are ignored by Git.
 
 ## Part 2: the demo on Vercel
 
 ### Which plan
-Vercel's terms allow its free Hobby plan "only … for your personal or non-commercial use". LUSH ARENA belongs to a company, so the demo needs **Pro**, 20 US dollars a month for each person who deploys.
+Vercel's terms allow its free Hobby plan "only … for your personal or non-commercial use". Nexora Gaming belongs to a company, so the demo needs **Pro**, 20 US dollars a month for each person who deploys.
 
 ### Two sizes of demo
 
@@ -72,23 +61,53 @@ Approved, built and tested on 29 December 2026.
 `npm run test:online` plays all of it on this computer in the way it runs online: production mode, two different addresses, a new secret and new passwords each time.
 
 ### Steps
+In this order, because each part needs the address of the one before.
 
 | Step | Who | What |
 | --- | --- | --- |
 | 1 | Owner | Approve the costs and the kind of protection below |
-| 2 | Developer | Build and test the four parts on this computer. **Done** |
-| 3 | Owner | Create a second Supabase project in Ireland for the demo. The real project is never used for it. Follow [Connect Supabase](supabase-setup.md) |
-| 4 | Owner | Create the account at the server host and type the secrets there. Nobody sends them by chat |
-| 5 | Developer | Prepare the start of the API: `npm install`, then `npm run start -w @lush/api`. Database changes run by themselves at the start. If the host asks for an address to check, give it `/content/status` |
-| 6 | Owner | In Vercel, import the repository **twice**: once with root directory `apps/web`, once with `apps/admin`. Vercel recognises Next.js by itself, and `vercel.json` in each folder chooses Dublin |
-| 7 | Both | Enter the settings from the table below, then deploy |
-| 8 | Owner | Switch on **Vercel Authentication for all deployments** in both projects before sharing anything |
-| 9 | Developer | Put the two final addresses into `WEB_ORIGIN` and `ADMIN_ORIGIN` of the API and start it again. Otherwise it refuses every change that comes from those addresses |
-| 10 | Owner | Make the demo accounts on this computer, see [Demo accounts](#demo-accounts) |
-| 11 | Developer | Check that a wrong password shows your own address in the portal under Security monitoring, and that the API's own address answers "direct" to a browser |
-| 12 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
+| 2 | Owner | Create a second Supabase project in Ireland for the demo. The real project is never used for it. Follow [Connect Supabase](supabase-setup.md) |
+| 3 | Owner | Run `npm run secret` and keep the result for `VISITOR_SECRET`. Nobody sends secrets by chat |
+| 4 | Owner | Create the account at the server host and put the API there, see [The API](#the-api). Its address is `API_URL` below |
+| 5 | Owner | Import the website into Vercel, see [Import into Vercel](#import-into-vercel) |
+| 6 | Owner | Import the portal in the same way |
+| 7 | Owner | In both projects switch on **Vercel Authentication** for **All Deployments**. The standard setting leaves the main address open |
+| 8 | Owner | Put the two Vercel addresses into `WEB_ORIGIN` and `ADMIN_ORIGIN` of the API and start it again. Until then sign-in is refused |
+| 9 | Owner | Make the demo accounts on this computer, see [Demo accounts](#demo-accounts) |
+| 10 | Developer | Check that a wrong password shows your own address in the portal under Security monitoring, and that the API's own address answers "direct" to a browser |
+| 11 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
 
-After that every push to GitHub makes a new preview, and `main` makes the demo itself.
+After that every push to `v0.2.0` updates the demo.
+
+### The API
+At the host, make a new web service from the same GitHub repository.
+
+| Setting | Value |
+| --- | --- |
+| Branch | `v0.2.0` |
+| Root directory | Leave it empty |
+| Build command | `npm install` |
+| Start command | `npm run start -w @lush/api` |
+| Address for health checks | `/content/status` |
+| Number of machines | 1, and never asleep. Live rooms are in its memory |
+
+Then add the settings of the API from the table below. Database changes run by themselves at the start.
+
+### Import into Vercel
+Vercel builds one application for each project, so the same repository is imported twice.
+
+1. Choose your team, then **Create New**, then **Project**. The first time, connect GitHub and give Vercel access to this repository only.
+2. Press **Import** beside `lush_arena`.
+3. Give the project a name, for example `nexora-gaming` for the website and `nexora-admin` for the portal.
+4. Beside **Root Directory** press **Edit** and choose `apps/web` for the website, or `apps/admin` for the portal. Vercel recognises Next.js. Leave the build commands as they are.
+5. Open **Environment Variables** and add the settings of that application from the table below.
+6. Press **Deploy**.
+
+Two things to know:
+- **Changing a setting later** has no effect until the project is deployed again.
+- **Branch.** Vercel publishes `main` if it exists, otherwise the repository's default branch, which is `v0.2.0`. See or change it under Settings, Environments, Production, Branch Tracking.
+
+If the repository belongs to a GitHub organisation and is private, the free Hobby plan can't deploy it at all.
 
 ### Settings
 

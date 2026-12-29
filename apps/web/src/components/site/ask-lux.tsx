@@ -14,7 +14,7 @@ export function AskLux({ games, moods, words: w, hello, heading }: { games: Site
   const fig = useRef<HTMLElement>(null), fan = useRef<HTMLDivElement>(null), field = useRef<HTMLInputElement>(null), bot = useRef<Bot | null>(null), last = useRef<string | null>(null);
   const say = (text: string, list: SiteGame[], pose: string, mood?: string) => { bot.current?.set(pose); setAnswer((a) => ({ text, list, mood, n: a.n + 1 })); };
   const give = (m: LuxMood) => {
-    if (m.pick) return say(m.say, m.pick.flatMap((slug) => games.find((g) => g.slug === slug) ?? []), m.pose, m.id);
+    if (m.pick) return say(m.say, m.pick.flatMap((art) => games.find((g) => g.art === art) ?? []), m.pose, m.id);
     const open = games.filter((g) => g.live), rest = open.filter((g) => g.slug !== last.current), one = (rest.length ? rest : open)[Math.floor(Math.random() * (rest.length || open.length))];
     last.current = one?.slug ?? null; say(m.say, one ? [one] : [], m.pose, m.id);
   };

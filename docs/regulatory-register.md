@@ -11,7 +11,7 @@ This lists questions for a lawyer. It is not legal advice, and nothing here has 
 | 5 | Advertising and prize-promotion rules | Before sponsors or prizes | Open | Legal counsel |
 | 6 | Countries where the service may open | Regions are a switch in the portal; the seeded list is an example | Open | Legal counsel |
 | 7 | App store rules for iOS and Android | Before the mobile apps | Open | Product |
-| 8 | Trade mark search for LUSH ARENA and each game name | Brand safety | Open | Legal counsel |
+| 8 | Trade mark search for Nexora Gaming and each game name | Brand safety | Open | Legal counsel |
 
 **Real money is out of scope.** It would need separate licensing, certified systems, identity checks and a new project decision. An offshore licence must not be assumed to allow operation in the UAE. While the reference site was being studied, its registration page stated that its service in the UAE is restricted under its gambling licence. That restriction was not bypassed.
 

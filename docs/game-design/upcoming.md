@@ -1,19 +1,19 @@
 # Upcoming games
 
-Full rules to approve for LUSH HUNT and LUSH ESCAPE are in [unity-integration.md](../unity-integration.md). The build order of the small games is in [redesign-plan.md](../redesign-plan.md).
+Full rules to approve for NEXORA HUNT and NEXORA ESCAPE are in [unity-integration.md](../unity-integration.md). The build order of the small games is in [redesign-plan.md](../redesign-plan.md).
 
 None of these has an engine. Their pages say Coming soon and offer no way to start.
 
-## LUSH HUNT (four players)
+## NEXORA HUNT (four players)
 One Keeper hides an object in a virtual world, and three Hunters search for it. The first Hunter to reach it wins. Decisions needed before design continues:
 1. What does the Keeper win, and for what? Recommended: points for every second it stays hidden, with a cap.
 2. What happens at the time limit? Recommended: the Keeper wins.
 3. How is an impossible hiding place prevented? Recommended: the server accepts only spots it can prove are reachable.
 
-## LUSH ESCAPE (four players)
+## NEXORA ESCAPE (four players)
 Each player solves the same generated escape room alone; first out wins. It needs a puzzle generator that can prove every room is solvable.
 
-## LUSH CLASH
+## NEXORA CLASH
 A set of short rounds from the existing games. It is the cheapest to build next, because the engines exist.
 
 ## The rest

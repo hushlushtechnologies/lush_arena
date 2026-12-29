@@ -25,6 +25,6 @@ export function visitors(secret: () => string | null) {
     }
     if (req.path === OPEN) return next();
     if (key && !told) { told = true; log.warn("A website sent a different VISITOR_SECRET. Enter the same value for the API, the website and the admin portal."); }
-    res.status(403).json({ code: "direct", message: "This address answers the LUSH ARENA websites only." });
+    res.status(403).json({ code: "direct", message: "This address answers the Nexora Gaming websites only." });
   };
 }

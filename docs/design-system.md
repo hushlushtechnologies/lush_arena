@@ -10,6 +10,17 @@
 | Player area | The same colours in a calmer, denser layout. Light, dark or like the device. Light is the default |
 | Admin portal | The same colours and type without game art. The main button is violet, because nothing is played there |
 
+## Logo
+The owner's drawing, recoloured: gold became violet, the letters are ink on light ground and ice on dark ground, and the buttons of the controller are the yellow of the website. The original is kept as `design/brand/nexora-gaming-original.svg`. `node design/brand/build.mjs` makes every file from it, so change that file and never the results.
+
+| Part in `@lush/ui/brand` | What | Where |
+| --- | --- | --- |
+| `Logo` | Sign with the name beside it | Headers of website and player area, sign-in pages, 28 to 44 px high |
+| `LogoFull` | The whole logo as drawn, name below the sign | Foot of the website, sign-in page of the portal, from 110 px high |
+| `LogoMark` | Sign alone | Narrow side bars, the portal, very small phones |
+
+The style sheet picks the version for light or dark ground. Set only the height, the width follows. Keep free space of a quarter of its height around it. Don't turn it, stretch it, give it a shadow or put it on a busy picture. The app icon always has a dark tile.
+
 ## Colours
 They are in `packages/design-tokens/src/tokens.css` and nowhere else, except the colour of each game (`apps/web/src/lib/art.ts`).
 
@@ -60,7 +71,7 @@ Shared ones are in `packages/ui`, built on Radix: buttons, fields, dialogs, draw
 
 **Figures, heads, toys and places** (`art.tsx`) draw the characters, the toy of a game and the worlds, each in the size the screen needs. To change a picture, add a new folder (`art/v2`): browsers keep the old ones forever.
 
-**Cover** (`cover.tsx`) is a tile in the colour of the game with its toy and live text. LUSH Originals show their world and their character.
+**Cover** (`cover.tsx`) is a tile in the colour of the game with its toy and live text. Nexora Originals show their world and their character.
 
 **LUX message** (`bot.tsx`) is used when a page is empty, something failed or a page doesn't exist: a picture, one line that says what is going on, a hint and a button. Screen readers skip the picture.
 

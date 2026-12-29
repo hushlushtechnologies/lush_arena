@@ -1,20 +1,13 @@
-import { useId } from "react";
 import { cn } from "./cn";
 
-/** The mark is the arena seen from above: two tiers of seating with one open gate, and the field in the middle. */
-export function LogoMark({ className }: { className?: string }) {
-  const g = useId();
-  return (
-    <svg viewBox="0 0 48 48" className={className} role="img" aria-label="LUSH ARENA">
-      <defs><linearGradient id={g} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--mark-1)" /><stop offset="1" stopColor="var(--mark-2)" /></linearGradient></defs>
-      <g fill="none" stroke={`url(#${g})`} strokeLinecap="round"><path d="M17.5 42.2A20 20 0 1 1 30.5 42.2" strokeWidth="3.6" /><path d="M20 33.6A11.6 11.6 0 1 1 28 33.6" strokeWidth="3" /></g>
-      <path d="M24 17.5 30 24 24 46 18 24Z" fill={`url(#${g})`} />
-    </svg>
-  );
-}
-export const Logo = ({ className, compact }: { className?: string; compact?: boolean }) => (
-  <span className={cn("inline-flex items-center gap-2.5", className)} dir="ltr"><LogoMark className="size-8 shrink-0" />{!compact && <span className="font-display text-[21px] font-black leading-none whitespace-nowrap text-ink [font-stretch:70%]">LUSH <span className="text-accent">ARENA</span></span>}</span>
-);
+/** The owner's logo in the colours of the product. The files come from design/brand/build.mjs, and styles.css shows the version for light or dark ground. Inside a link that has its own name, leave `label` out. */
+const shape = (kind: string) => function Shape({ className, label }: { className?: string; label?: string }) { return <span className={cn(kind, className)} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })} />; };
+/** The sign alone, for narrow places. */
+export const LogoMark = shape("logo-mark");
+/** The sign with the name beside it, for bars. */
+export const Logo = shape("logo-wide");
+/** The whole logo as it was drawn, name below the sign. */
+export const LogoFull = shape("logo-full");
 
 const star = (n: number, r1: number, r2: number, rot = 0) => Array.from({ length: n * 2 }, (_, i) => { const a = (Math.PI * i) / n + rot - Math.PI / 2; const r = i % 2 ? r2 : r1; return `${(32 + r * Math.cos(a)).toFixed(2)},${(32 + r * Math.sin(a)).toFixed(2)}`; }).join(" ");
 /** Twelve original crests, drawn in code so there is nothing to license or load. */

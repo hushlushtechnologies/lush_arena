@@ -73,11 +73,11 @@ Effort is my working time and a rough estimate. Your review time and outside acc
 | 2F Admin portal | 42 modules | Built and checked, waiting for your review | After 2E | Checked with your Super Admin sign-in |
 | 2G Two-player test on Supabase | Matches, reconnecting, rematch | 1 to 2 hours | You create two test accounts | Report written |
 | 2H New small games | One at a time, design document first | 1 to 4 hours each | After 2G | Each game is tested before it stops saying "Coming soon" |
-| 2I LUSH HUNT and LUSH ESCAPE | Unity | Unknown until a small test scene runs | Rules and installs approved | See [unity-integration.md](unity-integration.md) |
+| 2I NEXORA HUNT and NEXORA ESCAPE | Unity | Unknown until a small test scene runs | Rules and installs approved | See [unity-integration.md](unity-integration.md) |
 | 2J Production preparation | Staging plan, checks, monitoring | 2 to 4 hours | Hosting and domain exist | You approve going online |
 
 ## Order of the new small games
-1. **LUSH CLASH and Connect Clash, Math Rush.** They fit the current system.
+1. **NEXORA CLASH and Connect Clash, Math Rush.** They fit the current system.
 2. **Word War.** Needs an English and an Arabic word list with a clear licence.
 3. **Target Clash, Penalty Clash, Survival Run.** Results can be replayed and checked like Basket Clash.
 4. **Air Hockey.** Two players share one moving puck, so the server must run the match live.

@@ -68,7 +68,7 @@ export class AuthService {
     cutoff.setUTCFullYear(cutoff.getUTCFullYear() - minAge);
     if (born > cutoff) throw new ApiError(403, "tooYoung", `You must be at least ${minAge} to create an account.`, { minAge });
     const region = await this.db.one("select is_available from regions where code = $1", [d.country]);
-    if (!region?.is_available) throw forbidden("region", "LUSH ARENA is not available in this country yet.");
+    if (!region?.is_available) throw forbidden("region", "Nexora Gaming is not available in this country yet.");
     const taken = await this.db.one("select (select 1 from auth.users where lower(email) = $1::text) as e, (select 1 from profiles where lower(username) = lower($2::text)) as u", [d.email, d.username]);
     if (taken?.e) throw new ApiError(409, "emailTaken", "An account with this email already exists.", { fields: { email: "emailTaken" } });
     if (taken?.u) throw new ApiError(409, "usernameTaken", "This username is taken.", { fields: { username: "usernameTaken" } });
@@ -172,7 +172,7 @@ export class AuthService {
   private async newSecret(userId: string, email: string) {
     const secret = newTotpSecret();
     await this.db.run("insert into app_auth.totp (user_id, secret) values ($1,$2) on conflict (user_id) do update set secret = excluded.secret, enabled_at = null where app_auth.totp.enabled_at is null", [userId, secret]); // never replaces one that is in use
-    return { secret, uri: `otpauth://totp/LUSH%20ARENA:${encodeURIComponent(email)}?secret=${secret}&issuer=LUSH%20ARENA` };
+    return { secret, uri: `otpauth://totp/Nexora%20Gaming:${encodeURIComponent(email)}?secret=${secret}&issuer=Nexora%20Gaming` };
   }
   async enableTotp(u: SessionUser, code: string, c: Client) {
     const t = await this.db.one("select secret from app_auth.totp where user_id = $1 and enabled_at is null", [u.id]);

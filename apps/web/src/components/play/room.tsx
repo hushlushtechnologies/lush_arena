@@ -108,7 +108,7 @@ function Waiting({ room, meId, act, frame, float }: Ctx) {
   const mine = room.players.find((p) => p.id === meId);
   const host = room.hostId === meId;
   const canStart = room.players.length >= 2 && room.players.every((p) => p.ready || p.id === room.hostId);
-  const share = async () => { const url = `${location.origin}/room/${room.code}`; try { if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "LUSH ARENA", url }); else { await navigator.clipboard.writeText(url); toast.success(t("copied")); } } catch (e) { if ((e as Error).name !== "AbortError") toast.error(t("copyFailed", { url })); } };
+  const share = async () => { const url = `${location.origin}/room/${room.code}`; try { if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "Nexora Gaming", url }); else { await navigator.clipboard.writeText(url); toast.success(t("copied")); } } catch (e) { if ((e as Error).name !== "AbortError") toast.error(t("copyFailed", { url })); } };
   return (
     <MatchScreen {...frame} plain><div className="w-full max-w-2xl p-4 md:p-8">
       {room.visibility !== "matchmaking" && <div className="mb-7 text-center"><p className="text-sm font-medium">{t("code")}</p><p className="mt-1.5 inline-block rounded-lg bg-white/12 px-5 py-2.5 font-display text-4xl font-bold leading-none tracking-[0.16em] md:text-5xl" dir="ltr">{room.code}</p>

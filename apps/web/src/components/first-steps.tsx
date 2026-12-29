@@ -7,7 +7,7 @@ import { Link } from "@/i18n/routing";
 import { STEPS_COOKIE, type Step } from "@/lib/steps";
 import { Bot } from "./bot";
 
-/** LUSH Bot greets a new player with four small things to do. It goes away when they are done, or when the player closes it. */
+/** LUX greets a new player with four small things to do. It goes away when they are done, or when the player closes it. */
 export function FirstSteps({ steps }: { steps: Step[] }) {
   const t = useTranslations("steps");
   const [open, setOpen] = useState(true);

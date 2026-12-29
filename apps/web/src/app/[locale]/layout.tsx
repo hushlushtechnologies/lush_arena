@@ -12,7 +12,7 @@ import { getMe } from "@/lib/server";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: hasLocale(routing.locales, locale) ? locale : "en", namespace: "common" });
-  return { title: { default: `LUSH ARENA · ${t("tagline")}`, template: "%s · LUSH ARENA" }, description: t("description"), applicationName: "LUSH ARENA", alternates: { languages: { en: "/", ar: "/ar" } } };
+  return { title: { default: `Nexora Gaming · ${t("tagline")}`, template: "%s · Nexora Gaming" }, description: t("description"), applicationName: "Nexora Gaming", alternates: { languages: { en: "/", ar: "/ar" } }, openGraph: { type: "website", siteName: "Nexora Gaming", locale: locale === "ar" ? "ar_AE" : "en_AE" }, twitter: { card: "summary_large_image" } };
 }
 export const viewport: Viewport = { themeColor: "#ffffff" };
 

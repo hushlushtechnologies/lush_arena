@@ -1,6 +1,6 @@
 # Completed work
 
-LUSH ARENA by Hush Lush Technologies. State on 29 December 2026, version 0.2.0 in work.
+Nexora Gaming by Hush Lush Technologies. State on 29 December 2026, version 0.2.0 in work.
 
 This file says what exists today. What is left is in [pending-work.md](pending-work.md). Both can be read without the code.
 
@@ -18,7 +18,7 @@ This file says what exists today. What is left is in [pending-work.md](pending-w
 
 | Area | What works |
 | --- | --- |
-| Home page | Walk past the hero with live 3D, playable games, the three LUSH Originals as worlds, characters that turn and move, how it works, playing together, plans, coming games, questions |
+| Home page | Walk past the hero with live 3D, playable games, the three Nexora Originals as worlds, characters that turn and move, how it works, playing together, plans, coming games, questions |
 | Games | All 19 games with search and categories. Each has an introduction page. The six playable ones show a picture of a real round, the other 13 say Coming soon and have no Play button |
 | Characters, About | Own pages |
 | LUX | Suggests games for a mood. Fixed rules from the real game list, no AI service |
@@ -47,7 +47,7 @@ This file says what exists today. What is left is in [pending-work.md](pending-w
 
 | Playable now | Coming soon (a page only, no Play button) |
 | --- | --- |
-| XO Clash, Memory Clash, Reflex Battle, Tower Clash, Basket Clash, Block Battle | LUSH HUNT, LUSH ESCAPE, LUSH CLASH, Air Hockey, Target Clash, Penalty Clash, Survival Run, Math Rush, Word War, Connect Clash, Pool Clash, Carrom Clash, Chess Clash |
+| XO Clash, Memory Clash, Reflex Battle, Tower Clash, Basket Clash, Block Battle | NEXORA HUNT, NEXORA ESCAPE, NEXORA CLASH, Air Hockey, Target Clash, Penalty Clash, Survival Run, Math Rush, Word War, Connect Clash, Pool Clash, Carrom Clash, Chess Clash |
 
 The server decides every score. The rules of each game are in [game-design](game-design/).
 
@@ -105,7 +105,7 @@ Built and tested on this PC. **Phase 2F, the admin portal, is also checked with 
 | Home page | Banner, two side cards, category bar, six playable games on the first screen, coming games, campaign cards |
 | Covers | All 19 games have a 3D cover |
 | LUSH Bot | 11 poses without background, 7 faces, and a character sheet with front, side and back. On empty pages, errors, results, the first steps and the sign-in pages. Pictures only, it doesn't move |
-| Banners | LUSH HUNT is on the home page. LUSH ESCAPE, LUSH CLASH, Membership and New games are ready to be chosen in the admin portal. 18 social pictures |
+| Banners | NEXORA HUNT is on the home page. NEXORA ESCAPE, NEXORA CLASH, Membership and New games are ready to be chosen in the admin portal. 18 social pictures |
 | Player pages | Games, game details, multiplayer, tournaments, leaderboards, achievements, membership, wallet, favourites, recent games, friends, notifications, profile, settings, help, sign-in, errors |
 | Match screen | One frame for all six games: score, time, round, connection, rules, sound, full screen, countdown, result and rematch. Leaving a running match asks first. Scoring and checking did not change |
 | First steps | Four small tasks for new players on the home page, for 14 days or until they close them |

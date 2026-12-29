@@ -42,7 +42,7 @@
     "account": "Account menu",
     "signOut": "Sign out",
     "skip": "Skip to content",
-    "homeLink": "LUSH ARENA home",
+    "homeLink": "Nexora Gaming home",
     "main": "Main",
     "expand": "Expand sidebar",
     "collapse": "Collapse sidebar",
@@ -103,7 +103,7 @@
     "removeAds": "Plus removes these"
   },
   "footer": {
-    "freePlay": "LUSH ARENA is free to play. There is no wagering, no cash prize and nothing to buy to compete.",
+    "freePlay": "Nexora Gaming is free to play. There is no wagering, no cash prize and nothing to buy to compete.",
     "titles": {
       "support": "Support"
     },
@@ -146,7 +146,7 @@
     "licence": "This title has no active licence.",
     "linked": "Other records depend on this.",
     "locked": "Too many attempts. Wait 15 minutes, then try again.",
-    "maintenance": "LUSH ARENA is down for maintenance.",
+    "maintenance": "Nexora Gaming is down for maintenance.",
     "needPlayers": "You need at least two players.",
     "needsElite": "Custom difficulty is an Elite feature.",
     "needsPlus": "Private rooms need Plus or Elite.",
@@ -173,7 +173,7 @@
     "published": "This is already published.",
     "readOnly": "This record can’t be changed.",
     "reason": "Add a reason.",
-    "region": "LUSH ARENA is not available in this country yet.",
+    "region": "Nexora Gaming is not available in this country yet.",
     "registrationClosed": "New accounts are closed for now.",
     "rule": "That change breaks a platform rule.",
     "samePlan": "You are already on this plan.",
@@ -246,7 +246,7 @@
     "membershipFree": "Every game is free.",
     "categories": "Categories",
     "now": "Play now",
-    "upcoming": "Coming to LUSH ARENA",
+    "upcoming": "Coming to Nexora Gaming",
     "none": "No games in this category yet.",
     "count": "{n, plural, one {# game} other {# games}}",
     "cats": {
@@ -948,7 +948,7 @@
     "week": "Earned this week",
     "earned": "Earned in total",
     "spent": "Spent on looks",
-    "noValue": "Virtual points have no monetary value. You can’t buy them, send them to anyone or exchange them for money, goods or prizes. They only unlock looks inside LUSH ARENA.",
+    "noValue": "Virtual points have no monetary value. You can’t buy them, send them to anyone or exchange them for money, goods or prizes. They only unlock looks inside Nexora Gaming.",
     "history": "History",
     "search": "Search by reference",
     "category": "Category",

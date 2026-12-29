@@ -1,6 +1,6 @@
-# LUSH ARENA
+# Nexora Gaming
 
-One Platform. Multiple Gaming Experiences. A free-play competitive gaming platform by Hush Lush Technologies.
+One Platform. Multiple Gaming Experiences. A free-play competitive gaming platform by Hush Lush Technologies. Until 29 December 2026 it was called LUSH ARENA, so names inside the code still start with `lush`.
 
 There is no real money here: no deposits, wagers, prizes or payouts. Points are virtual and memberships run in a sandbox.
 
@@ -47,6 +47,7 @@ In development all three servers answer only on this computer, because the local
 | `npm run dev` | Starts the API, the website with the player area, and the admin portal together |
 | `npm run status` | Shows which of them are running |
 | `npm run db:reset` | Deletes the local database. Stop the app first; fresh demo data loads on the next start. |
+| `npm run db:rename` | Once, for a database filled under the old name: lists the old names, asks, then changes them |
 | `npm run supabase:check` | Tests the Supabase connection from end to end |
 | `npm run admin:grant -- email` | Makes the first Super Admin in a new project |
 | `npm run admin:reset-two-step -- email` | For the only Super Admin with a lost phone |

@@ -29,7 +29,7 @@ export const PEOPLE: Person[] = [
 const HOSTS: Record<string, Who | undefined> = { "xo-clash": "lux", "memory-clash": "pixel", "reflex-battle": "nitro", "tower-clash": "pixel", "basket-clash": "blaze", "block-battle": "pixel", "lush-hunt": "raiden", "lush-escape": "nova", "lush-clash": "blaze", "air-hockey": "nitro", "target-clash": "raiden", "penalty-clash": "blaze", "survival-run": "nitro", "math-rush": "pixel", "word-war": "nova", "connect-clash": "lux", "pool-clash": "nitro", "carrom-clash": "raiden", "chess-clash": "nova" };
 export const hostOf = (artwork: string): Who => HOSTS[artwork] ?? "lux";
 
-/** LUX answers with these fixed rules and the game catalogue. No AI service is involved. `pick` names games by their address; `null` means one open game at random. */
+/** LUX answers with these fixed rules and the game catalogue. No AI service is involved. `pick` names games by their picture key; `null` means one open game at random. */
 export interface Mood { id: string; t: Pair; say: Pair; pick: string[] | null; pose: string; words: string[] }
 export const MOODS: Mood[] = [
   { id: "quick", t: ["Quick games", "ألعاب سريعة"], say: ["Three games you finish in a minute or less.", "ثلاث ألعاب تنتهي في دقيقة أو أقل."], pick: ["reflex-battle", "basket-clash", "tower-clash"], pose: "run", words: ["quick", "fast", "short", "minute", "سريع", "قصير", "دقيقة"] },
@@ -62,7 +62,7 @@ export const QUESTIONS_SPARE: { q: Pair; a: Pair }[] = [
   { q: ["Can I limit my playing time?", "هل يمكنني تحديد وقت اللعب؟"], a: ["Yes. Set a daily limit, take a break or close play for months in your settings.", "نعم. حدّد مدة يومية أو خذ استراحة أو أوقف اللعب عدة أشهر من إعداداتك."] },
 ];
 export const W = {
-  lead: ["Discover original games, unforgettable characters and exciting multiplayer challenges. Your next adventure begins at LUSH ARENA.", "اكتشف ألعابًا أصلية وشخصيات لا تُنسى وتحديات جماعية مشوّقة. مغامرتك القادمة تبدأ في LUSH ARENA."],
+  lead: ["Discover original games, unforgettable characters and exciting multiplayer challenges. Your next adventure begins at Nexora Gaming.", "اكتشف ألعابًا أصلية وشخصيات لا تُنسى وتحديات جماعية مشوّقة. مغامرتك القادمة تبدأ في Nexora Gaming."],
   explore: ["Explore games", "استكشف الألعاب"],
   signIn: ["Sign in", "تسجيل الدخول"],
   join: ["Create a free account", "أنشئ حسابًا مجانيًا"],
@@ -85,7 +85,7 @@ export const W = {
   library: ["The game library", "مكتبة الألعاب"],
   search: ["Search games", "ابحث عن لعبة"],
   empty: ["No game matches. Try another word or category.", "لا توجد لعبة مطابقة. جرّب كلمة أو فئة أخرى."],
-  originals: ["LUSH Originals", "أعمال LUSH الأصلية"],
+  originals: ["Nexora Originals", "أعمال Nexora الأصلية"],
   characters: ["Meet the characters", "تعرّف على الشخصيات"],
   abilities: ["Abilities", "القدرات"],
   hosts: ["Hosts", "يستضيف"],
@@ -98,8 +98,8 @@ export const W = {
   month: ["a month", "شهريًا"],
   sandbox: ["Test mode: no payment is taken and no card is asked for.", "وضع تجريبي: لا يُسحب أي مبلغ ولا تُطلب بطاقة."],
   upcoming: ["On the way", "في الطريق"],
-  about: ["About LUSH ARENA", "عن LUSH ARENA"],
-  aboutText: ["LUSH ARENA is made by Hush Lush Technologies. We build games for the browser: quick to start, fair to everyone and free to play. No wagering, no cash prizes, nothing to buy to compete.", "LUSH ARENA من إنتاج Hush Lush Technologies. نصنع ألعابًا للمتصفح: سريعة البدء، وعادلة للجميع، ومجانية. لا رهانات ولا جوائز نقدية ولا شيء تشتريه للمنافسة."],
+  about: ["About Nexora Gaming", "عن Nexora Gaming"],
+  aboutText: ["Nexora Gaming is made by Hush Lush Technologies. We build games for the browser: quick to start, fair to everyone and free to play. No wagering, no cash prizes, nothing to buy to compete.", "Nexora Gaming من إنتاج Hush Lush Technologies. نصنع ألعابًا للمتصفح: سريعة البدء، وعادلة للجميع، ومجانية. لا رهانات ولا جوائز نقدية ولا شيء تشتريه للمنافسة."],
   faq: ["Questions and answers", "أسئلة وأجوبة"],
   last: ["Your Next Adventure Starts Here.", "مغامرتك القادمة تبدأ هنا."],
   shots: ["From the game", "من داخل اللعبة"],
@@ -144,7 +144,7 @@ export const W = {
 } as const satisfies Record<string, Pair>;
 /** Header and drawer. */
 export const NAV: { href: string; t: Pair }[] = [
-  { href: "/", t: ["Home", "الرئيسية"] }, { href: "/games", t: ["Games", "الألعاب"] }, { href: "/#originals", t: ["LUSH Originals", "أعمال LUSH الأصلية"] }, { href: "/characters", t: ["Characters", "الشخصيات"] },
+  { href: "/", t: ["Home", "الرئيسية"] }, { href: "/games", t: ["Games", "الألعاب"] }, { href: "/#originals", t: ["Nexora Originals", "أعمال Nexora الأصلية"] }, { href: "/characters", t: ["Characters", "الشخصيات"] },
   { href: "/#how", t: ["How to play", "طريقة اللعب"] }, { href: "/#membership", t: ["Membership", "العضوية"] }, { href: "/about", t: ["About us", "من نحن"] },
 ];
 export const FOOT: { href: string; t: Pair }[] = [

@@ -46,7 +46,7 @@ Logo and the pages, then language. **Signed out: Sign in and Join. Signed in: on
 | 02 | LUX | "What are you in the mood to play today?", six answers, a text field | All three. In B it leads the page |
 | 03 | Featured games | The six playable games with real screenshots or artwork | All three |
 | 04 | Game library | All 19 titles, search, eight categories | All three |
-| 05 | LUSH Originals | HUNT, ESCAPE and CLASH as worlds, marked Coming soon | All three |
+| 05 | Nexora Originals | HUNT, ESCAPE and CLASH as worlds, marked Coming soon | All three |
 | 06 | Characters | Six characters with story, abilities and their games. They can be turned | All three |
 | 07 | How it works | Account, find a game, play, get better | All three |
 | 08 | Multiplayer | Public and private rooms, leaderboards, achievements, friends | All three |

@@ -1,8 +1,8 @@
 # Pending work
 
-> **Now: look at the website, the player area and the portal in the new look, then decide about GitHub (B1), the demo link (C2) and a new name for RAIDEN (N1).** The two-player test is postponed, the owner's decision of 26 December 2026.
+> **Now: look at the website, the player area and the portal in the new look, then decide about the demo link (C2) and a new name for RAIDEN (N1).** The two-player test is postponed, the owner's decision of 26 December 2026.
 
-LUSH ARENA, state on 29 December 2026. What already exists is in [completed-work.md](completed-work.md).
+Nexora Gaming, state on 29 December 2026. What already exists is in [completed-work.md](completed-work.md).
 
 Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, because groups C and D depend on outside accounts, legal answers and your decisions.
 
@@ -17,11 +17,12 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | N5 | LUX in conversation (2E) | Blocked: needs an AI service and a yes to the cost |
 | N6 | Player area: lobby, game pages, profile (2F) | The new look is on every page. Open: a lobby with your own character, trophy room, game worlds as background |
 | N7 | New look for the six games, same rules (2G) | New colours and pieces are in all six. Open: a place, characters who react and a win scene for each game |
-| N8 | LUSH HUNT and LUSH ESCAPE (2H) | Blocked: Unity is not installed, rules are open |
+| N8 | NEXORA HUNT and NEXORA ESCAPE (2H) | Blocked: Unity is not installed, rules are open |
 | N9 | Admin portal in Arabic, characters and artwork management (2I) | The new look is in all 42 modules. Arabic and artwork management are open |
 | N10 | Artwork for the 13 games that have only a cover | Each has a 3D toy, HUNT, ESCAPE and CLASH have a full world. Open: worlds for the other ten |
 | N11 | Sound, voice, videos and trailers | Not started |
-| N12 | Trademark check of names and looks, and of Block Battle | Blocked: needs a lawyer |
+| N13 | The new sign on LUX's chest and on the gate in the pictures | Open. They still show the round sign of the first logo. Needs Blender, nothing from outside |
+| N12 | Trademark check of names and looks, now also of Nexora Gaming, and of Block Battle | Blocked: needs a lawyer |
 
 ## A. Only the owner can do these
 
@@ -37,7 +38,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 
 | ID | Work | Why |
 | --- | --- | --- |
-| B1 | Put the project in a private GitHub repository | Checked and ready, there is no copy anywhere else. **The owner creates the empty repository**, steps in [deployment.md](deployment.md) |
+| B1 | Put the project on GitHub | **Done on 29 December 2026.** Branch `v0.2.0`. Open: update `main`, which still holds version 0.1.0, see [deployment.md](deployment.md) |
 | B2 | Require two-step sign-in for all staff | **Done on 29 December 2026.** Always on online, optional on this computer |
 | B3 | Test a full match between two accounts on Supabase | Only tested on the demo copy so far |
 | B4 | Let players download their own data | They can close an account but not export it |
@@ -53,7 +54,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | ID | Work | Needs |
 | --- | --- | --- |
 | C1 | Real email for sign-up codes (**on hold, the owner's decision**) | An email provider account and a verified domain |
-| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. **Needs the owner:** GitHub repository, second Supabase project, server host, Vercel and the yes to the costs. Steps in [deployment.md](deployment.md). For real players also a domain |
+| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. **Needs the owner:** second Supabase project, server host, Vercel and the yes to the costs. Steps in [deployment.md](deployment.md). For real players also a domain |
 | C3 | Keep open matches alive when the API restarts, and allow more than one API | Hosting choice from C2. A restart cancels open matches today. |
 | C4 | Legal answers to eight questions, listed in [regulatory-register.md](regulatory-register.md) | A lawyer |
 | C5 | Final terms, privacy policy and other legal pages | C4. The current ones are drafts and say so. |
@@ -73,10 +74,10 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | D2 | Phone sign-in and SMS | An SMS provider and a budget |
 | D3 | Browser push notifications | Nothing from outside |
 | D4 | Payments for Plus and Elite | A payment provider, legal and VAT answers, final prices |
-| D5 | LUSH CLASH, a set of short rounds from the existing games. The cheapest new game, because its parts exist. | Nothing from outside |
+| D5 | NEXORA CLASH, a set of short rounds from the existing games. The cheapest new game, because its parts exist. | Nothing from outside |
 | D6 | Connect Clash and Math Rush. Suggested next, because they fit the current system. | Nothing from outside |
 | D7 | Air Hockey, Target Clash, Penalty Clash, Survival Run, Word War, Pool Clash, Carrom Clash, Chess Clash | Priorities |
-| D8 | LUSH HUNT and LUSH ESCAPE, 3D games for four players | Rule decisions in [upcoming.md](game-design/upcoming.md), and a new live service |
+| D8 | NEXORA HUNT and NEXORA ESCAPE, 3D games for four players | Rule decisions in [upcoming.md](game-design/upcoming.md), and a new live service |
 | D9 | iPhone and Android apps | App store accounts |
 
 **Out of scope:** real-money play. It would need separate licensing and a new project decision.
@@ -105,10 +106,10 @@ These letters belong to the older plan. The next generation uses new ones, see [
 | 2 | When should real email (C1) start? | Before anyone outside your PC is invited |
 | 3 | Who is the lawyer for C4, and when can they start? | Now, because it blocks the launch and takes the longest |
 | 4 | Are the yearly prices right: AED 190 for Plus and AED 490 for Elite? | Decide with D4 |
-| 5 | Which new game comes first? | LUSH CLASH |
+| 5 | Which new game comes first? | NEXORA CLASH |
 
 ## Suggested order
-1. **Protect what exists:** A1, B1. (B2 is done.)
+1. **Protect what exists:** A1. (B1 and B2 are done.)
 2. **Prove it works for two people:** B3.
 3. **Prepare a private test:** C1, C2, C4, C5, C6, C7, B4, B5. Real people need final terms, even in a small test.
 4. **Private test with a few invited people:** C8, C9, C10, C11.

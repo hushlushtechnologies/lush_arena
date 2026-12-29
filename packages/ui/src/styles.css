@@ -49,6 +49,17 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   ::selection { background: #6a1bf0; color: #fff; }
 }
+/* The logo. Height decides; the width follows the drawing. The public website is always light, also for people who chose the dark theme. */
+@layer components {
+  .logo-mark, .logo-wide, .logo-full { display: inline-block; flex: none; background: center / contain no-repeat; }
+  .logo-name { display: block; aspect-ratio: 1286 / 196; background: center / contain no-repeat url("./logo/name-ice.svg"); }
+  .logo-mark { height: 1.75rem; aspect-ratio: 894 / 486; background-image: url("./logo/mark-light.svg"); }
+  .logo-wide { height: 2.25rem; aspect-ratio: 1532 / 334; background-image: url("./logo/wide-light.svg"); }
+  .logo-full { height: 8rem; aspect-ratio: 1298 / 772; background-image: url("./logo/full-light.svg"); }
+  .dark :is(.logo-mark, .logo-wide, .logo-full):not(.site *) { &.logo-mark { background-image: url("./logo/mark-dark.svg"); } &.logo-wide { background-image: url("./logo/wide-dark.svg"); } &.logo-full { background-image: url("./logo/full-dark.svg"); } }
+  /* Windows contrast themes paint the page black but keep pictures. */
+  @media (forced-colors: active) and (prefers-color-scheme: dark) { .logo-mark { background-image: url("./logo/mark-dark.svg"); } .logo-wide { background-image: url("./logo/wide-dark.svg"); } .logo-full { background-image: url("./logo/full-dark.svg"); } }
+}
 @utility tabular { font-variant-numeric: tabular-nums; }
 /* The one filled colour: "play" in the player area, the main action in the admin portal. */
 @utility sun-fill { background: var(--sun-fill); color: var(--on-sun); }

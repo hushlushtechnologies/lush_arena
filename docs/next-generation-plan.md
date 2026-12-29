@@ -1,4 +1,4 @@
-# LUSH ARENA V0.2.0, next generation: plan
+# Nexora Gaming V0.2.0, next generation: plan
 
 26 to 28 December 2026. Written in phase 2A as a plan. **Since 28 December the look of concept A is in the running application:** public website, player area, six games and admin portal. What is built is in [completed-work.md](completed-work.md), what is open in [pending-work.md](pending-work.md).
 
@@ -46,10 +46,10 @@ Open [http://localhost:3300/site/](http://localhost:3300/site/) while the design
 LUX, RAIDEN, NOVA, BLAZE, PIXEL and NITRO are approved and exist as movable models. **RAIDEN needs another name**, because it is an established character in several well-known game series. Details: [character-bible.md](character-bible.md).
 
 ## 10. Blender
-Blender 5.3.1 is installed. All six characters and four places are built with it, and the characters are packed for the website. Next: files for Unity, when LUSH HUNT starts. Details: [blender-production-pipeline.md](blender-production-pipeline.md).
+Blender 5.3.1 is installed. All six characters and four places are built with it, and the characters are packed for the website. Next: files for Unity, when NEXORA HUNT starts. Details: [blender-production-pipeline.md](blender-production-pipeline.md).
 
 ## 11. Unity
-Not installed. Proposal: Unity 6.7 LTS, first a small test scene in the browser, then a decision. LUSH HUNT first, LUSH ESCAPE second. LUSH CLASH needs no Unity. Details and the open rules: [unity-integration.md](unity-integration.md).
+Not installed. Proposal: Unity 6.7 LTS, first a small test scene in the browser, then a decision. NEXORA HUNT first, NEXORA ESCAPE second. NEXORA CLASH needs no Unity. Details and the open rules: [unity-integration.md](unity-integration.md).
 
 ## 12. LUX as companion
 Fixed rules first, conversation later and only after your yes. Prices, privacy and limits: [ai-companion-architecture.md](ai-companion-architecture.md).
@@ -60,7 +60,7 @@ Rules and scoring stay exactly as they are. Every game gets a place, two charact
 | Game | Place | Main change on the field | Host |
 | --- | --- | --- | --- |
 | XO Clash | Blue hall with light columns | Heavy glass X and O that drop, the winning line lights up | LUX |
-| Memory Clash | Green garden library | Illustrated cards from the LUSH world, soft flip, pairs fly to the winner | PIXEL |
+| Memory Clash | Green garden library | Illustrated cards from the world of the games, soft flip, pairs fly to the winner | PIXEL |
 | Reflex Battle | Violet storm tower | One clear signal, a shock wave, your time in large numbers | NITRO |
 | Tower Clash | Red building site above the clouds | Stone, wood and metal blocks, falling pieces, height scale | PIXEL |
 | Basket Clash | Orange street court at sunset | A real throw, moving net, scoreboard | BLAZE |

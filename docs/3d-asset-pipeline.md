@@ -55,4 +55,4 @@ Pictures are the default. Live 3D is used only where turning or moving something
 Every file gets a line in [asset-list.md](asset-list.md) with name, version, source, licence, author, size and where it is used. The admin portal can show this list later. Nothing without a clear licence is published.
 
 ## Decision needed
-**Who makes the people?** A 3D artist gives the best and most consistent result. Licensed models are faster. Image generators are quick, but the same person looks different each time, they give no 3D model, and they may cost credits. My suggestion: launch with LUSH Bot and objects, and hire an artist for characters 01 and 02 when LUSH HUNT starts.
+**Who makes the people?** A 3D artist gives the best and most consistent result. Licensed models are faster. Image generators are quick, but the same person looks different each time, they give no 3D model, and they may cost credits. My suggestion: launch with LUSH Bot and objects, and hire an artist for characters 01 and 02 when NEXORA HUNT starts.

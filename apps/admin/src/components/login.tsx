@@ -1,5 +1,5 @@
 "use client";
-import { Button, cn, Field, Input, LogoMark } from "@lush/ui";
+import { Button, cn, Field, Input, LogoFull } from "@lush/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { FlaskConical } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -31,7 +31,7 @@ export function Login() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/art/lux-wave.webp" width={440} height={390} alt="" className="absolute bottom-6 end-[6%] w-[62%] max-w-[560px]" />
       </div>
-      <div className="m-auto w-full max-w-sm p-4"><div className="mb-6 flex items-center gap-3"><LogoMark className="size-11" /><div><h1 className="text-[28px]">Admin portal</h1><p className="text-[13px] text-muted">LUSH ARENA</p></div></div><div className={cn(PANEL, "p-5")}>
+      <div className="m-auto w-full max-w-sm p-4"><div className="mb-6 grid justify-items-center gap-3 text-center"><LogoFull className="h-36" label="Nexora Gaming" /><h1 className="text-[28px]">Admin portal</h1></div><div className={cn(PANEL, "p-5")}>
         <form className="space-y-4" onSubmit={submit}>
           {step?.setup && <div className="space-y-4"><div><h2 className="text-[17px]">Connect your phone</h2><p className="mt-1 text-[13px] text-muted">Staff sign in with a password and a code from an authenticator app, such as Google Authenticator or Microsoft Authenticator. You connect it once.</p></div>
             <div className="mx-auto w-fit rounded-md bg-white p-3"><QR value={step.setup.uri} size={164} title="QR code for your authenticator app" /></div>

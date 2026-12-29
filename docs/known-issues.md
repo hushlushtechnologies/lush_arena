@@ -15,6 +15,7 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Two-step sign-in is required for staff online. On this computer it is optional, and `STAFF_TWO_STEP=true` in `.env` turns the rule on. There are no printed backup codes: a lost phone needs a Super Admin or the command on the server.
 
 ## Website and characters
+- LUX still wears the round sign of the first logo on the chest, and the gate in some pictures has the same shape. Changing it means making LUX and those pictures again in Blender.
 - The name RAIDEN is used by several well-known games and must change before anything is published.
 - The movable characters are lighter than their large pictures. Very close, small spots show under raised arms, BLAZE's shirt has a slightly darker patch at the lower back, and the edges of hair strands are simpler.
 - When live characters start, the page stops for up to 0.2 seconds, on a slow computer up to about 0.4.

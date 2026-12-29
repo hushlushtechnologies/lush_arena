@@ -22,9 +22,9 @@ export async function seedReference(db: Db) {
     if (fresh) await load(db, "role_permissions", ref.roles.flatMap((r) => [...new Set(r.grants)].map((p) => ({ role_id: r.id, permission_id: p }))));
     await load(db, "regions", ref.regions.map(([code, name, name_ar, is_available, note]) => ({ code, name, name_ar, is_available, note: note ?? null })));
     await load(db, "game_categories", pos(ref.categories.map(([id, name, name_ar, icon]) => ({ id, name, name_ar, icon, is_active: true }))));
-    await load(db, "game_providers", [{ id: "lush-originals", name: "LUSH Originals", kind: "internal", is_active: true, created_at: new Date() }]);
+    await load(db, "game_providers", [{ id: "lush-originals", name: "Nexora Originals", kind: "internal", is_active: true, created_at: new Date() }]);
     await load(db, "games", ref.games.map((g, i) => ({
-      id: g.id, slug: g.id, name: g.name, name_ar: g.ar, short_description: g.s, short_description_ar: g.sAr, description: g.d, description_ar: g.dAr, instructions: g.how ?? "", instructions_ar: g.howAr ?? "", category_id: g.cat, provider_id: "lush-originals", developer: "Hush Lush Technologies", artwork: g.id,
+      id: g.id, slug: g.slug ?? g.id, name: g.name, name_ar: g.ar, short_description: g.s, short_description_ar: g.sAr, description: g.d, description_ar: g.dAr, instructions: g.how ?? "", instructions_ar: g.howAr ?? "", category_id: g.cat, provider_id: "lush-originals", developer: "Hush Lush Technologies", artwork: g.id,
       devices: ["desktop", "tablet", "mobile"], min_players: g.min, max_players: g.max, duration_seconds: g.sec, difficulty: g.diff, modes: g.modes, release_date: g.live ? new Date().toISOString().slice(0, 10) : null, version: g.live ? "1.0.0" : "0.1.0", status: g.live ? "published" : "coming_soon", is_playable: Boolean(g.live),
       also_in: g.also ?? [], is_featured: Boolean(g.featured), is_original: Boolean(g.original), popularity: 0, position: i + 1, accessibility: g.a11y ?? "", created_at: new Date(), updated_at: new Date(),
     })));
@@ -43,7 +43,7 @@ export async function seedReference(db: Db) {
     await add("events", ["name", "name_ar", "description", "description_ar", "game_id", "difficulty", "starts_at", "ends_at", "points_reward", "is_published"], [
       ["Opening tower", "برج الافتتاح", "Stack the best tower on medium difficulty. Free to enter: everyone who posts a verified score earns the reward.", "ابنِ أفضل برج على المستوى المتوسط. المشاركة مجانية وكل من يسجل نتيجة موثقة يحصل على المكافأة.", "tower-clash", 2, new Date(Date.now() - 86_400_000), new Date(Date.now() + 13 * 86_400_000), 100, true],
       ["Reflex weekend", "عطلة ردّ الفعل", "Twelve signals, one weekend. Free to enter.", "اثنتا عشرة إشارة وعطلة واحدة. المشاركة مجانية.", "reflex-battle", 2, new Date(Date.now() + 14 * 86_400_000), new Date(Date.now() + 16 * 86_400_000), 100, true]]);
-    await add("ads", ["sponsor", "headline", "headline_ar", "link", "placement", "is_active"], [["LUSH ARENA (house message)", "Play without sponsored messages. See what Plus includes.", "العب بلا رسائل دعائية. تعرّف على مزايا بلس.", "/membership", "home", true]]);
+    await add("ads", ["sponsor", "headline", "headline_ar", "link", "placement", "is_active"], [["Nexora Gaming (house message)", "Play without sponsored messages. See what Plus includes.", "العب بلا رسائل دعائية. تعرّف على مزايا بلس.", "/membership", "home", true]]);
   });
 }
 
@@ -127,7 +127,7 @@ export async function seedDemo(db: Db) {
     await db.run("insert into notification_broadcasts (title, title_ar, body, body_ar, link, audience) values ('Opening tower is live','برج الافتتاح متاح الآن','Join the free event and post your best tower.','انضم إلى الفعالية المجانية وسجّل أفضل برج لك.','/tournaments','all')");
     await db.run("insert into event_entries (event_id, user_id, joined_at) select e.id, p.id, e.starts_at from events e, profiles p where e.game_id = 'tower-clash' and p.id = any($1::uuid[])", [players.slice(0, 24).map((p) => p.id)]);
     await db.run("insert into game_favourites (user_id, game_id) values ($1,'tower-clash'), ($1,'xo-clash')", [noor.id]);
-    await db.run("insert into notifications (user_id, category, title, title_ar, body, body_ar, link) values ($1,'news','Welcome to LUSH ARENA','مرحبًا بك في LUSH ARENA','This is a demo account on your local copy.','هذا حساب تجريبي على نسختك المحلية.','/games')", [noor.id]);
+    await db.run("insert into notifications (user_id, category, title, title_ar, body, body_ar, link) values ($1,'news','Welcome to Nexora Gaming','مرحبًا بك في Nexora Gaming','This is a demo account on your local copy.','هذا حساب تجريبي على نسختك المحلية.','/games')", [noor.id]);
     await db.run("update games g set popularity = (select count(*) from matches m where m.game_id = g.id)");
   });
   return true;

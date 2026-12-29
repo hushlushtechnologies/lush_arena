@@ -9,11 +9,11 @@ const rest = (eager?: boolean) => ({ draggable: false, loading: eager ? ("eager"
 export const Toy = ({ name, sizes = "220px", eager, className }: Pic & { name: string }) => <img {...toyProps(name, sizes)} {...rest(eager)} className={cn("h-auto w-full select-none drop-shadow-[0_12px_12px_#2a1a6330]", className)} />;
 export const Head = ({ who, sizes = "96px", eager, className }: Pic & { who: Who }) => <img {...headProps(who, sizes)} {...rest(eager)} className={cn("h-auto w-full select-none", className)} />;
 export const Figure3 = ({ who, sizes = "300px", eager, className }: Pic & { who: Who }) => <img {...figureProps(who, sizes)} {...rest(eager)} className={cn("w-auto max-w-none select-none drop-shadow-[0_12px_14px_#150f2644]", className)} />;
-/** The place where a LUSH Original happens. `first` is for the largest picture of a page. */
+/** The place where a Nexora Original happens. `first` is for the largest picture of a page. */
 export const Place = ({ name, tall, sizes, first, eager, className }: Pic & { name: World; tall?: boolean; first?: boolean }) => <img {...(tall ? tallProps(name, sizes ?? "280px") : wideProps(name, sizes))} {...rest(eager || first)} fetchPriority={first ? "high" : undefined} className={cn("absolute inset-0 size-full select-none object-cover", className)} />;
 
 export const groundOf = (artwork: string) => ({ "--c": lookOf(artwork).c }) as CSSProperties;
-/** The picture of a game, filling its box: the toy on its colour, or the world and the hero of a LUSH Original. */
+/** The picture of a game, filling its box: the toy on its colour, or the world and the hero of a Nexora Original. */
 export function CoverArt({ artwork, eager, sizes = "(max-width: 700px) 30vw, 200px", className }: Pic & { artwork: string }) {
   const l = lookOf(artwork);
   return (

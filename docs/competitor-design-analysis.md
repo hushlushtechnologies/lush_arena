@@ -39,5 +39,5 @@ Deposits, betting, casino and token features are not relevant to a free-play pla
 
 ## Conclusion
 1. Aristocrat gives the **principle**: every game is a world with its own name lettering. 1win gives the **order**: how to find something quickly in a full portal.
-2. Neither site has a cast of characters, a talking guide or strong motion. That is where LUSH ARENA can be recognisable instead of similar.
+2. Neither site has a cast of characters, a talking guide or strong motion. That is where Nexora Gaming can be recognisable instead of similar.
 3. The public site is light, short and loud. The portal is dense, quick and calm. Both use the same characters, colours and lettering.

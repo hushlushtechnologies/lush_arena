@@ -1,4 +1,4 @@
-// The three programs of LUSH ARENA: are they up, and if so open them.
+// The three programs of Nexora Gaming: are they up, and if so open them.
 //   (nothing)   wait for all three, then open the website and the admin portal. Used by start.cmd.
 //   --once      look one time only. Used by start.cmd to see whether it already runs.
 //   --status    print one line for each program, open nothing (npm run status)
@@ -17,7 +17,7 @@ if (status) {
 for (let i = 0; i < (once ? 1 : 120); i++) {
   if ((await look()).every(Boolean)) {
     if (!has("--check") && !process.env.LUSH_NO_OPEN) for (const u of ["http://localhost:3000", "http://localhost:3001"]) spawn("cmd", ["/c", "start", "", u], { stdio: "ignore", detached: true }).unref();
-    console.log("\n  LUSH ARENA is ready.\n  Website http://localhost:3000   Admin portal http://localhost:3001\n");
+    console.log("\n  Nexora Gaming is ready.\n  Website http://localhost:3000   Admin portal http://localhost:3001\n");
     process.exit(0);
   }
   if (!once) await new Promise((r) => setTimeout(r, 1500));

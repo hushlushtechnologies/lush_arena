@@ -1,4 +1,4 @@
-/* LUSH ARENA design tokens, version 0.2.0. Every colour in the product comes from here.
+/* Nexora Gaming design tokens, version 0.2.0. Every colour in the product comes from here.
    Ice lavender, violet and near-black, with one yellow that means "play". The public website, the player area and the admin portal share them. */
 :root {
   --lush-ink: #150f26;
@@ -13,9 +13,6 @@
   /* Strong quiet buttons: ink on light pages, white on dark ones */
   --solid: #150f26;
   --on-solid: #ffffff;
-
-  --mark-1: #6a1bf0;
-  --mark-2: #9a5bff;
 
   /* Light theme */
   --bg: #eef0fb;
@@ -52,8 +49,6 @@
 }
 
 .dark {
-  --mark-1: #9a5bff;
-  --mark-2: #c9a8ff;
   --solid: #f4f2ff;
   --on-solid: #150f26;
   --bg: #120c22;

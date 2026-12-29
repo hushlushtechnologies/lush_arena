@@ -4,7 +4,7 @@ import { Area } from "@/components/area";
 import { Shell } from "@/components/shell";
 import { hasLook } from "@/lib/art";
 import { get, getMe } from "@/lib/server";
-/** Visitors see the next LUSH Original in the sidebar. If the list can't be read, the sidebar simply has no promo. */
+/** Visitors see the next Nexora Original in the sidebar. If the list can't be read, the sidebar simply has no promo. */
 async function nextOriginal() {
   const list = await get<{ items: Game[] }>("/games", { category: "originals", size: "12" }).catch(() => null);
   const g = list?.items.find((x) => !x.playable && x.featured && hasLook(x.artwork));

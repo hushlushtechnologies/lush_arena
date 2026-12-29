@@ -12,7 +12,7 @@ import { Directory } from "./directory";
 type Groups = ReturnType<typeof groupsFor>;
 /** The nine groups. Each opens at the first of its modules that this person may see. */
 const Rail = ({ groups, here }: { groups: Groups; here?: string }) => <aside className="scroll-none sticky top-0 dark hidden h-dvh flex-col items-center overflow-y-auto bg-[#150f26] pb-3 text-ink lg:flex">
-  <Link href="/" className="grid h-[52px] w-full shrink-0 place-items-center" aria-label="LUSH ARENA admin, start page"><LogoMark className="size-8" /></Link>
+  <Link href="/" className="grid h-[52px] w-full shrink-0 place-items-center" aria-label="Nexora Gaming admin, start page"><LogoMark className="h-8" /></Link>
   <nav aria-label="Module groups" className="w-full"><ul className="space-y-0.5 px-2">{groups.map((g) => { const on = g.name === here; return <li key={g.name}><Link href={hrefOf(g.modules[0]!.key)} aria-current={on ? "true" : undefined} title={g.short === g.name ? undefined : g.name} className={cn("relative flex h-[54px] flex-col items-center justify-center gap-1 rounded-lg text-[11px] font-medium leading-none transition-colors", on ? "bg-violet font-semibold text-white" : "text-muted hover:bg-elevated hover:text-ink")}><g.icon className="size-[18px]" strokeWidth={1.7} aria-hidden />{g.short}</Link></li>; })}</ul></nav>
 </aside>;
 /** The modules of the open group. */
@@ -48,7 +48,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className="min-w-0"><header className="sticky top-0 z-30 bg-sidebar">
         <div className="flex h-[52px] items-center gap-1.5 px-3 lg:px-4">
           <Button variant="ghost" size="icon-md" className="lg:hidden" aria-label="All modules" onClick={() => setFinding(true)}><MenuIcon /></Button>
-          <Link href="/" className="lg:hidden" aria-label="LUSH ARENA admin, start page"><LogoMark className="size-7" /></Link>
+          <Link href="/" className="lg:hidden" aria-label="Nexora Gaming admin, start page"><LogoMark className="h-6.5" /></Link>
           <button type="button" onClick={() => setFinding(true)} aria-keyshortcuts="Control+K Meta+K" className="hidden h-9 w-72 items-center gap-2.5 rounded-full bg-elevated px-3.5 text-[13px] text-muted hover:text-ink lg:flex"><Search className="size-4" aria-hidden />Go to a module<kbd className="ms-auto rounded-md border border-line-strong px-1.5 font-sans text-[11px] leading-[18px]" aria-hidden>Ctrl K</kbd></button>
           <span className="flex-1" />
           {mounted && onThisComputer() && <Badge className="max-sm:hidden">Local environment</Badge>}

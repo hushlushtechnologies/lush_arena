@@ -1,6 +1,6 @@
 # Business requirements
 
-**Company** Hush Lush Technologies. **Product** LUSH ARENA. **Tagline** One Platform. Multiple Gaming Experiences.
+**Company** Hush Lush Technologies. **Product** Nexora Gaming. **Tagline** One Platform. Multiple Gaming Experiences.
 
 ## Goal
 A free-play competitive gaming platform for the UAE and wider region, in English and Arabic, on the web first and in mobile apps later.

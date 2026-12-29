@@ -22,14 +22,14 @@
 | Basket Clash | Ball and hoop | Red #9F1C12 | In the site |
 | Block Battle | Blocks, one falling | Teal #0A6C8C | In the site |
 | Memory Clash | Moon, star and diamond tiles | Green #07694A | In the site |
-| LUSH HUNT | Open chest and a key | Deep green #0A4034 | In the site |
-| LUSH ESCAPE | Lit keyhole door | Midnight #1A2A66 | In the site |
+| NEXORA HUNT | Open chest and a key | Deep green #0A4034 | In the site |
+| NEXORA ESCAPE | Lit keyhole door | Midnight #1A2A66 | In the site |
 | Chess Clash | Two queens and pawns | Wine #6D0F2F | In the site |
 | Pool Clash | Racked balls and a cue | Table green #0B5C33 | In the site |
 | Penalty Clash | Ball in front of a goal | Grass #2F7A1B | In the site |
 | Air Hockey | Two mallets and a puck | Blue #0F55B8 | In the site |
 | Math Rush | Plus, times, equals, divide | Pink #A30F5B | In the site |
-| LUSH CLASH | Gold cup with pieces of the quick duels | Magenta #7A1A86 | In the site |
+| NEXORA CLASH | Gold cup with pieces of the quick duels | Magenta #7A1A86 | In the site |
 | Target Clash | Three targets, an arrow in the middle | Amber #A35400 | In the site |
 | Survival Run | LUSH Bot jumping a hurdle | Leaf green #4D6B0C | In the site |
 | Word War | Letter blocks W, A and ض | Indigo #3730A3 | In the site |
@@ -43,9 +43,9 @@ Today every cover shares one studio and one font. The proposal gives each game *
 
 | Game | Place | Lettering | New artwork so far |
 | --- | --- | --- | --- |
-| LUSH HUNT | Palm garden with a hidden arch, treasure chest | Heavy gold, slightly turned | Wide and upright scene |
-| LUSH ESCAPE | Midnight vault with a round gate | Cold blue light | Wide and upright scene |
-| LUSH CLASH | Magenta stage with a podium | Hot orange, leaning forward | Wide and upright scene |
+| NEXORA HUNT | Palm garden with a hidden arch, treasure chest | Heavy gold, slightly turned | Wide and upright scene |
+| NEXORA ESCAPE | Midnight vault with a round gate | Cold blue light | Wide and upright scene |
+| NEXORA CLASH | Magenta stage with a podium | Hot orange, leaning forward | Wide and upright scene |
 | XO Clash | Blue hall | Pale glass | Wide and upright scene |
 | Basket Clash | Orange court | Chalk white with red edge, leaning | Wide and upright scene |
 | Block Battle | Ice cave | Ice blue blocks | Wide and upright scene |
@@ -61,8 +61,8 @@ The hosts are described in [character-bible.md](character-bible.md). They were a
 | # | Character | Role | Look | Accessories | State |
 | --- | --- | --- | --- | --- | --- |
 | 04 | **LUSH Bot** | Guide, first steps, empty pages, help | Round black lacquer robot, gold trim, glowing face, the logo's two rings as a halo | Magnifier, controller, key, lantern, explorer's hat | Sheet and 11 poses made. Animation and a file an artist can edit are missing |
-| 01 | Treasure Hunter | LUSH HUNT | Practical explorer, dark green canvas, gold buckles | Lamp, rope, compass | Planned |
-| 02 | Escape Specialist | LUSH ESCAPE | Quick thinker, midnight blue overall | Key ring, notebook | Planned |
+| 01 | Treasure Hunter | NEXORA HUNT | Practical explorer, dark green canvas, gold buckles | Lamp, rope, compass | Planned |
+| 02 | Escape Specialist | NEXORA ESCAPE | Quick thinker, midnight blue overall | Key ring, notebook | Planned |
 | 03 | Arena Athlete | Basket and Penalty Clash | Fast, black and gold sportswear, no club marks | Wristbands | Planned |
 | 05 | Racer | Future racing games | Black suit with gold lines, helmet under the arm | Helmet, gloves | Planned |
 | 06 | Puzzle Master | Brain and puzzle games | Calm, ivory coat, wine-red details | Tile set | Planned |
@@ -76,9 +76,9 @@ Each character sheet needs: front, side and back view, colours, materials, five 
 | Banner | Message | Scene | State |
 | --- | --- | --- | --- |
 | Welcome | Six games, all free | LUSH Bot and floating game objects | In the site |
-| LUSH HUNT | One Keeper, three Hunters | LUSH Bot with hat and lantern, dark hall, lit chest | On the home page |
-| LUSH ESCAPE | Four players, one clock | LUSH Bot running out with the key, lit keyhole door | Ready to use |
-| LUSH CLASH | Short rounds, one winner | A black and an ivory robot, the cup, game objects | Ready to use |
+| NEXORA HUNT | One Keeper, three Hunters | LUSH Bot with hat and lantern, dark hall, lit chest | On the home page |
+| NEXORA ESCAPE | Four players, one clock | LUSH Bot running out with the key, lit keyhole door | Ready to use |
+| NEXORA CLASH | Short rounds, one winner | A black and an ivory robot, the cup, game objects | Ready to use |
 | Membership | Free, Plus and Elite | Ivory, black and gold card, crown, on black and gold | Ready to use |
 | New games | What's next | LUSH Bot pointing at the six new covers | Ready to use |
 

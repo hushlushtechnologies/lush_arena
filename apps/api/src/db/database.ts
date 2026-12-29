@@ -78,7 +78,7 @@ export class Db {
       const fresh = !(await this.one("select 1 as x from pg_tables where schemaname = 'app_meta' and tablename = 'migrations'"));
       if (fresh && hosted) {
         const other = (await this.many("select tablename as t from pg_tables where schemaname = 'public' order by 1")).map((r) => r.t as string);
-        if (other.length) throw new SetupError(`This Supabase project already holds other tables (${other.slice(0, 5).join(", ")}${other.length > 5 ? ", …" : ""}). LUSH ARENA changes access rules on every table it finds, so nothing was touched. Create a new, empty project for it.`);
+        if (other.length) throw new SetupError(`This Supabase project already holds other tables (${other.slice(0, 5).join(", ")}${other.length > 5 ? ", …" : ""}). Nexora Gaming changes access rules on every table it finds, so nothing was touched. Create a new, empty project for it.`);
       }
       await exec("create schema if not exists app_meta; create table if not exists app_meta.migrations (name text primary key, applied_at timestamptz not null default now())");
       const done = new Set((await this.many("select name from app_meta.migrations")).map((r) => r.name));

@@ -1,8 +1,8 @@
 {
-  "name": "lush-arena",
+  "name": "nexora-gaming",
   "version": "0.1.0",
   "private": true,
-  "description": "LUSH ARENA - One Platform. Multiple Gaming Experiences.",
+  "description": "Nexora Gaming - One Platform. Multiple Gaming Experiences.",
   "author": "Hush Lush Technologies",
   "license": "UNLICENSED",
   "type": "module",
@@ -23,6 +23,7 @@
     "start": "concurrently -k -n api,web,admin -c yellow,cyan,magenta \"npm run start -w @lush/api\" \"npm run start -w @lush/web -- -H localhost\" \"npm run start -w @lush/admin -- -H localhost\"",
     "status": "node tests/tools/open-when-ready.mjs --status",
     "db:reset": "npm run db:reset -w @lush/api",
+    "db:rename": "npm run -s db:rename -w @lush/api --",
     "supabase:check": "npm run -s supabase:check -w @lush/api --",
     "admin:grant": "npm run -s admin:grant -w @lush/api --",
     "admin:reset-two-step": "npm run -s admin:reset-two-step -w @lush/api --",
