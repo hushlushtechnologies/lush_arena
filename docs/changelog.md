@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The demo is online** since 29 December 2026: website and portal on Vercel, API on Render, all on free plans and closed to strangers. Testers get in with one share link.
+- Fixed: the first build on Vercel failed, because TypeScript was listed only for the whole project and Vercel installs each website alone.
 - **Free plans.** Render runs the API on its free plan. While it is starting, website and portal show a small notice and open the page by themselves. The API is put together once at build time and loads in half the time.
 - **One database for the website and a computer.** The API online marks the database as its own, so a copy that starts elsewhere no longer closes its rooms. At most 5 connections for each copy, because Supabase's free plan allows 15.
 - **Fixed:** a click on "Create room" while the live line was still opening could be lost. The line was opened twice, and the server hung up. Opening it also has its own time now, so a slow server no longer looks like a broken one.
@@ -9,7 +11,7 @@
 - **New name: Nexora Gaming.** The product was called LUSH ARENA until 29 December 2026. The three own games are now NEXORA HUNT, NEXORA ESCAPE and NEXORA CLASH, with new web addresses such as `/games/nexora-hunt`. The company is still Hush Lush Technologies. Names inside the code, such as `@lush/ui` and `LUSH_DB`, stay, because nobody sees them and changing them could break saved settings.
 - **New logo.** The owner's logo in the colours of the website, in a version for light and one for dark ground. It is in the website, the player area, the sign-in pages and the portal, as app icon, and in the picture that messengers show beside a link. One command makes all files: `node design/brand/build.mjs`.
 - `npm run db:rename` changes the name in the texts of a database that was filled under the old name. It lists them and asks first. New databases start with the new name.
-- **Ready for a demo link.** The four parts that were missing are built. Nothing is online.
+- **Ready for a demo link.** The four parts that were missing are built.
 - The live connection opens with a ticket that works once and for 20 seconds, instead of the sign-in cookie. Rooms now also work when website and API have different addresses. New: `POST /auth/live-ticket`. Other websites can't open a live connection.
 - With `VISITOR_SECRET` the API answers only the two websites and learns each visitor's own address. Limits and security records count people again. Nothing changes on this computer without it.
 - `npm run demo:accounts` makes accounts for a demo without email. `--demo` lets the setup commands use `.env.demo` and never the real project.

@@ -158,6 +158,8 @@ Vercel can hold live connections now, but it can put players of one room on diff
 | One password for everybody | Anyone who knows it | Needs Pro and 20 US dollars a month more for each project |
 | Open to all | Everybody | Not before the points in [security.md](security.md), final legal pages and a new name for RAIDEN |
 
+**The share link.** In Vercel open `nexora-gaming-web`, the live deployment, **Share**, and choose **Anyone with the link**. Choose it for the address `nexora-gaming-web.vercel.app`, then the link stays the same after updates. The free plan has one such link for the whole Vercel account: a new one, for any project, switches off the old one. To end it: team settings, Deployment Protection, **External Access**, **Revoke**. Don't write the link into the repository. The portal gets no share link.
+
 ### What the demo link will show
 Website in English and Arabic, sign-in, the lobby, all six games, rooms with two players, and the portal for your staff accounts. **Not** included: emails and payments.
 

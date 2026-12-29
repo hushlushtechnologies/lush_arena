@@ -54,7 +54,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | ID | Work | Needs |
 | --- | --- | --- |
 | C1 | Real email for sign-up codes (**on hold, the owner's decision**) | An email provider account and a verified domain |
-| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. The API goes to Render, its setup is in `render.yaml`. Free plans and the one existing Supabase project, the owner's decision of 29 December 2026. **Needs the owner:** `npm run db:rename`, Render account. Steps in [deployment.md](deployment.md). For real players also a domain |
+| C2 | Put the site, portal and API online. First as a protected demo | **The demo is online since 29 December 2026**, on free plans and with the one existing Supabase project, as the owner decided. Website and portal on Vercel, API on Render. Checked: both languages, sign-in page, catalogue, live line, a fresh browser on laptop and phone size, the portal closed to strangers, search engines told to stay away. **Not checked online:** a signed-in game and a room with two players, because that makes records in the real database. **Needs the owner:** `npm run db:rename`, and the first portal sign-in with an authenticator app. Steps in [deployment.md](deployment.md). For real players also a domain and paid plans |
 | C3 | Keep open matches alive when the API restarts, and allow more than one API | Hosting choice from C2. A restart cancels open matches today. |
 | C4 | Legal answers to eight questions, listed in [regulatory-register.md](regulatory-register.md) | A lawyer |
 | C5 | Final terms, privacy policy and other legal pages | C4. The current ones are drafts and say so. |
