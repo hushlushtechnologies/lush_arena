@@ -18,7 +18,7 @@ export function PasswordInput(p: ComponentProps<typeof Input>) {
   return <span className="relative block"><Input {...p} type={show ? "text" : "password"} className="pe-12" /><button type="button" aria-pressed={show} aria-label={t("showPassword")} onClick={() => setShow(!show)} className="absolute end-1 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-md text-muted hover:text-ink">{show ? <EyeOff className="size-4.5" /> : <Eye className="size-4.5" />}</button></span>;
 }
 export const Problem = ({ children }: { children: ReactNode }) => (children ? <p role="alert" className="rounded-md border border-bad/40 bg-bad-soft px-3 py-2.5 text-sm">{children}</p> : null);
-interface Options { providers: { google: boolean; apple: boolean; phone: boolean }; localTools: boolean; minAge: number; registrationOpen: boolean; regions: { code: string; name: string; available: boolean }[] }
+interface Options { providers: { google: boolean; apple: boolean; phone: boolean }; localTools: boolean; emailCodeOptional: boolean; minAge: number; registrationOpen: boolean; regions: { code: string; name: string; available: boolean }[] }
 
 function OtherWays() {
   const t = useTranslations("auth");
@@ -62,6 +62,7 @@ export function RegisterForm() {
   const locale = useLocale();
   const router = useRouter();
   const next = useSearchParams().get("next");
+  const goal = useGoal();
   const qc = useQueryClient();
   const o = useGet<Options>("/auth/options");
   const f = useZodForm(registerSchema, { email: "", password: "", username: "", displayName: "", country: "AE", dateOfBirth: "", acceptTerms: false as unknown as true, acceptPrivacy: false as unknown as true, marketing: false, locale });
@@ -70,7 +71,7 @@ export function RegisterForm() {
   const consent = (name: "acceptTerms" | "acceptPrivacy" | "marketing", label: ReactNode) => (
     <div><label className="flex items-start gap-3 text-sm"><Controller control={f.control} name={name} render={({ field }) => <Checkbox className="mt-0.5" checked={Boolean(field.value)} onCheckedChange={(v) => field.onChange(v === true)} onBlur={field.onBlur} ref={field.ref} aria-invalid={f.err(name) ? true : undefined} />} /><span>{label}</span></label>{f.err(name) && <p role="alert" className="ms-8 mt-1 text-[13px] text-bad">{f.err(name)}</p>}</div>);
   return <>
-    <form noValidate className="space-y-4" onSubmit={f.submit(async (d) => { await api("/auth/register", { body: d }); await qc.invalidateQueries(); router.replace(withNext("/verify", next)); router.refresh(); })}>
+    <form noValidate className="space-y-4" onSubmit={f.submit(async (d) => { await api("/auth/register", { body: d }); await qc.invalidateQueries(); router.replace(o.data?.emailCodeOptional ? goal : withNext("/verify", next)); router.refresh(); })}>
       <Field label={t("email")} error={f.err("email")}><Input {...f.register("email")} type="email" autoComplete="email" autoCapitalize="none" spellCheck={false} dir="ltr" required /></Field>
       <div className="grid gap-4 sm:grid-cols-2"><Field label={t("displayName")} error={f.err("displayName")} hint={t("displayNameHint")}><Input {...f.register("displayName")} autoComplete="nickname" required /></Field><Field label={t("username")} error={f.err("username")} hint={t("usernameHint")}><Input {...f.register("username")} autoComplete="off" autoCapitalize="none" spellCheck={false} dir="ltr" required /></Field></div>
       <Field label={t("password")} error={f.err("password")} hint={t("passwordHint")}><PasswordInput {...f.register("password")} autoComplete="new-password" dir="ltr" required /></Field>

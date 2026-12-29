@@ -12,7 +12,7 @@ Supabase Storage, Google, Apple and phone sign-in, SMS, Resend email, browser pu
 - Age is declared by the player. A staff member can review it, but no identity service checks it.
 - A player can close their account, but there is no button to download their own data yet.
 - The admin portal is in English only.
-- Two-step sign-in is required for staff online. On this computer it is optional, and `STAFF_TWO_STEP=true` in `.env` turns the rule on. There are no printed backup codes: a lost phone needs a Super Admin or the command on the server.
+- Two-step sign-in is required for staff online. A setting can make it optional [during a review](deployment.md#codes-during-a-review). On this computer it is optional, and `STAFF_TWO_STEP=true` in `.env` turns the rule on. There are no printed backup codes: a lost phone needs a Super Admin or the command on the server.
 
 ## Website and characters
 - LUX still wears the round sign of the first logo on the chest, and the gate in some pictures has the same shape. Changing it means making LUX and those pictures again in Blender.

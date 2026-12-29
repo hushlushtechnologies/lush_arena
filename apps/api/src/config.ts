@@ -30,8 +30,13 @@ export const config = {
   host: production ? process.env.API_HOST : "localhost",
   /** Shared with the two websites. Once it is set, the API answers only them and learns each visitor's address. */
   visitorSecret: readSecret(process.env.VISITOR_SECRET),
-  /** Staff need an authenticator app to open the portal. Always online, there is no way to switch it off there. On this computer STAFF_TWO_STEP=true turns it on. */
-  staffTwoStep: production || process.env.STAFF_TWO_STEP === "true",
+  /**
+   * Staff need an authenticator app to open the portal. Online that is the rule, and only STAFF_TWO_STEP=optional lifts it,
+   * for a review. Whoever has an app connected is asked for its code either way. On this computer STAFF_TWO_STEP=true turns the rule on.
+   */
+  staffTwoStep: production ? process.env.STAFF_TWO_STEP !== "optional" : process.env.STAFF_TWO_STEP === "true",
+  /** Players confirm their email address before they play with others. EMAIL_CODE=optional lifts that, for a review while no real emails are sent. */
+  emailCode: process.env.EMAIL_CODE !== "optional",
 };
 /** Shown in system health and used by the UI to disable what is not connected, instead of faking it. */
 export const integrations = {

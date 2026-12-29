@@ -34,7 +34,7 @@ function SideCard({ href, toy, title, body, ground }: { href: string; toy: strin
 async function firstSteps(me: Me | null, played: boolean, playHref: string): Promise<Step[] | null> {
   if (!me || Date.now() - new Date(me.createdAt).getTime() > 14 * 86_400_000 || (await cookies()).has(STEPS_COOKIE)) return null;
   const friends = await get<{ friends: unknown[] }>("/social/friends").then((r) => r.friends.length > 0, () => true);
-  const steps: Step[] = [{ id: "play", href: playHref, done: played }, { id: "email", href: "/verify", done: me.emailVerified }, { id: "avatar", href: "/settings", done: me.avatar !== "crest-01" }, { id: "friend", href: "/friends", done: friends }];
+  const steps: Step[] = [{ id: "play", href: playHref, done: played }, ...(me.emailVerified || !me.emailCodeOptional ? [{ id: "email" as const, href: "/verify", done: me.emailVerified }] : []), { id: "avatar", href: "/settings", done: me.avatar !== "crest-01" }, { id: "friend", href: "/friends", done: friends }];
   return steps.every((s) => s.done) ? null : steps;
 }
 export default async function HomePage() {

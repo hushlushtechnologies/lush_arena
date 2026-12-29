@@ -4,6 +4,7 @@ import type { Difficulty, InputEvent } from "@lush/game-sdk";
 import type { RoomChat, RoomPhase, RoomPlayer, RoomResult, RoomState } from "@lush/types";
 import { isFull, other, winningLine, type Cell } from "@lush/xo-clash";
 import { ApiError, badRequest, forbidden, notFound, type SessionUser } from "../common/http";
+import { config } from "../config";
 import { Db } from "../db/database";
 import { Bus, Presence } from "../services/core";
 import { Membership } from "../services/membership";
@@ -62,7 +63,7 @@ export class Rooms implements OnModuleDestroy {
   private async assertPlayer(u: SessionUser, gameId: string) {
     const g = await this.play.assertOpen(gameId);
     if (!g.modes.includes("multiplayer")) throw badRequest("soloOnly", "This game has no multiplayer mode.");
-    if (!u.emailVerified) throw forbidden("verifyEmail", "Confirm your email address to play with others.");
+    if (config.emailCode && !u.emailVerified) throw forbidden("verifyEmail", "Confirm your email address to play with others.");
     await this.limits.assertCanPlay(u.id);
     const held = this.seatOf.get(u.id);
     const old = held ? this.rooms.get(held) : undefined;

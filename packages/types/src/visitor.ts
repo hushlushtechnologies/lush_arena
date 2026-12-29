@@ -11,6 +11,10 @@ export function visitorHeaders(from: { get(name: string): string | null }, secre
   const address = from.get("x-forwarded-for")?.split(",").at(-1)?.trim(); // the last one was added by the host, anything before it could come from the visitor
   return { [VISITOR.key]: secret, ...(address ? { [VISITOR.address]: address } : {}) };
 }
+/** API addresses that belong to the portal. The website does not pass them on, so nobody can try staff passwords there. */
+export function forStaff(pathname: string) {
+  try { return /^\/api\/+admin(\/|$)/i.test(decodeURIComponent(pathname)); } catch { return true; } // broken on purpose, so not a page of ours either
+}
 /** The request as it goes on to the API. Whatever a visitor put into our two headers is dropped first. */
 export function passOn(incoming: Headers, secret: string | undefined) {
   const h = new Headers(incoming);

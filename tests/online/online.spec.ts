@@ -80,6 +80,9 @@ test("the API answers the websites only, and nothing for local use is left on", 
   expect((await request.get(`${WEB}/api/games`)).status()).toBe(200);
   expect((await request.get(`${WEB}/api/games`)).headers()["cache-control"]).toBe("private, no-store");
   for (const site of [WEB, ADMIN]) for (const path of ["/api/auth/local/mailbox", "/api/auth/local/demo-accounts", "/api/docs"]) expect((await request.get(`${site}${path}`)).status(), path).toBe(404);
+  // The staff sign-in is reachable through the portal only.
+  for (const path of ["/api/admin/health", "/api/ADMIN/health", "/api//admin/health", "/api/%61dmin/health"]) expect((await request.get(`${WEB}${path}`)).status(), path).toBe(404);
+  expect((await request.get(`${ADMIN}/api/admin/health`)).status()).toBe(401);
   const r = await request.post(`${WEB}/api/auth/register`, { headers: { "x-lush-client": "web", origin: WEB }, data: { email: "stranger@example.com", password: "a stranger 77", username: "stranger", displayName: "Stranger", country: "AE", dateOfBirth: "1995-04-02", acceptTerms: true, acceptPrivacy: true } });
   expect((await r.json()).code).toBe("registrationClosed");
 });

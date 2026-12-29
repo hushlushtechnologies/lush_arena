@@ -33,13 +33,14 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | A3 | Delete the extra account in Supabase if it isn't needed | It has no player profile and can't sign in |
 | A4 | Check what your Supabase plan includes: backups, and whether a quiet project is paused | Not checked yet |
 | A5 | In the admin portal, under Banners, write a new text for the home page banner | The saved text still describes the playable board that is gone. The site shows a built-in welcome until you change it |
+| A6 | Before real players come, check in the portal under System health that both codes say "Required" | They can be made optional [during a review](deployment.md#codes-during-a-review) |
 
 ## B. Can be built now, nothing needed from outside
 
 | ID | Work | Why |
 | --- | --- | --- |
 | B1 | Put the project on GitHub | **Done on 29 December 2026.** `main` and `v0.2.0` are both there. Open: make the repository private when the work is complete. See [deployment.md](deployment.md) |
-| B2 | Require two-step sign-in for all staff | **Done on 29 December 2026.** Always on online, optional on this computer |
+| B2 | Require two-step sign-in for all staff | **Done on 29 December 2026.** Required online by default, optional on this computer. See A6 |
 | B3 | Test a full match between two accounts on Supabase | Only tested on the demo copy so far |
 | B4 | Let players download their own data | They can close an account but not export it |
 | B5 | Return a real "not found" status for missing pages | Search engines are told the page exists |

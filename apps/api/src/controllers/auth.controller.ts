@@ -22,7 +22,7 @@ export class MeService {
       (select c.value from user_cosmetics uc join cosmetic_products c on c.id = uc.product_id where uc.user_id = p.id and uc.equipped and c.kind = 'accent' limit 1) as accent
       from profiles p left join points_accounts a on a.user_id = p.id left join user_preferences pr on pr.user_id = p.id where p.id = $1`, [u.id]);
     return {
-      id: u.id, email: u.email, emailVerified: u.emailVerified, username: u.username, displayName: u.displayName, avatar: p!.avatar, country: p!.country, createdAt: new Date(p!.created_at).toISOString(), isDemo: p!.is_demo,
+      id: u.id, email: u.email, emailVerified: u.emailVerified, emailCodeOptional: !config.emailCode, username: u.username, displayName: u.displayName, avatar: p!.avatar, country: p!.country, createdAt: new Date(p!.created_at).toISOString(), isDemo: p!.is_demo,
       plan: plan.id, planName: plan.name, entitlements: plan.entitlements, points: Number(p!.balance ?? 0), unread: p!.unread, roles: u.roles, permissions: [...u.permissions], twoFactor: p!.totp, twoFactorLocked: config.staffTwoStep && u.roles.length > 0, favourites: p!.favourites,
       accent: p!.accent && (p!.accent === "gold" || plan.entitlements.includes("accents")) ? p!.accent : null, badge: plan.entitlements.includes("elite_badge") ? "elite" : null, ageVerification: p!.age ?? "none",
       preferences: { locale: p!.locale ?? "en", privacy: p!.privacy, notifications: p!.notifications },
@@ -35,7 +35,7 @@ export class AuthController {
   constructor(@Inject(AuthService) private readonly auth: AuthService, @Inject(MeService) private readonly me: MeService, @Inject(Db) private readonly db: Db, @Inject(Settings) private readonly settings: Settings, @Inject(Bus) private readonly bus: Bus) {}
   @Public() @Get("options") async options(@Loc() loc: string) {
     return {
-      providers: { google: integrations["Google sign-in"], apple: integrations["Apple sign-in"], phone: integrations["SMS codes"] }, localTools: config.localTools, minAge: await this.settings.get("min_age", 18), registrationOpen: await this.settings.get("registration_open", true),
+      providers: { google: integrations["Google sign-in"], apple: integrations["Apple sign-in"], phone: integrations["SMS codes"] }, localTools: config.localTools, emailCodeOptional: !config.emailCode, minAge: await this.settings.get("min_age", 18), registrationOpen: await this.settings.get("registration_open", true),
       regions: await this.db.many(`select code, ${loc === "ar" ? "name_ar" : "name"} as name, is_available as available from regions order by 2`),
     };
   }

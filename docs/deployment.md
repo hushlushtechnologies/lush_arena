@@ -63,7 +63,7 @@ Approved, built and tested on 29 December 2026.
 | 1 | A ticket for live rooms | The website asks its own `/api` for a ticket that works once and for 20 seconds, and the live connection shows it. Cookies and sign-in stay as they were. Reasons: [ADR 6](adr/0006-live-ticket.md) |
 | 2 | The visitor's real address | Website and portal pass the address on with a secret that only they and the API know. Without it the API answers nobody online, so an address can't be invented. Limits and security records count people |
 | 3 | Demo accounts without email | `npm run demo:accounts`, for a second project. With one project see [Accounts for your visitors](#accounts-for-your-visitors) |
-| 4 | Two-step sign-in for staff | At the first sign-in online the portal shows a QR code for an authenticator app. After that it asks for a code every time |
+| 4 | Two-step sign-in for staff | At the first sign-in online the portal shows a QR code for an authenticator app. After that it asks for a code every time. [Optional during a review](#codes-during-a-review) |
 
 `npm run test:online` plays all of it on this computer in the way it runs online: production mode, two different addresses, a new secret and new passwords each time.
 
@@ -77,7 +77,7 @@ In this order, because each part needs something from the one before.
 | 3 | Owner | Put the API on Render, see [The API on Render](#the-api-on-render). It asks for the two addresses and the Supabase values, and makes `VISITOR_SECRET` itself |
 | 4 | Owner | Copy `VISITOR_SECRET` from Render into Vercel, once for both projects: team page, Environment Variables, **Shared**, type Secret, Production, linked to both. Nobody sends secrets by chat |
 | 5 | Both | Put the address of the API into both Vercel projects, see [Settings](#settings), and publish both again. A setting counts only from the next deployment |
-| 6 | Owner | Sign in to the portal online with the Super Admin account and connect an authenticator app |
+| 6 | Owner | Sign in to the portal online with the Super Admin account and connect an authenticator app. During a review that can wait, see [Codes during a review](#codes-during-a-review) |
 | 7 | Developer | Check that a wrong password shows your own address in the portal under Security monitoring, and that the API's own address answers "direct" to a browser |
 | 8 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
 
@@ -138,7 +138,19 @@ Enter every address with `https://` and without a slash at the end.
 
 The keys of Supabase go to the API only, never to Vercel. `VISITOR_SECRET` is not a Supabase key. Its name must never start with `NEXT_PUBLIC_`, because such settings are sent to browsers. Set it for the websites only on a host that writes the visitor's address itself, as Vercel does.
 
-Two rules are always on when `NODE_ENV=production` and have no switch: staff need an authenticator app, and nothing that the API answers may be stored on the way. New Vercel projects would otherwise be allowed to keep copies.
+One rule is always on when `NODE_ENV=production` and has no switch: nothing that the API answers may be stored on the way. New Vercel projects would otherwise be allowed to keep copies.
+
+### Codes during a review
+Online two codes are asked for: staff need one from an authenticator app to open the portal, and players need the one from their email before they play with others in rooms. For a review without real emails both can be made optional. In Render open the service, **Environment**, and add:
+
+| Name | Value | What it does |
+| --- | --- | --- |
+| `STAFF_TWO_STEP` | `optional` | Staff can open the portal with email and password. Whoever has an authenticator app connected is still asked for its code |
+| `EMAIL_CODE` | `optional` | New players go straight to the lobby and can use rooms. Their address is still shown as not confirmed. A forgotten password still needs a code |
+
+The portal shows under System health whether each code is required or optional at the moment. Only the owner decides this. What it costs: with a stolen staff password only Vercel's own lock still protects the portal, and nobody checks that a player's email is real. So use a long password that is used nowhere else, and keep the portal behind Vercel's login.
+
+**After the review** delete both settings in Render and save. Every other value, also a typing mistake, counts as "required". Portal sessions that were opened without a code end at once, and players who never confirmed their address need the code for rooms again.
 
 ### Which server for the API
 None of the three has Dublin. The distance to the database costs a little time on every page.
@@ -164,7 +176,9 @@ Vercel can hold live connections now, but it can put players of one room on diff
 Website in English and Arabic, sign-in, the lobby, all six games, rooms with two players, and the portal for your staff accounts. **Not** included: emails and payments.
 
 ### Accounts for your visitors
-Real emails are not connected, so the code for a new account goes to the mailbox on your computer.
+While the email code is [optional](#codes-during-a-review), a guest registers on the website alone and needs no code.
+
+Otherwise: real emails are not connected, so the code for a new account goes to the mailbox on your computer.
 
 1. Start the app on your computer and open `http://localhost:3000/register`.
 2. Make an account for the guest. The email doesn't have to exist, for example `guest1@example.com`.

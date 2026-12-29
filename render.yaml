@@ -29,6 +29,7 @@ services:
         value: 24.22.1
       - key: VISITOR_SECRET # Render makes it. Copy it from the Environment page into both Vercel projects
         generateValue: true
+      # Only for a review, by hand in the dashboard and never here: STAFF_TWO_STEP=optional and EMAIL_CODE=optional. See docs/deployment.md
       - key: WEB_ORIGIN # address of the website, https:// in front and no slash at the end
         sync: false
       - key: ADMIN_ORIGIN # address of the portal, in the same form

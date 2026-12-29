@@ -209,7 +209,7 @@ export const resources: Resource[] = [
   {
     key: "employees", title: "Employees", description: "Staff accounts and their roles.", from: "profiles p join auth.users u on u.id = p.id join lateral (select string_agg(r.name, ', ' order by r.position) as roles, max(x.granted_at) as granted_at from user_roles x join roles r on r.id = x.role_id where x.user_id = p.id having count(*) > 0) s on true left join app_auth.totp t on t.user_id = p.id", id: "p.id", sort: "username",
     columns: [c("username", "p.username", "Username"), c("display_name", "p.display_name", "Name"), c("email", "u.email", "Email"), c("roles", "s.roles", "Roles"), c("two_step", "t.enabled_at is not null", "Two-step sign-in", "boolean"), st("status", "p.status", "Status", "active", "suspended"), c("last_seen_at", "p.last_seen_at", "Last seen", "datetime"), c("granted_at", "s.granted_at", "Role granted", "datetime")], search: ["p.username", "p.display_name", "u.email"],
-    note: "Give someone access with the Grant role button. They sign in with their normal account. Online, the portal asks them to connect an authenticator app the first time.",
+    note: "Give someone access with the Grant role button. They sign in with their normal account. Online, the portal asks them to connect an authenticator app the first time, unless the code is optional (see System health).",
     actions: [{ key: "reset_two_step", label: "Reset two-step sign-in", tone: "danger", permission: "manage", when: { column: "two_step", in: ["true"] }, needsReason: true,
       confirm: "For a lost or new phone. Make sure it is really this person who asks. Every session ends, and at the next sign-in to the portal they connect a new authenticator app.",
       run: async (x, id) => {

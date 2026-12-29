@@ -56,6 +56,7 @@ In development all three servers answer only on this computer, because the local
 | `npm test` | Unit and integration tests |
 | `npm run test:e2e` | Browser tests on their own copy, using Microsoft Edge |
 | `npm run test:online` | Browser tests in the way it runs online, on this computer |
+| `npm run test:review` | The same with both codes optional, as during a review |
 | `npm run typecheck` | Checks types everywhere |
 | `npm run build`, `npm start` | Production build, then runs it |
 | `npm run docs:api` | Rewrites the API, database and permissions documents from the code |

@@ -4,6 +4,7 @@
 | --- | --- |
 | `npm run typecheck` | Every package in strict mode |
 | `npm test` | Game rules, replay, translations, the API on an in-memory database, rooms over real sockets, and crash recovery |
+| `npm run test:review` | The same copy with both codes optional, as during a review: portal with a password only, a new player straight into a room, and no staff sign-in through the website |
 | `npm run test:online` | The product as it runs online, on ports 3200, 3201 and 4200: production mode, accounts from the demo command, the secret between websites and API, and a live server that never gets the sign-in cookie |
 | `npm run test:e2e` | Builds both sites, starts them on ports 3100, 3101 and 4100 with a throwaway database, and drives them in Microsoft Edge |
 

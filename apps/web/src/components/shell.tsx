@@ -148,7 +148,7 @@ function Notices() {
   const s = useGet<Status>("/content/status").data;
   return <>
     {s?.maintenance && <p role="status" className="border-b bg-warn-soft px-4 py-2 text-center text-sm">{t("maintenance", { title: s.maintenance.title, from: f.dateTime(s.maintenance.startsAt), to: f.dateTime(s.maintenance.endsAt) })}</p>}
-    {me && !me.emailVerified && <p role="status" className="border-b bg-accent-soft px-4 py-2 text-center text-sm">{t("verify")} <Link href="/verify" className="font-medium text-accent underline underline-offset-4">{t("verifyCta")}</Link></p>}
+    {me && !me.emailVerified && !me.emailCodeOptional && <p role="status" className="border-b bg-accent-soft px-4 py-2 text-center text-sm">{t("verify")} <Link href="/verify" className="font-medium text-accent underline underline-offset-4">{t("verifyCta")}</Link></p>}
   </>;
 }
 export function Shell({ children, promo }: { children: ReactNode; promo?: Promo | null }) {

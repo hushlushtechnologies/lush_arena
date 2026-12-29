@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { VISITOR, passOn, visitorHeaders } from "@lush/types/visitor";
+import { VISITOR, forStaff, passOn, visitorHeaders } from "@lush/types/visitor";
 import { totp } from "../../apps/api/src/auth/crypto";
 import { readSecret } from "../../apps/api/src/connection";
 import { boot, Client, demoPassword } from "./helpers";
@@ -25,6 +25,10 @@ describe("the visitor's address", () => {
     expect([local.has(VISITOR.key), local.has(VISITOR.address), local.get("cookie")]).toEqual([false, false, "la_session=a"]);
     expect(visitorHeaders(new Headers({ "x-forwarded-for": "9.9.9.9, 198.51.100.8" }), secret)[VISITOR.address]).toBe("198.51.100.8"); // the first one could be invented
     expect(visitorHeaders(sent, "")).toEqual({});
+  });
+  it("does not lead to the portal's addresses through the website", () => {
+    for (const p of ["/api/admin", "/api/admin/auth/login", "/api/ADMIN/auth/login", "/api//admin/health", "/api/%61dmin/health", "/api/%2Fadmin", "/api/%zz"]) expect([p, forStaff(p)]).toEqual([p, true]);
+    for (const p of ["/api/games", "/api/auth/login", "/api/administrators", "/api/content/admin"]) expect([p, forStaff(p)]).toEqual([p, false]);
   });
   it("closes the API to everyone who does not know the secret", async () => {
     for (const h of [{}, { [VISITOR.key]: "" }, { [VISITOR.key]: `${secret}x` }, { [VISITOR.address]: "203.0.113.200" }]) {
