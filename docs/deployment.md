@@ -138,8 +138,8 @@ None of the three has Dublin. The distance to the database costs a little time o
 
 | Host | Nearest place | Price a month | Note |
 | --- | --- | --- | --- |
-| Fly.io | London | About 4 for 512 MB, about 7 for 1 GB | **Suggested:** closest to Ireland |
-| Render | Frankfurt | 7 for 512 MB | Simplest to set up from GitHub |
+| Fly.io | London | About 4 for 512 MB, about 7 for 1 GB | Closest to Ireland, but set up with a command line program |
+| Render | Frankfurt | 7 for 512 MB | **Suggested for the demo:** connects to GitHub and is set up in the browser |
 | Railway | Amsterdam | From 5 | Price depends on use |
 
 Vercel can hold live connections now, but it can put players of one room on different machines and ends a connection after some minutes. Our rooms live in one machine's memory, so this would break matches.
