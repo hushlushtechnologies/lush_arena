@@ -81,7 +81,7 @@ In this order, because each part needs something from the one before.
 | 7 | Developer | Check that a wrong password shows your own address in the portal under Security monitoring, and that the API's own address answers "direct" to a browser |
 | 8 | Developer | Check: sign in, a solo game, a room with two players, the portal, both languages, and that search engines are told to stay away |
 
-After that every push to `main` updates the two websites. The API is updated by hand: in Render open the service, **Manual Deploy**, **Deploy latest commit**. Do that when nobody plays. Pushes to other branches make previews on Vercel, which ask for a login and have no settings of their own.
+After that every push to `main` updates the two websites. Render updates the API as well when files of the API changed, see `buildFilter` in `render.yaml`. The restart ends open matches, so send such changes when nobody plays. Pushes to other branches make previews on Vercel, which ask for a login and have no settings of their own.
 
 ### Updating the live sites
 
@@ -90,7 +90,7 @@ Work on `v0.2.0`. In VS Code:
 1. Save, open **Source Control**, write a short message, press **Commit**.
 2. Open the menu **Terminal**, **Run Task**, **Go live**. In a terminal it is `npm run live`.
 
-It stops when something is not committed, when the code has a mistake, or when GitHub has work that this computer lacks. Otherwise it sends `v0.2.0` and moves `main` to the same commit, and Vercel builds both websites. It says so when files of the API changed too.
+It stops when something is not committed, when the code has a mistake, or when GitHub has work that this computer lacks. Otherwise it sends `v0.2.0` and moves `main` to the same commit, and Vercel builds both websites. When files of the API changed too, it waits until Render runs the new version and says so.
 
 **Sync Changes** or **Push** alone sends only `v0.2.0`. That is a safe copy on GitHub and a preview on Vercel, but the live sites stay as they are.
 
@@ -98,7 +98,7 @@ It stops when something is not committed, when the code has a mistake, or when G
 The file `render.yaml` holds the whole setup: the free plan, Frankfurt, one machine, start commands and health check. A change that touches only the websites doesn't restart it.
 
 1. Sign up at `render.com` with the GitHub account that owns the repository, and stay on the free Hobby workspace.
-2. In the dashboard choose **New**, then **Blueprint**, and enter the public address of the repository. Render then reads it without any rights in GitHub, but it can't notice a push. When the repository becomes private, Render needs access to it: connect GitHub in Render first and choose only `lush_arena`.
+2. In the dashboard choose **New**, then **Blueprint**, and connect GitHub and give Render access to `lush_arena` only. Without this access Render can read a public repository, but it can't notice a push, and it can't read a private one. The access is changed in Render under Account settings, **Git Deployment Credentials**, **Configure on GitHub**.
 3. Give it a name, choose the branch `main`, and look at the list it shows: one web service, `nexora-gaming-api`, on the plan **Free**. If it shows a price, stop there.
 4. Type the values it asks for:
 

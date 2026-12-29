@@ -37,6 +37,8 @@ export const config = {
   staffTwoStep: production ? process.env.STAFF_TWO_STEP !== "optional" : process.env.STAFF_TWO_STEP === "true",
   /** Players confirm their email address before they play with others. EMAIL_CODE=optional lifts that, for a review while no real emails are sent. */
   emailCode: process.env.EMAIL_CODE !== "optional",
+  /** The commit this copy was built from, so `npm run live` can tell when an update has arrived. Render sets it. */
+  version: process.env.RENDER_GIT_COMMIT?.slice(0, 7) ?? null,
 };
 /** Shown in system health and used by the UI to disable what is not connected, instead of faking it. */
 export const integrations = {

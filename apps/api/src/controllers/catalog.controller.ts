@@ -124,7 +124,7 @@ export class CatalogController {
   @Public() @Get("content/status") async status(@Loc() loc: Locale) {
     return {
       maintenance: await this.db.one(`select ${L(loc, "title")} as title, starts_at as "startsAt", ends_at as "endsAt", blocks_play as "blocksPlay" from maintenance_windows where is_active and ends_at > now() and starts_at < now() + interval '24 hours' order by starts_at limit 1`),
-      supportEmail: await this.settings.get("support_email", ""), localTools: config.localTools,
+      supportEmail: await this.settings.get("support_email", ""), localTools: config.localTools, version: config.version,
     };
   }
   @Public() @Get("ads/:placement") async ad(@Param("placement") placement: string, @Loc() loc: Locale) {

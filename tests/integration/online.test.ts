@@ -8,7 +8,7 @@ import { boot, Client, demoPassword } from "./helpers";
 /** The rules that only an online host switches on: the visitor's own address, and two steps for staff. */
 const secret = randomBytes(32).toString("base64url");
 let srv: Awaited<ReturnType<typeof boot>>;
-beforeAll(async () => { srv = await boot(undefined, { visitorSecret: secret, staffTwoStep: true }); });
+beforeAll(async () => { srv = await boot(undefined, { visitorSecret: secret, staffTwoStep: true, version: "abc1234" }); });
 afterAll(() => srv.close());
 let last = 0;
 /** A visitor behind the website, each at an address of their own. */
@@ -36,7 +36,8 @@ describe("the visitor's address", () => {
       expect((await c.get("/games")).data).toMatchObject({ code: "direct" });
       expect((await c.post("/auth/login", wrong)).status).toBe(403);
     }
-    expect((await new Client().get("/content/status")).status).toBe(200); // hosts ask this to see whether the API is up
+    const open = await new Client().get("/content/status"); // hosts ask this to see whether the API is up, and `npm run live` which version runs
+    expect([open.status, open.data.version]).toEqual([200, "abc1234"]);
     expect((await from().get("/games")).status).toBe(200);
   });
   it("counts and records people, not the website's host", async () => {
