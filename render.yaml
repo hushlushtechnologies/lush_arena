@@ -4,12 +4,12 @@ services:
   - type: web
     name: nexora-gaming-api
     runtime: node
-    plan: 0.5c-512mb # always on. The free plan falls asleep, which would end every match
+    plan: free # rests after 15 minutes without a visitor and needs about a minute to come back. Always on: 0.5c-512mb, 7 US dollars a month
     region: frankfurt # the closest to the database in Ireland. It can't be changed later
     branch: main
     numInstances: 1 # live rooms are in the memory of this one machine
-    buildCommand: npm ci --omit=dev
-    startCommand: npm run start -w @lush/api
+    buildCommand: npm ci --omit=dev && npm run build -w @lush/api
+    startCommand: npm run start:built -w @lush/api
     healthCheckPath: /content/status
     autoDeployTrigger: commit
     buildFilter: # a change that only touches the websites must not interrupt matches
@@ -23,6 +23,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PORT
+        value: 10000 # where Render looks for the service
       - key: NODE_VERSION
         value: 24.22.1
       - key: VISITOR_SECRET # Render makes it. Copy it from the Environment page into both Vercel projects
@@ -31,7 +33,7 @@ services:
         sync: false
       - key: ADMIN_ORIGIN # address of the portal, in the same form
         sync: false
-      - key: SUPABASE_URL # these four come from the demo project, never from the real one
+      - key: SUPABASE_URL # these four are the same as in the .env file on the owner's computer
         sync: false
       - key: SUPABASE_SECRET_KEY
         sync: false

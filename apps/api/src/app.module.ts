@@ -44,6 +44,7 @@ class Errors implements ExceptionFilter {
       await seedReference(db);
       if (config.seedDemo && (await seedDemo(db))) new Logger("Database").log("Loaded labelled demo data");
       // Rooms live in memory, so anything still open from a previous run has ended.
+      if (!(await db.ownsRooms())) { new Logger("Database").warn("The website online uses this database right now. Its rooms and matches were left alone. What you change here is live."); return db; }
       await db.run("update rooms set status = 'closed', closed_at = now() where status <> 'closed'");
       await db.run("update matches set status = 'cancelled', ended_at = now(), cancel_reason = 'Server restarted' where status = 'in_progress' and mode = 'multiplayer'");
       return db;

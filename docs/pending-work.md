@@ -54,7 +54,7 @@ Each item has an ID, so a plan can say "do B1, B2 and C3". There are no dates, b
 | ID | Work | Needs |
 | --- | --- | --- |
 | C1 | Real email for sign-up codes (**on hold, the owner's decision**) | An email provider account and a verified domain |
-| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. The API goes to Render, its setup is in `render.yaml`. The two Vercel projects exist, empty and protected. **Needs the owner:** GitHub connected to Vercel, second Supabase project, Render account, and the yes to the costs. Steps in [deployment.md](deployment.md). For real players also a domain |
+| C2 | Put the site, portal and API online. First as a protected demo | The parts for the demo are built and tested on this computer. The API goes to Render, its setup is in `render.yaml`. Free plans and the one existing Supabase project, the owner's decision of 29 December 2026. **Needs the owner:** `npm run db:rename`, Render account. Steps in [deployment.md](deployment.md). For real players also a domain |
 | C3 | Keep open matches alive when the API restarts, and allow more than one API | Hosting choice from C2. A restart cancels open matches today. |
 | C4 | Legal answers to eight questions, listed in [regulatory-register.md](regulatory-register.md) | A lawyer |
 | C5 | Final terms, privacy policy and other legal pages | C4. The current ones are drafts and say so. |

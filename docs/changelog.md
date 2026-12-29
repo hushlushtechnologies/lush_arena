@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Free plans.** Render runs the API on its free plan. While it is starting, website and portal show a small notice and open the page by themselves. The API is put together once at build time and loads in half the time.
+- **One database for the website and a computer.** The API online marks the database as its own, so a copy that starts elsewhere no longer closes its rooms. At most 5 connections for each copy, because Supabase's free plan allows 15.
+- **Fixed:** a click on "Create room" while the live line was still opening could be lost. The line was opened twice, and the server hung up. Opening it also has its own time now, so a slow server no longer looks like a broken one.
 - The demo commands stop while `.env.demo` is still empty. Before, `demo:accounts` would have made the accounts in the copy on this computer.
 - `render.yaml` sets up the API on Render. In production the API now stops with a clear message when the database settings are empty. Before, it would have started with a throwaway database and lost it with the next update.
 - **New name: Nexora Gaming.** The product was called LUSH ARENA until 29 December 2026. The three own games are now NEXORA HUNT, NEXORA ESCAPE and NEXORA CLASH, with new web addresses such as `/games/nexora-hunt`. The company is still Hush Lush Technologies. Names inside the code, such as `@lush/ui` and `LUSH_DB`, stay, because nobody sees them and changing them could break saved settings.

@@ -11,6 +11,7 @@ import { lockFolder } from "./lock";
 export type Row = Record<string, any>;
 interface Executor { run(sql: string, params: unknown[]): Promise<{ rows: Row[]; count: number }> }
 const asIs = (v: string) => v;
+const ROOMS = 724111; // the number of the mark in ownsRooms()
 const parsers = { 20: Number, 1700: Number, 1082: asIs };
 
 /**
@@ -23,12 +24,14 @@ export class Db {
   private lite?: PGlite;
   private pool?: pg.Pool;
   private lock?: Server;
+  private claim?: pg.Client;
+  private closing = false;
   engine = "";
 
   async open(dataDir: string | null = config.dataDir) {
     if (config.databaseUrl) {
       for (const [oid, fn] of Object.entries(parsers)) pg.types.setTypeParser(Number(oid), fn as never);
-      this.pool = new pg.Pool({ connectionString: config.databaseUrl, max: 8, connectionTimeoutMillis: 15_000, ...(config.databaseSsl && { ssl: config.databaseSsl }) });
+      this.pool = new pg.Pool({ connectionString: config.databaseUrl, max: config.databasePool, connectionTimeoutMillis: 15_000, ...(config.databaseSsl && { ssl: config.databaseSsl }) });
       this.pool.on("error", (e) => console.error(`Database connection dropped, it will reconnect: ${e.message}`)); // without a listener, one lost idle connection would stop the API
       this.engine = config.supabase ? "Supabase" : "PostgreSQL";
       await this.pool.query("select 1").catch((e) => { throw connectError(e); });
@@ -65,7 +68,26 @@ export class Db {
     } catch (e) { await c.query("rollback"); throw e; } finally { c.release(); }
   }
   async script(sql: string) { if (this.lite) await this.lite.exec(sql); else await this.pool!.query(sql); }
-  async close() { await this.lite?.close(); await this.pool?.end(); this.lock?.close(); }
+  async close() { this.closing = true; await this.claim?.end().catch(() => undefined); await this.lite?.close(); await this.pool?.end(); this.lock?.close(); }
+
+  /**
+   * Rooms live in the memory of one API, so whatever is still open at a start has ended. That is wrong for a copy on a
+   * computer that uses the same database as the website: its start would end the matches people play there. So the
+   * online API marks the database as its own for as long as it runs. False means: it is running, leave its rooms alone.
+   */
+  async ownsRooms() {
+    if (!this.pool) return true;
+    if (config.production) { await this.claimRooms(); return true; }
+    return Boolean((await this.one("select pg_try_advisory_xact_lock($1) as free", [ROOMS]))!.free); // given back at once
+  }
+  /** Shared, so that an update can start the new API while the old one is still running. */
+  private async claimRooms(): Promise<void> {
+    const c = new pg.Client({ connectionString: config.databaseUrl!, keepAlive: true, connectionTimeoutMillis: 15_000, ...(config.databaseSsl && { ssl: config.databaseSsl }) });
+    let over = false;
+    const again = () => { if (over || this.closing) return; over = true; c.end().catch(() => undefined); setTimeout(() => void this.claimRooms(), 10_000).unref(); };
+    c.on("error", again); c.on("end", again);
+    try { await c.connect(); await c.query("select pg_advisory_lock_shared($1)", [ROOMS]); this.claim = c; } catch { again(); }
+  }
 
   /** Applies new files from supabase/migrations in order. Each file and its record are saved together or not at all. */
   async migrate() {

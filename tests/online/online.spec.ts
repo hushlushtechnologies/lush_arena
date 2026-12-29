@@ -84,6 +84,7 @@ test("the API answers the websites only, and nothing for local use is left on", 
   expect((await r.json()).code).toBe("registrationClosed");
 });
 
+// Works once for each start of the API: afterwards the account has its app, and the portal asks for a code instead.
 test("staff connect an authenticator app first, then see each visitor's own address", async ({ browser, request }, info) => {
   // Somebody fails to sign in and claims to be another address in our own headers.
   await request.post(`${WEB}/api/auth/login`, { headers: { "x-lush-client": "web", origin: WEB, "x-forwarded-for": "198.51.100.77", "x-lush-visitor": "10.9.9.9", "x-lush-visitor-key": "guess" }, data: { email: "demo_boss@example.com", password: "wrong" } });
@@ -101,7 +102,8 @@ test("staff connect an authenticator app first, then see each visitor's own addr
   const field = page.getByLabel("Code that the app shows now");
   await field.fill(code(key, 40)); await page.getByRole("button", { name: "Connect and sign in" }).click();
   await expect(page.locator("form [role=alert]")).toHaveText("That code is not right.");
-  await field.fill(code(key, -1)); await page.getByRole("button", { name: "Connect and sign in" }).click();
+  const used = code(key, -1);
+  await field.fill(used); await page.getByRole("button", { name: "Connect and sign in" }).click();
   await page.waitForURL(`${ADMIN}/`);
   await page.goto("/security");
   await expect(page.getByRole("cell", { name: "198.51.100.77" }).first()).toBeVisible();
@@ -116,7 +118,7 @@ test("staff connect an authenticator app first, then see each visitor's own addr
   await expect(again.locator("form code")).toHaveCount(0);
   await again.screenshot({ path: info.outputPath("code.png") });
   await sound(again);
-  await again.getByLabel("6-digit code").fill(code(key, -1)); await again.getByRole("button", { name: "Confirm code" }).click();
+  await again.getByLabel("6-digit code").fill(used); await again.getByRole("button", { name: "Confirm code" }).click();
   await expect(again.locator("form [role=alert]")).toHaveText(/used already|not right/);
   await again.getByLabel("6-digit code").fill(code(key)); await again.getByRole("button", { name: "Confirm code" }).click();
   await again.waitForURL(`${ADMIN}/`);
@@ -150,4 +152,16 @@ test("the shared secret never reaches a browser", async ({ browser }) => {
   // Not in any file that the sites hand out, either.
   const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(join(dir, f.name)) : [join(dir, f.name)]));
   for (const dir of ["apps/web/.next-online/static", "apps/admin/.next-online/static", "apps/web/public"]) for (const f of files(dir)) expect(readFileSync(f).includes(SECRET), f).toBe(false);
+});
+
+test("a click while the live line is still opening is not lost", async ({ browser }) => {
+  const p = await signIn(browser, "player_two", "198.51.100.9");
+  let tickets = 0;
+  await p.route("**/api/auth/live-ticket", async (r) => { tickets++; await new Promise((go) => setTimeout(go, 3000)); await r.continue(); }); // a slow server
+  await p.goto("/multiplayer?game=xo-clash");
+  await expect.poll(() => tickets).toBe(1);
+  await p.getByRole("button", { name: "Create room" }).click();
+  await p.waitForURL(/\/room\/[A-Z2-9]{6}/, { timeout: 20_000 });
+  expect(tickets).toBe(1); // one line, one ticket
+  await p.getByRole("button", { name: "Leave", exact: true }).click();
 });

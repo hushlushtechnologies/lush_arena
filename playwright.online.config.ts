@@ -9,13 +9,14 @@ import { defineConfig } from "@playwright/test";
  * made by the demo command, the shared secret set, and the live server on another address (127.0.0.1, not localhost), so
  * the sign-in cookie never reaches it. Own ports, a new secret, new passwords and a throwaway database every time.
  */
-const api = 4200, web = 3200, admin = 3201;
+const api = 4200, front = 4201, web = 3200, admin = 3201;
 const once = (name: string, make: () => string) => (process.env[name] ??= make()); // the test workers read this file again and must get the same values
 once("ONLINE_SECRET", () => randomBytes(32).toString("base64url"));
 for (const who of ["BOSS", "ONE", "TWO"]) once(`ONLINE_${who}`, () => `${randomBytes(9).toString("hex")} a1`);
 once("ONLINE_DATA", () => join(mkdtempSync(join(tmpdir(), "lush-online-")), "pg"));
 process.env.ONLINE_WEB = `http://localhost:${web}`; process.env.ONLINE_ADMIN = `http://localhost:${admin}`; process.env.ONLINE_API = `http://127.0.0.1:${api}`;
-const site = { NEXT_DIST_DIR: ".next-online", API_URL: process.env.ONLINE_API, NEXT_PUBLIC_REALTIME_URL: process.env.ONLINE_API, VISITOR_SECRET: process.env.ONLINE_SECRET! };
+process.env.ONLINE_HOST = `http://127.0.0.1:${front}`; // the websites reach the API through a host that can fall asleep
+const site = { NEXT_DIST_DIR: ".next-online", API_URL: process.env.ONLINE_HOST, NEXT_PUBLIC_REALTIME_URL: process.env.ONLINE_API, VISITOR_SECRET: process.env.ONLINE_SECRET! };
 export default defineConfig({
   testDir: "tests/online", timeout: 120_000, expect: { timeout: 15_000 }, workers: 1, reporter: [["list"]],
   use: { baseURL: process.env.ONLINE_WEB, channel: process.env.E2E_CHANNEL ?? "msedge", trace: "retain-on-failure", launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } },

@@ -51,6 +51,11 @@
 }
 /* The logo. Height decides; the width follows the drawing. The public website is always light, also for people who chose the dark theme. */
 @layer components {
+  /* The notice while the API is starting. Always dark, so it reads the same on every page. */
+  .waking { position: fixed; inset-block-end: max(1rem, env(safe-area-inset-bottom)); inset-inline: 1rem; margin-inline: auto; inline-size: fit-content; max-inline-size: min(34rem, calc(100vw - 2rem)); z-index: 90; display: flex; align-items: center; gap: .75rem; padding: .75rem 1.1rem; border-radius: 1rem; background: #150f26; color: #e9e3fb; border: 1px solid #6a1bf0; box-shadow: 0 12px 32px rgb(21 15 38 / .35); font-size: .875rem; line-height: 1.45; }
+  .waking strong { color: #fff; }
+  .waking-dot { flex: none; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: #ffe23f; animation: waking 1.4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .waking-dot { animation: none; } }
   .logo-mark, .logo-wide, .logo-full { display: inline-block; flex: none; background: center / contain no-repeat; }
   .logo-name { display: block; aspect-ratio: 1286 / 196; background: center / contain no-repeat url("./logo/name-ice.svg"); }
   .logo-mark { height: 1.75rem; aspect-ratio: 894 / 486; background-image: url("./logo/mark-light.svg"); }
@@ -68,3 +73,4 @@
 @utility cut { corner-shape: round round bevel round; &:dir(rtl) { corner-shape: round round round bevel; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @keyframes xo-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes waking { 50% { opacity: .3; transform: scale(.7); } }

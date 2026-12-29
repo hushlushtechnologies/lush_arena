@@ -20,13 +20,24 @@ function open() {
   s.on("connect_error", again); s.on("disconnect", again);
   return s;
 }
+/** connect() on a line that is still opening shows a second ticket on it, and the server hangs up. So it is called only when nothing is on its way. */
+export const start = (s: Socket) => { if (!s.active) s.connect(); };
+/** Opening the line has its own time. A small server can need longer for that than for the answer itself. */
+function connected(s: Socket) {
+  if (s.connected) return;
+  return new Promise<void>((ok, fail) => {
+    const done = () => { clearTimeout(limit); s.off("connect", done); ok(); };
+    const limit = setTimeout(() => { s.off("connect", done); fail(new Error("no connection")); }, 25_000);
+    s.on("connect", done);
+    start(s);
+  });
+}
 type Ack = { ok: true; data?: unknown } | { ok: false; code: string; message: string; extra?: Record<string, unknown> };
 /** Every realtime call is acknowledged, so a refusal is shown instead of silently ignored. */
 export async function emit<T = void>(event: string, body: unknown = {}): Promise<T> {
   const s = getSocket();
-  if (!s.connected) s.connect();
   let r: Ack;
-  try { r = await s.timeout(8000).emitWithAck(event, body); } catch { throw new ApiFailure(0, "realtime", "No answer from the live server."); }
+  try { await connected(s); r = await s.timeout(8000).emitWithAck(event, body); } catch { throw new ApiFailure(0, "realtime", "No answer from the live server."); }
   if (!r.ok) throw new ApiFailure(400, r.code, r.message, undefined, r.extra);
   return r.data as T;
 }

@@ -11,7 +11,7 @@ import type { Game, PlayerCard, RoomChat, RoomState } from "@lush/types";
 import { Link, useRouter } from "@/i18n/routing";
 import { ApiFailure, useErrorText, useGet, useMe } from "@/lib/api";
 import { useFmt } from "@/lib/format";
-import { emit, getSocket } from "@/lib/socket";
+import { emit, getSocket, start } from "@/lib/socket";
 import { BotFailure, BotState } from "../bot";
 import { Panel } from "../panel";
 import { NeedsAccount } from "../shell";
@@ -43,7 +43,7 @@ function useRoom(code: string, watch: boolean, enabled: boolean) {
     const down = () => setOnline(false);
     const up = () => void enter();
     s.on("room:state", state); s.on("game:scores", scores); s.on("room:chat", say); s.on("room:reaction", react); s.on("disconnect", down); s.on("connect", up);
-    if (s.connected) void enter(); else s.connect();
+    if (s.connected) void enter(); else start(s);
     return () => { on = false; clearTimeout(again); s.off("room:state", state); s.off("game:scores", scores); s.off("room:chat", say); s.off("room:reaction", react); s.off("disconnect", down); s.off("connect", up); };
   }, [code, watch, enabled, take]);
   return { room, chat, reactions, error, online, offset };

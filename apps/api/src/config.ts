@@ -17,6 +17,8 @@ export const config = {
   adminOrigin: process.env.ADMIN_ORIGIN ?? "http://localhost:3001",
   databaseUrl: link.databaseUrl,
   databaseSsl: link.ssl,
+  /** Supabase's free plan allows 15 connections at once. The online API, its successor during an update and a copy on a computer have to fit in together. */
+  databasePool: production ? 4 : 5,
   /** Set when a Supabase project holds the accounts. Server only: the key never reaches a browser. */
   supabase: link.supabase,
   dataDir: process.env.LUSH_DB === "memory" ? null : resolve(ROOT, process.env.LUSH_DATA_DIR ?? "apps/api/.data/pg"), // both settings are used by the tests
